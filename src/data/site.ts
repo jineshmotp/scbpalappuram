@@ -70,19 +70,113 @@ export const SERVICES: { key: ServiceKey; ml: string; en: string; line: string; 
   { key: 'solar', ml: 'സൗരോർജ്ജ പദ്ധതികൾ', en: 'Solar schemes', line: 'Initiatives for sustainable local development.', to: '/services#solar' },
 ]
 
-export type Branch = { name: string; nameMl?: string; address: string; phone?: string; placeholder: boolean }
+// Opening hours in minutes from midnight. Sunday is treated as closed (not stated by the bank: confirm).
+export type Hours = { weekday: [number, number]; saturday: [number, number] }
+const h = (hh: number, mm = 0) => hh * 60 + mm
+
+export type Branch = {
+  name: string
+  nameMl?: string
+  address: string
+  phone?: string // landline (bank's 2025 notices)
+  mobile?: string // mobile (EV brochure, Dec 2026)
+  hours?: Hours
+  hoursText?: string
+  placeholder: boolean
+}
 
 export const telHref = (n: string) => `tel:+91${n.replace(/\s/g, '').replace(/^0/, '')}`
 
+// Branch phones and hours from the bank's notices ("Kudumbathinu Oru Karuthal" poster and 2025 deposit campaign poster).
 export const BRANCHES: Branch[] = [
-  { name: 'Palappuram (Head Office)', nameMl: 'പാലപ്പുറം', address: 'Palappuram P.O., Palakkad, Kerala', phone: '0466 2249588', placeholder: false },
-  { name: 'Lakkidi', nameMl: 'ലക്കിടി', address: 'Lakkidi', phone: '9400159588', placeholder: false },
-  { name: 'Meetna', nameMl: 'മീറ്റ്ന', address: 'Meetna', phone: '9400359588', placeholder: false },
-  { name: 'Lakkidi Gate', nameMl: 'ലക്കിടി ഗെയ്റ്റ്', address: 'Lakkidi Gate', phone: '9400059588', placeholder: false },
-  { name: '19th Mile Evening Branch', nameMl: '19-ാം മൈൽ ഈവനിംഗ്', address: '19th Mile', phone: '8075073796', placeholder: false },
+  { name: 'Palappuram (Head Office)', nameMl: 'പാലപ്പുറം (ഹെഡ് ഓഫീസ്)', address: 'Palappuram P.O., Palakkad, Kerala', phone: '0466 2249588', mobile: '8281049588', hours: { weekday: [h(9), h(16)], saturday: [h(9), h(13)] }, hoursText: '9:00 AM – 4:00 PM · Saturday 9:00 AM – 1:00 PM', placeholder: false },
+  { name: 'Lakkidi', nameMl: 'ലക്കിടി', address: 'Lakkidi', phone: '0466 2230236', mobile: '9400159588', hours: { weekday: [h(8), h(15)], saturday: [h(8), h(12)] }, hoursText: '8:00 AM – 3:00 PM · Saturday 8:00 AM – 12 noon', placeholder: false },
+  { name: 'Meetna', nameMl: 'മീറ്റ്ന', address: 'Meetna', phone: '0466 2247331', mobile: '9400359588', hours: { weekday: [h(8), h(15)], saturday: [h(8), h(12)] }, hoursText: '8:00 AM – 3:00 PM · Saturday 8:00 AM – 12 noon', placeholder: false },
+  { name: 'Lakkidi Gate', nameMl: 'ലക്കിടി ഗെയ്റ്റ്', address: 'Lakkidi Gate', phone: '0466 2932927', mobile: '9400059588', hours: { weekday: [h(9), h(16)], saturday: [h(9), h(13)] }, hoursText: '9:00 AM – 4:00 PM · Saturday 9:00 AM – 1:00 PM', placeholder: false },
+  { name: '19th Mile Evening Branch', nameMl: '19-ാം മൈൽ ഈവനിംഗ്', address: '19th Mile', phone: '0466 2211236', mobile: '8075073796', hours: { weekday: [h(13), h(20)], saturday: [h(13), h(17)] }, hoursText: '1:00 PM – 8:00 PM · Saturday 1:00 PM – 5:00 PM', placeholder: false },
 ]
 
-export type NewsItem = { kind: 'News' | 'Event'; title: string; titleMl?: string; date: string; body: string; placeholder: boolean }
+/** Is a branch open at this moment (India time)? */
+export function openState(hours: Hours, now = new Date()): { open: boolean; label: string } {
+  const ist = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }))
+  const day = ist.getDay()
+  const mins = ist.getHours() * 60 + ist.getMinutes()
+  if (day === 0) return { open: false, label: 'Sunday: please call' }
+  const [o, c] = day === 6 ? hours.saturday : hours.weekday
+  const fmt = (m: number) => {
+    const hh = Math.floor(m / 60), mm = m % 60, ap = hh >= 12 ? 'PM' : 'AM'
+    return `${((hh + 11) % 12) + 1}${mm ? ':' + String(mm).padStart(2, '0') : ''} ${ap}`
+  }
+  if (mins < o) return { open: false, label: `Opens at ${fmt(o)}` }
+  if (mins >= c) return { open: false, label: 'Closed now' }
+  return { open: true, label: `Open now · closes ${fmt(c)}` }
+}
+
+// Fixed deposit rates as published by the bank ("Kudumbathinu Oru Karuthal" poster; matches the
+// Cooperation Department circular 9/2025 deposit-campaign rates). Rates change: always confirm at the branch.
+export const DEPOSIT_RATES = {
+  source: 'As published by the bank (Cooperation Department circular 9/2025). Rates may change; please confirm at the branch.',
+  seniorExtra: 0.5,
+  rows: [
+    { ml: '15 ദിവസം മുതൽ 45 ദിവസം വരെ', en: '15 to 45 days', minDays: 15, maxDays: 45, rate: 6.25 },
+    { ml: '46 ദിവസം മുതൽ 90 ദിവസം വരെ', en: '46 to 90 days', minDays: 46, maxDays: 90, rate: 6.75 },
+    { ml: '91 ദിവസം മുതൽ 179 ദിവസം വരെ', en: '91 to 179 days', minDays: 91, maxDays: 179, rate: 7.25 },
+    { ml: '180 ദിവസം മുതൽ 364 ദിവസം വരെ', en: '180 to 364 days', minDays: 180, maxDays: 364, rate: 7.75 },
+    { ml: '1 വർഷം മുതൽ 2 വർഷത്തിന് താഴെ', en: '1 year to under 2 years', minDays: 365, maxDays: 729, rate: 8.5 },
+    { ml: '2 വർഷവും അതിനു മുകളിലും', en: '2 years and above', minDays: 730, maxDays: 3650, rate: 8.75 },
+  ],
+} as const
+
+export const SCHEMES = [
+  {
+    key: 'karuthal',
+    ml: 'കുടുംബത്തിന് ഒരു കരുതൽ',
+    en: 'Kudumbathinu Oru Karuthal',
+    tag: 'Special deposit scheme',
+    body: 'A special deposit scheme for members and customers, to help families get through natural disasters, epidemics and similar emergencies.',
+    points: ['Deposit ₹25,000 to ₹3,00,000', '9% interest', 'Minimum 5 years, maximum 10 years', 'Pay in one lump sum or in 36 monthly instalments'],
+    image: 'images/scheme-karuthal.webp',
+  },
+  {
+    key: 'locker',
+    ml: 'സേഫ് ഡെപ്പോസിറ്റ് ലോക്കർ',
+    en: 'Safe deposit locker',
+    tag: 'Available at all branches',
+    body: 'Keep gold, documents and valuables safe in a bank locker. The facility is available at all branches.',
+    points: [],
+  },
+  {
+    key: 'gold',
+    ml: 'സ്വർണ്ണപ്പണയ വായ്പ',
+    en: 'Gold loan and other loans',
+    tag: 'Low interest',
+    body: 'Gold loans at a low rate of interest, and other loans for members.',
+    points: [],
+  },
+] as const
+
+export const OTHER_SERVICES = [
+  { ml: 'നീതി മെഡിക്കൽസ്', en: 'SRK SCB Neethi Medicals', where: 'Bank building, Lakkidi Koottupatha', whereMl: 'ബാങ്ക് ബിൽഡിംഗ്, ലക്കിടി കൂട്ടുപാത', phone: '', icon: 'medical' },
+  { ml: 'രാസവളം ഡിപ്പോ', en: 'Fertiliser depot', where: 'Old bank building, Palappuram', whereMl: 'പഴയ ബാങ്ക് ബിൽഡിംഗ്', phone: '9539585275', icon: 'leaf' },
+] as const
+
+export const TEAM_PHOTOS = [
+  { src: 'images/team-agm-2026.webp', w: 1440, h: 960, caption: 'Directors and staff at the 86th annual general meeting, 10 October 2026', alt: 'Directors and staff of the bank seated and standing in front of the 86th annual general meeting banner' },
+  { src: 'images/team-2026.webp', w: 1080, h: 720, caption: 'The SRKSCB team', alt: 'Group photo of the bank’s team outside a bank building decorated with red and white balloons' },
+] as const
+
+export type NewsItem = {
+  kind: 'News' | 'Event'
+  title: string
+  titleMl?: string
+  date: string
+  iso?: string
+  body: string
+  image?: string
+  /** Posters are shown whole (contain) instead of cropped */
+  poster?: boolean
+  placeholder: boolean
+}
 
 export const NEWS: NewsItem[] = [
   {
@@ -90,10 +184,52 @@ export const NEWS: NewsItem[] = [
     title: 'Inauguration of the EV charging station',
     titleMl: 'ഇ.വി. ചാർജിംഗ് സ്റ്റേഷൻ ഉദ്ഘാടനം',
     date: 'Saturday, 12 December 2026, 9:00 AM',
+    iso: '2026-12-12',
     body: 'Shri K. Premkumar, MLA for Ottapalam, inaugurates the bank’s 60 kW super-fast EV charging station at Jawahar College Road, Lakkidi Koottupatha: the first in the cooperative sector in Palakkad district.',
+    image: 'images/ev-station.jpg',
     placeholder: false,
   },
-  { kind: 'News', title: 'News headline placeholder', date: 'Date to be added', body: 'Short summary of the announcement. Replace with the bank’s real news item.', placeholder: true },
-  { kind: 'News', title: 'Notice placeholder', date: 'Date to be added', body: 'Use this space for circulars, holiday notices or scheme updates.', placeholder: true },
-  { kind: 'Event', title: 'Community programme placeholder', date: 'Date to be added', body: 'Photos and a short write-up of a community programme go here.', placeholder: true },
+  {
+    kind: 'Event',
+    title: '86th annual general meeting',
+    titleMl: '86-ാമത് വാർഷിക പൊതുയോഗം',
+    date: 'Saturday, 10 October 2026, 11:00 AM',
+    iso: '2026-10-10',
+    body: 'The bank’s 86th annual general meeting was held at Palappuram, near Chinakkathoor Kavu ground.',
+    image: 'images/team-agm-2026.webp',
+    placeholder: false,
+  },
+  {
+    kind: 'News',
+    title: '45th deposit mobilisation campaign',
+    titleMl: '45-ാമത് നിക്ഷേപ സമാഹരണ യജ്ഞം',
+    date: '5 March – 3 April 2025',
+    iso: '2025-03-05',
+    body: 'Up to 9.25% interest on fixed deposits for senior citizens (2 years and above). Service hours across the bank’s branches extended: 8 AM to 8 PM.',
+    image: 'images/news-deposit-campaign-2025.webp',
+    poster: true,
+    placeholder: false,
+  },
+  {
+    kind: 'Event',
+    title: 'Cooperative Onam market: Nendran bananas',
+    titleMl: 'സഹകരണ ഓണ വിപണി: നേന്ത്രപ്പഴം',
+    date: '12 September 2024, from 8:00 AM',
+    iso: '2024-09-12',
+    body: 'Nendran bananas at the cooperative Onam market in the old bank building.',
+    image: 'images/news-onam-vipani-2024.webp',
+    poster: true,
+    placeholder: false,
+  },
+  {
+    kind: 'Event',
+    title: 'Onam Chantha',
+    titleMl: 'ഓണച്ചന്ത',
+    date: '9 September 2024, from 10:00 AM',
+    iso: '2024-09-09',
+    body: 'Essential goods below market price at the old bank building, Palappuram; a kit for ₹1,450. Inaugurated by Shri K. Rajesh, Vice Chairman of the municipality.',
+    image: 'images/news-onam-chantha-2024.webp',
+    poster: true,
+    placeholder: false,
+  },
 ]

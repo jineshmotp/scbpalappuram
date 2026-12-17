@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import ContactBand from '../components/ContactBand'
 import Icon from '../components/Icon'
+import OpenBadge from '../components/OpenBadge'
 import { PageHead } from '../components/Layout'
 import { Ml, Placeholder } from '../components/bits'
 import { BANK, BRANCHES, telHref } from '../data/site'
@@ -12,7 +13,15 @@ export default function Branches() {
   useScrollReveal()
   return (
     <>
-      <PageHead ml="ഞങ്ങളുടെ ശാഖകൾ" en="Our branches" lead={<p>{BANK.branches} branches serving the community across the region.</p>} />
+      <PageHead
+        ml="ഞങ്ങളുടെ ശാഖകൾ"
+        en="Our branches"
+        lead={
+          <p>
+            {BANK.branches} branches, open from 8 AM to 8 PM between them. The 19th Mile evening branch is open until 8 PM. Sunday hours and holidays: please call to confirm.
+          </p>
+        }
+      />
       <section className="section">
         <div className="container">
           <ol className="branches">
@@ -22,9 +31,12 @@ export default function Branches() {
                   {i + 1}
                 </span>
                 <div className="branch__body">
-                  <h2 className="branch__name">
-                    {b.name} {b.nameMl && <Ml className="branch__ml">{b.nameMl}</Ml>}
-                  </h2>
+                  <div className="branch__top">
+                    <h2 className="branch__name">
+                      {b.name} {b.nameMl && <Ml className="branch__ml">{b.nameMl}</Ml>}
+                    </h2>
+                    {b.hours && <OpenBadge hours={b.hours} />}
+                  </div>
                   {b.placeholder ? (
                     <Placeholder>{b.address}</Placeholder>
                   ) : (
@@ -41,13 +53,18 @@ export default function Branches() {
                       </span>
                     </p>
                   )}
-                  {b.phone && (
+                  {(b.phone || b.mobile) && (
                     <p className="branch__line">
-                      <Icon name="phone" size={18} /> <a href={telHref(b.phone)}>{b.phone}</a>
+                      <Icon name="phone" size={18} />
+                      <span>
+                        {b.phone && <a href={telHref(b.phone)}>{b.phone}</a>}
+                        {b.phone && b.mobile && ' · '}
+                        {b.mobile && <a href={telHref(b.mobile)}>{b.mobile}</a>}
+                      </span>
                     </p>
                   )}
                   <p className="branch__line">
-                    <Icon name="clock" size={18} /> <Placeholder inline>Working hours</Placeholder>
+                    <Icon name="clock" size={18} /> {b.hoursText ? <span>{b.hoursText}</span> : <Placeholder inline>Working hours</Placeholder>}
                   </p>
                   {b.name === 'Lakkidi' && (
                     <p className="branch__line">

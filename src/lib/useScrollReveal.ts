@@ -23,10 +23,17 @@ const ITEMS = [
   '.contact__card',
   '.ledger',
   '.branches-glare',
+  '.branch-strip__item',
+  '.more-card',
+  '.scheme',
+  '.calc',
+  '.rates__lead',
+  '.rates__table-wrap',
+  '.rates-home__list li',
 ]
   .map((s) => `#main ${s}`)
   .join(', ')
-const PHOTOS = '#main figure img'
+const PHOTOS = '#main figure:not(.news-card__media):not(.scheme__media) img'
 
 export function useScrollReveal() {
   useGSAP(() => {

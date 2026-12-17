@@ -3,7 +3,9 @@ import ContactBand from '../components/ContactBand'
 import Icon, { type IconName } from '../components/Icon'
 import { PageHead } from '../components/Layout'
 import { Ml, Placeholder } from '../components/bits'
-import { BANK } from '../data/site'
+import { BANK, OTHER_SERVICES, SCHEMES, telHref } from '../data/site'
+import RateTable from '../components/RateTable'
+import Calculators from '../components/Calculators'
 import { useScrollReveal } from '../lib/useScrollReveal'
 
 type Block = { id: string; icon: IconName; en: string; ml: string; text: string; need: string; link?: { to: string; label: string } }
@@ -22,16 +24,26 @@ const BLOCKS: Block[] = [
     icon: 'deposits',
     en: 'Deposit schemes',
     ml: 'നിക്ഷേപ പദ്ധതികൾ',
-    text: 'Secure and growth-oriented savings plans for members and the public.',
-    need: 'List of deposit schemes (fixed, recurring and others), periods and current interest rates.',
+    text: 'Fixed deposits from 15 days, at up to 8.75% a year, and 0.5% more for senior citizens. Special schemes like Kudumbathinu Oru Karuthal.',
+    need: 'Recurring deposit and other deposit schemes: details to be added.',
+    link: { to: '#rates', label: 'See interest rates' },
   },
   {
     id: 'loans',
     icon: 'loans',
     en: 'Loan facilities',
     ml: 'വായ്പകൾ',
-    text: 'Loans for individuals, business and community needs.',
-    need: 'Loan types offered, interest rates, eligibility and documents required.',
+    text: 'Gold loans at a low rate of interest, and other loans for individuals, business and community needs.',
+    need: 'Loan types, interest rates, eligibility and documents required.',
+    link: { to: '#calculator', label: 'Work out your EMI' },
+  },
+  {
+    id: 'locker',
+    icon: 'locker',
+    en: 'Safe deposit locker',
+    ml: 'സേഫ് ഡെപ്പോസിറ്റ് ലോക്കർ',
+    text: 'Lockers for gold, documents and valuables, available at all branches.',
+    need: 'Locker sizes and yearly rent.',
   },
   {
     id: 'membership',
@@ -70,8 +82,8 @@ export default function Services() {
         lead={<p>Deposits, loans, savings, membership and solar schemes from your cooperative bank in {BANK.place}.</p>}
       >
         <nav className="chips" aria-label="Jump to a service">
-          {BLOCKS.map((b) =>
-            b.link ? (
+          {[...BLOCKS, { id: 'rates', en: 'Interest rates' }, { id: 'calculator', en: 'Calculators' }, { id: 'schemes', en: 'Special schemes' }, { id: 'more', en: 'Other services' }].map((b) =>
+            'link' in b && b.link && !b.link.to.startsWith('#') ? (
               <Link key={b.id} to={b.link.to} className="chip">
                 {b.en}
               </Link>
@@ -98,18 +110,102 @@ export default function Services() {
                 </h2>
                 <p>{b.text}</p>
                 {b.need && <Placeholder>{b.need}</Placeholder>}
-                {b.link && (
-                  <Link to={b.link.to} className="btn btn--solid">
-                    {b.link.label}
-                  </Link>
-                )}
+                {b.link &&
+                  (b.link.to.startsWith('#') ? (
+                    <a href={b.link.to} className="btn btn--outline">
+                      {b.link.label}
+                    </a>
+                  ) : (
+                    <Link to={b.link.to} className="btn btn--solid">
+                      {b.link.label}
+                    </Link>
+                  ))}
               </div>
             </article>
           ))}
         </div>
+      </section>
+
+      <section id="rates" className="section section--cream">
         <div className="container">
+          <h2 className="h2">
+            Fixed deposit interest rates <Ml className="h2__ml">നിക്ഷേപ പലിശ നിരക്കുകൾ</Ml>
+          </h2>
+          <RateTable />
+        </div>
+      </section>
+
+      <section id="calculator" className="section">
+        <div className="container">
+          <h2 className="h2">
+            Plan your savings and loans <Ml className="h2__ml">കണക്കാക്കാം</Ml>
+          </h2>
+          <p className="section-lead">See what your deposit will earn, or what a loan will cost each month.</p>
+          <Calculators />
+        </div>
+      </section>
+
+      <section id="schemes" className="section section--cream">
+        <div className="container">
+          <h2 className="h2">
+            Special schemes <Ml className="h2__ml">പ്രത്യേക പദ്ധതികൾ</Ml>
+          </h2>
+          {SCHEMES.filter((sc) => sc.key === 'karuthal').map((sc) => (
+            <article key={sc.key} className="scheme">
+              <figure className="scheme__media">
+                <img src={`${import.meta.env.BASE_URL}${'image' in sc ? sc.image : ''}`} width={1440} height={1800} loading="lazy" decoding="async" alt="The bank’s poster for the Kudumbathinu Oru Karuthal deposit scheme" />
+              </figure>
+              <div className="scheme__body">
+                <p className="scheme__tag">{sc.tag}</p>
+                <h3 className="scheme__title">
+                  <Ml>{sc.ml}</Ml>
+                  <span>{sc.en}</span>
+                </h3>
+                <p>{sc.body}</p>
+                <ul className="scheme__points">
+                  {sc.points.map((pt) => (
+                    <li key={pt}>
+                      <Icon name="shield" size={20} /> {pt}
+                    </li>
+                  ))}
+                </ul>
+                <a className="btn btn--solid" href={`${BANK.whatsappHref}?text=${encodeURIComponent('Hello, please share details of the Kudumbathinu Oru Karuthal deposit scheme.')}`} target="_blank" rel="noopener noreferrer">
+                  <Icon name="whatsapp" size={18} /> Ask about this scheme
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="more" className="section">
+        <div className="container">
+          <h2 className="h2">
+            More from the bank <Ml className="h2__ml">മറ്റ് സേവനങ്ങൾ</Ml>
+          </h2>
+          <ul className="more-grid">
+            {OTHER_SERVICES.map((o) => (
+              <li key={o.en} className="more-card">
+                <Icon name={o.icon} size={32} />
+                <h3>
+                  <Ml>{o.ml}</Ml>
+                  <span>{o.en}</span>
+                </h3>
+                <p>
+                  {o.where} <Ml className="more-card__ml">{o.whereMl}</Ml>
+                </p>
+                {o.phone ? (
+                  <a href={telHref(o.phone)}>
+                    <Icon name="phone" size={16} /> {o.phone}
+                  </a>
+                ) : (
+                  <Placeholder inline>Phone number</Placeholder>
+                )}
+              </li>
+            ))}
+          </ul>
           <p className="note">
-            For current interest rates and eligibility, please call <a href={BANK.phoneHref}>{BANK.phone}</a> or visit the nearest branch.
+            For anything else, call <a href={BANK.phoneHref}>{BANK.phone}</a> or visit the nearest branch.
           </p>
         </div>
       </section>

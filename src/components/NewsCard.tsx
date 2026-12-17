@@ -4,7 +4,12 @@ import { Ml, Placeholder } from './bits'
 
 export default function NewsCard({ item, wide, as: H = 'h3' }: { item: NewsItem; wide?: boolean; as?: 'h2' | 'h3' }) {
   return (
-    <article className={`news-card ${wide ? 'news-card--wide' : ''} ${item.placeholder ? '' : 'news-card--real'}`}>
+    <article className={`news-card ${wide ? 'news-card--wide' : ''} ${item.placeholder ? '' : 'news-card--real'} ${item.image ? 'news-card--img' : ''}`}>
+      {item.image && (
+        <figure className={`news-card__media${item.poster ? ' news-card__media--poster' : ''}`}>
+          <img src={`${import.meta.env.BASE_URL}${item.image}`} loading="lazy" decoding="async" alt="" />
+        </figure>
+      )}
       <span className="news-card__kind">{item.kind}</span>
       <H className="news-card__title">{item.title}</H>
       {item.titleMl && <Ml as="p" className="news-card__ml">{item.titleMl}</Ml>}

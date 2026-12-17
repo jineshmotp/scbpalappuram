@@ -66,3 +66,10 @@ Everything shown with a dashed gold **Placeholder** box, plus:
 Every push to `main` on https://github.com/jineshmotp/scbpalappuram builds and publishes the site with `.github/workflows/pages.yml` at https://jineshmotp.github.io/scbpalappuram/.
 The workflow pushes the built site to the `gh-pages` branch, which GitHub Pages serves.
 The build sets `BASE_PATH=/scbpalappuram/`; local `npm run dev` still runs at `/`.
+
+## Content added from the bank's notices (Dec 2026)
+
+- Branch landlines and opening hours, with a live open / closed badge (India time; Sunday is treated as closed until the bank confirms).
+- Fixed deposit rates (Cooperation Department circular 9/2025, as published by the bank) with senior-citizen rates, FD and loan EMI calculators.
+- Kudumbathinu Oru Karuthal scheme, safe deposit lockers, gold loans, Neethi Medicals and the fertiliser depot.
+- Team photos (86th AGM, 10 October 2026) and real news: EV inauguration, AGM, 2025 deposit campaign, Onam 2024 markets.

@@ -11,11 +11,18 @@ import SolarScene from "../components/SolarScene";
 import ContactBand from "../components/ContactBand";
 import { Ml } from "../components/bits";
 import NewsCard from "../components/NewsCard";
-import { BANK, EV, NEWS, SERVICES } from "../data/site";
+import { BANK, BRANCHES, DEPOSIT_RATES, EV, NEWS, SERVICES, telHref } from "../data/site";
+import Calculators from "../components/Calculators";
+import Counter from "../components/reactbits/Counter";
+import OpenBadge from "../components/OpenBadge";
 import { gsap, MOTION_OK, useGSAP } from "../lib/gsap";
 import { useScrollReveal } from "../lib/useScrollReveal";
 
 const SLIDES = [
+  {
+    key: "bank",
+    label: "Photo of the bank’s building at Palappuram",
+  },
   {
     key: "photo",
     label: "Photo of the bank’s EV charging station at Lakkidi Koottupatha",
@@ -110,27 +117,43 @@ function Hero() {
         onBlur={() => setPaused(false)}
       >
         <div
-          className={`hero__slide${active === 0 ? " is-active" : ""}`}
+          className={`hero__slide hero__slide--bank${active === 0 ? " is-active" : ""}`}
           role="group"
           aria-roledescription="slide"
-          aria-label={`1 of 2: ${SLIDES[0].label}`}
+          aria-label={`1 of 3: ${SLIDES[0].label}`}
           aria-hidden={active !== 0}
+        >
+          <img
+            src={`${import.meta.env.BASE_URL}images/bank-palappuram.webp`}
+            width={1601}
+            height={983}
+            fetchPriority="high"
+            decoding="async"
+            alt="The Sreeramakrishna Service Cooperative Bank building at Palappuram, with the bank's name in Malayalam on a red sign"
+          />
+        </div>
+        <div
+          className={`hero__slide${active === 1 ? " is-active" : ""}`}
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`2 of 3: ${SLIDES[1].label}`}
+          aria-hidden={active !== 1}
         >
           <img
             src={`${import.meta.env.BASE_URL}images/ev-station.jpg`}
             width={744}
             height={350}
-            fetchPriority="high"
+            loading="lazy"
             decoding="async"
             alt="The SRK SCB EV charging station canopy with a Zeon fast charger, behind the bank's Lakkidi branch"
           />
         </div>
         <div
-          className={`hero__slide hero__slide--art${active === 1 ? " is-active" : ""}`}
+          className={`hero__slide hero__slide--art${active === 2 ? " is-active" : ""}`}
           role="group"
           aria-roledescription="slide"
-          aria-label={`2 of 2: ${SLIDES[1].label}`}
-          aria-hidden={active !== 1}
+          aria-label={`3 of 3: ${SLIDES[2].label}`}
+          aria-hidden={active !== 2}
         >
           <SolarScene delay={0.4} />
         </div>
@@ -308,35 +331,84 @@ const KEY_SERVICES = [
     icon: "deposits",
     title: "Deposit Schemes",
     ml: "നിക്ഷേപ പദ്ധതികൾ",
-    text: "Secure and growth-oriented savings plans.",
-    to: "/services#deposits",
+    stat: "Up to 8.75%",
+    text: "Fixed deposits from 15 days; 0.5% more for senior citizens.",
+    to: "/services#rates",
   },
   {
-    icon: "loans",
-    title: "Loan Facilities",
-    ml: "വായ്പകൾ",
-    text: "For individuals, business and community needs.",
+    icon: "gold",
+    title: "Gold & other loans",
+    ml: "സ്വർണ്ണപ്പണയ വായ്പ",
+    stat: "Low interest",
+    text: "Gold loans and loans for individuals, business and community needs.",
     to: "/services#loans",
   },
   {
     icon: "ev",
     title: "EV Charging Station",
     ml: "ഇ.വി. ചാർജിംഗ്",
-    text: "Solar powered, 60 kW fast charging.",
+    stat: "60 kW · 24x7",
+    text: "Solar based super fast charging at Lakkidi Koottupatha.",
     to: "/ev-charging",
   },
   {
-    icon: "membership",
-    title: "Community Services",
-    ml: "സാമൂഹിക സേവനങ്ങൾ",
-    text: "Initiatives for sustainable local development.",
-    to: "/services#solar",
+    icon: "locker",
+    title: "Safe Deposit Locker",
+    ml: "സേഫ് ഡെപ്പോസിറ്റ് ലോക്കർ",
+    stat: "All branches",
+    text: "Keep gold, documents and valuables safe at your branch.",
+    to: "/services#locker",
   },
 ] as const;
 
 function AboutAndServices() {
+  const root = useRef<HTMLElement>(null);
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        // after the cards arrive (React Bits AnimatedContent): icons pop, gold bars draw
+        gsap
+          .timeline({ scrollTrigger: { trigger: ".key-grid", start: "top 82%", once: true } })
+          .from(".key-card__badge", { autoAlpha: 0, duration: 0.3, stagger: 0.12 }, 0.3)
+          // the pop is on the icon inside the badge: the badge's own transform belongs to the CSS hover
+          .from(".key-card__badge svg", { scale: 0, rotate: -40, duration: 0.7, ease: "back.out(2.4)", stagger: 0.12 }, 0.35)
+          .from(".key-card__stat", { autoAlpha: 0, x: 12, duration: 0.5, stagger: 0.12 }, 0.5)
+          .from(".key-card__bar", { scaleX: 0, duration: 0.8, ease: "power3.inOut", stagger: 0.12 }, 0.45);
+      });
+      // Mouse over: the card tilts toward the pointer (mouse / trackpad only)
+      mm.add(`${MOTION_OK} and (hover: hover) and (pointer: fine)`, () => {
+        const cards = gsap.utils.toArray<HTMLElement>(".key-card");
+        const offs = cards.map((card) => {
+          gsap.set(card, { transformPerspective: 800 });
+          const rx = gsap.quickTo(card, "rotationX", { duration: 0.5, ease: "power3.out" });
+          const ry = gsap.quickTo(card, "rotationY", { duration: 0.5, ease: "power3.out" });
+          const move = (e: PointerEvent) => {
+            const r = card.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            ry(x * 10);
+            rx(-y * 10);
+          };
+          const leave = () => {
+            rx(0);
+            ry(0);
+          };
+          card.addEventListener("pointermove", move);
+          card.addEventListener("pointerleave", leave);
+          return () => {
+            card.removeEventListener("pointermove", move);
+            card.removeEventListener("pointerleave", leave);
+          };
+        });
+        return () => offs.forEach((off) => off());
+      });
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
   return (
-    <section className="section">
+    <section ref={root} className="section">
       <div className="container overview">
         <div className="overview__about">
           <h2 className="h2">
@@ -385,10 +457,13 @@ function AboutAndServices() {
           </h2>
           <AnimatedContent
             className="key-grid"
-            stagger={0.1}
-            distance={48}
-            duration={0.9}
+            stagger={0.12}
+            distance={56}
+            duration={1}
             ease="power3.out"
+            tilt={-14}
+            blur={6}
+            scale={0.94}
             threshold={0.15}
           >
             {KEY_SERVICES.map((s) => (
@@ -396,13 +471,20 @@ function AboutAndServices() {
                 <SpotlightCard
                   className="key-card"
                   theme="light"
-                  spotlightColor="rgba(125, 22, 33, 0.28)"
-                  spotlightSize={260}
+                  spotlightColor="rgba(125, 22, 33, 0.22)"
+                  spotlightSize={280}
                 >
-                  <Icon name={s.icon} size={34} className="key-card__icon" />
+                  <span className="key-card__bar" aria-hidden="true" />
+                  <span className="key-card__top">
+                    <span className="key-card__badge">
+                      <Icon name={s.icon} size={28} />
+                    </span>
+                    <span className="key-card__stat">{s.stat}</span>
+                  </span>
                   <span className="key-card__title">{s.title}</span>
                   <Ml className="key-card__ml">{s.ml}</Ml>
                   <span className="key-card__text">{s.text}</span>
+                  <span className="key-card__more">View details</span>
                 </SpotlightCard>
               </Link>
             ))}
@@ -560,6 +642,76 @@ function NewsTeaser() {
   );
 }
 
+function RatesAndCalc() {
+  const top = DEPOSIT_RATES.rows[DEPOSIT_RATES.rows.length - 1].rate;
+  return (
+    <section className="section section--cream rates-home" aria-labelledby="rates-h">
+      <div className="container rates-home__grid">
+        <div className="rates-home__copy">
+          <h2 className="h2" id="rates-h">
+            Grow your savings <Ml className="h2__ml">നിക്ഷേപങ്ങൾക്ക് ആകർഷകമായ പലിശ</Ml>
+          </h2>
+          <p className="rates-home__big">
+            <span className="rates-home__num" aria-label={`Up to ${top.toFixed(2)}% a year`}>
+              <Counter value={top} decimals={2} suffix="%" duration={1.1} stagger={0.08} fontSize="inherit" fontWeight="inherit" textColor="currentColor" gap={0} padding={0} tabular />
+            </span>
+            <span className="rates-home__per">Fixed deposits, up to</span>
+          </p>
+          <p className="prose">
+            Fixed deposits at up to <strong>{top.toFixed(2)}%</strong> a year, and{" "}
+            <strong>{(top + DEPOSIT_RATES.seniorExtra).toFixed(2)}%</strong> for senior citizens.
+          </p>
+          <ul className="rates-home__list">
+            {DEPOSIT_RATES.rows.slice(-3).map((r) => (
+              <li key={r.en}>
+                <span>{r.en}</span>
+                <strong>{r.rate.toFixed(2)}%</strong>
+              </li>
+            ))}
+          </ul>
+          <Link to="/services#rates" className="btn btn--outline">
+            All interest rates
+          </Link>
+        </div>
+        <Calculators />
+      </div>
+    </section>
+  );
+}
+
+function BranchStrip() {
+  return (
+    <section className="section branch-strip" aria-labelledby="branch-strip-h">
+      <div className="container">
+        <div className="row-head">
+          <h2 className="h2" id="branch-strip-h">
+            Visit a branch <Ml className="h2__ml">ശാഖകൾ</Ml>
+          </h2>
+          <Link to="/branches" className="link-more">
+            All branch details
+          </Link>
+        </div>
+        <ul className="branch-strip__list">
+          {BRANCHES.map((b) => (
+            <li key={b.name} className="branch-strip__item">
+              <span className="branch-strip__name">
+                {b.name}
+                {b.nameMl && <Ml className="branch-strip__ml">{b.nameMl}</Ml>}
+              </span>
+              {b.hours && <OpenBadge hours={b.hours} />}
+              {b.phone && (
+                <a href={telHref(b.phone)} className="branch-strip__tel">
+                  <Icon name="phone" size={16} /> {b.phone}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 export default function Home() {
   useScrollReveal();
   return (
@@ -568,7 +720,9 @@ export default function Home() {
       <QuickServices />
       <Facts />
       <AboutAndServices />
+      <RatesAndCalc />
       <EnergyPath />
+      <BranchStrip />
       <NewsTeaser />
       <ContactBand />
     </>

@@ -44,7 +44,14 @@ export default function Contact() {
         <div className="container contact__more">
           <div>
             <h2 className="h3">Office hours</h2>
-            <Placeholder>Working days and hours of the main office.</Placeholder>
+            <p>
+              Head office: 9:00 AM – 4:00 PM
+              <br />
+              Saturday: 9:00 AM – 1:00 PM
+            </p>
+            <p>
+              Branches open from 8 AM; the 19th Mile evening branch is open until 8 PM. <Link to="/branches">All branch hours</Link>
+            </p>
           </div>
           <div>
             <h2 className="h3">Email</h2>
@@ -74,6 +81,27 @@ export default function Contact() {
                 See all {BANK.branches} branches
               </Link>
             </p>
+          </div>
+        </div>
+      </section>
+      <section className="section section--cream visit" aria-labelledby="visit-h">
+        <div className="container visit__grid">
+          <figure className="visit__photo">
+            <img src={`${import.meta.env.BASE_URL}images/bank-palappuram.webp`} width={1601} height={983} loading="lazy" decoding="async" alt="The bank building at Palappuram, beside the road, with the bank's name on a red sign" />
+          </figure>
+          <div className="visit__body">
+            <h2 className="h2" id="visit-h">
+              Visit the bank <Ml className="h2__ml">ബാങ്കിലേക്ക് വരൂ</Ml>
+            </h2>
+            <p>
+              {BANK.nameEn}, {BANK.postOffice}, {BANK.district}. Look for the red sign with the bank’s name.
+            </p>
+            <p>
+              Head office: 9:00 AM – 4:00 PM, Saturday 9:00 AM – 1:00 PM.
+            </p>
+            <a className="btn btn--solid" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${BANK.nameEn} ${BANK.place} ${BANK.district}`)}`} target="_blank" rel="noopener noreferrer">
+              Open in Google Maps
+            </a>
           </div>
         </div>
       </section>
