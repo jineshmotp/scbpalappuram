@@ -64,5 +64,5 @@ Everything shown with a dashed gold **Placeholder** box, plus:
 ## Hosting (free, GitHub Pages)
 
 Every push to `main` on https://github.com/jineshmotp/scbpalappuram builds and publishes the site with `.github/workflows/pages.yml` at https://jineshmotp.github.io/scbpalappuram/.
-One-time setup in the repo: Settings → Pages → Source: **GitHub Actions**.
+The workflow pushes the built site to the `gh-pages` branch, which GitHub Pages serves.
 The build sets `BASE_PATH=/scbpalappuram/`; local `npm run dev` still runs at `/`.

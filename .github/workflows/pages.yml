@@ -1,18 +1,17 @@
-# Builds the site and publishes it free on GitHub Pages: https://jineshmotp.github.io/scbpalappuram/
+# Builds the site and publishes it free on GitHub Pages (gh-pages branch):
+# https://jineshmotp.github.io/scbpalappuram/
 name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,16 +24,13 @@ jobs:
         env:
           BASE_PATH: /scbpalappuram/
       # Deep links (e.g. /scbpalappuram/contact) load the app instead of a GitHub 404
-      - run: cp dist/index.html dist/404.html
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+      - run: cp dist/index.html dist/404.html && touch dist/.nojekyll
+      - name: Publish dist to gh-pages
+        working-directory: dist
+        run: |
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Deploy ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
