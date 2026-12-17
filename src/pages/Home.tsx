@@ -50,49 +50,21 @@ function Hero() {
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
+        // Main content (headline, buttons) is readable by ~0.8 s; details finish by ~1.5 s.
+        // Only transforms on the headline: its words are never transparent, just masked for 0.6 s.
         gsap
-          .timeline({ defaults: { ease: "power4.out" } })
-          .from(
-            ".hero__media",
-            {
-              clipPath: "inset(0 0 0 100%)",
-              duration: 1.4,
-              ease: "expo.inOut",
-            },
-            0,
-          )
-          .from(
-            ".hero__line > span",
-            { yPercent: 105, duration: 1, stagger: 0.12 },
-            0.2,
-          )
-          .from(".hero__est", { autoAlpha: 0, x: -12, duration: 0.6 }, 0.3)
-          .from(
-            ".hero__sub, .hero__en",
-            { autoAlpha: 0, y: 14, duration: 0.7, stagger: 0.08 },
-            0.7,
-          )
-          .from(
-            ".hero__cta > *",
-            { autoAlpha: 0, y: 12, duration: 0.6, stagger: 0.08 },
-            0.9,
-          )
-          .from(
-            ".hero__panel > *",
-            {
-              autoAlpha: 0,
-              x: 24,
-              duration: 0.7,
-              stagger: 0.12,
-              ease: "power3.out",
-            },
-            1.1,
-          )
+          .timeline({ defaults: { ease: "power3.out" } })
+          .from(".hero__line > span", { yPercent: 100, duration: 0.6, stagger: 0.07 }, 0)
+          .from(".hero__est", { autoAlpha: 0, duration: 0.4 }, 0.05)
+          .from(".hero__cta > *", { autoAlpha: 0, y: 10, duration: 0.45, stagger: 0.06 }, 0.25)
+          .from(".hero__sub, .hero__en", { autoAlpha: 0, y: 8, duration: 0.45, stagger: 0.06 }, 0.3)
+          .from(".hero__media", { clipPath: "inset(0 0 0 30%)", duration: 0.9, ease: "power3.inOut" }, 0)
+          .from(".hero__panel > *", { autoAlpha: 0, x: 16, duration: 0.45, stagger: 0.07 }, 0.45)
           .fromTo(
             ".hero__ring-arc circle",
             { drawSVG: "0% 0%" },
-            { drawSVG: "0% 87.5%", duration: 1.4, ease: "power2.inOut" },
-            1.3,
+            { drawSVG: "0% 87.5%", duration: 0.85, ease: "power2.inOut" },
+            0.6,
           );
         gsap.to(".hero__slide img", {
           yPercent: 8,

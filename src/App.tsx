@@ -1,8 +1,9 @@
 import { lazy } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import Layout from './components/Layout'
+// Home is the landing page: bundled eagerly so the hero paints without waiting for a second chunk
+import Home from './pages/Home'
 
-const Home = lazy(() => import('./pages/Home'))
 const About = lazy(() => import('./pages/About'))
 const Services = lazy(() => import('./pages/Services'))
 const Branches = lazy(() => import('./pages/Branches'))
