@@ -4,6 +4,7 @@ import Icon, { type IconName } from '../components/Icon'
 import { PageHead } from '../components/Layout'
 import { Ml, Placeholder } from '../components/bits'
 import { BANK } from '../data/site'
+import { useScrollReveal } from '../lib/useScrollReveal'
 
 type Block = { id: string; icon: IconName; en: string; ml: string; text: string; need: string; link?: { to: string; label: string } }
 
@@ -60,6 +61,7 @@ const BLOCKS: Block[] = [
 ]
 
 export default function Services() {
+  useScrollReveal()
   return (
     <>
       <PageHead

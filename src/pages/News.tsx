@@ -2,10 +2,12 @@ import { useState } from 'react'
 import { PageHead } from '../components/Layout'
 import NewsCard from '../components/NewsCard'
 import { NEWS } from '../data/site'
+import { useScrollReveal } from '../lib/useScrollReveal'
 
 const FILTERS = ['All', 'News', 'Event'] as const
 
 export default function News() {
+  useScrollReveal()
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>('All')
   const items = NEWS.filter((n) => filter === 'All' || n.kind === filter)
 

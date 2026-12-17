@@ -4,10 +4,12 @@ import Icon from '../components/Icon'
 import { PageHead } from '../components/Layout'
 import { Ml, Placeholder } from '../components/bits'
 import { BANK, BRANCHES, telHref } from '../data/site'
+import { useScrollReveal } from '../lib/useScrollReveal'
 
 const mapsLink = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`
 
 export default function Branches() {
+  useScrollReveal()
   return (
     <>
       <PageHead ml="ഞങ്ങളുടെ ശാഖകൾ" en="Our branches" lead={<p>{BANK.branches} branches serving the community across the region.</p>} />

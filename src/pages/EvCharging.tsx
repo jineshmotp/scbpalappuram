@@ -5,8 +5,10 @@ import { Ml, Placeholder } from '../components/bits'
 import { BANK, EV } from '../data/site'
 import { gsap, MOTION_OK, useGSAP } from '../lib/gsap'
 import { useRef } from 'react'
+import { useScrollReveal } from '../lib/useScrollReveal'
 
 export default function EvCharging() {
+  useScrollReveal()
   const root = useRef<HTMLElement>(null)
   useGSAP(
     () => {

@@ -3,10 +3,12 @@ import Icon from '../components/Icon'
 import { PageHead } from '../components/Layout'
 import { Ml, Placeholder } from '../components/bits'
 import { BANK } from '../data/site'
+import { useScrollReveal } from '../lib/useScrollReveal'
 
 const MAP = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${BANK.nameEn} ${BANK.place} ${BANK.district}`)}`
 
 export default function Contact() {
+  useScrollReveal()
   return (
     <>
       <PageHead ml="ബന്ധപ്പെടുക" en="Contact us" lead={<p>Call, send a WhatsApp message or visit us in {BANK.place}.</p>} />

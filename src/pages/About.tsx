@@ -5,6 +5,7 @@ import { PageHead } from '../components/Layout'
 import { Ml, Placeholder } from '../components/bits'
 import { BANK, EV, MANAGEMENT } from '../data/site'
 import { gsap, MOTION_OK, useGSAP } from '../lib/gsap'
+import { useScrollReveal } from '../lib/useScrollReveal'
 
 const TIMELINE = [
   { year: String(BANK.established), title: 'The bank is founded', ml: 'ബാങ്ക് സ്ഥാപിതമായി', text: `Started in ${BANK.place}, ${BANK.district} as a service cooperative bank. Ltd. No. ${BANK.licence}.`, placeholder: false },
@@ -15,6 +16,7 @@ const TIMELINE = [
 ]
 
 export default function About() {
+  useScrollReveal()
   const tl = useRef<HTMLDivElement>(null)
   useGSAP(
     () => {

@@ -23,8 +23,8 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /scbpalappuram/
-      # Deep links (e.g. /scbpalappuram/contact) load the app instead of a GitHub 404
-      - run: cp dist/index.html dist/404.html && touch dist/.nojekyll
+      # npm run build also writes dist/<route>/index.html for every page (HTTP 200 on direct visits) and 404.html
+      - run: touch dist/.nojekyll
       - name: Publish dist to gh-pages
         working-directory: dist
         run: |
