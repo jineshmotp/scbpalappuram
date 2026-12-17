@@ -18,12 +18,15 @@ export default function Branches() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia()
-      mm.add(MOTION_OK, () => {
+      mm.add({ motion: MOTION_OK, wide: '(min-width: 900px)' }, (ctx) => {
+        // sideways slide only where there is room; on phones a sideways offset would widen the page
+        const side = ctx.conditions?.wide ? 50 : 0
+        if (!ctx.conditions?.motion) return
         gsap.utils.toArray<HTMLElement>('.branch').forEach((card, i) => {
           // cards slide in from alternating sides; the number spins in, then each detail line follows
           gsap
             .timeline({ scrollTrigger: { trigger: card, start: 'top 86%', once: true } })
-            .from(card, { autoAlpha: 0, x: i === 0 ? 0 : i % 2 ? -50 : 50, y: 40, duration: 0.8, ease: 'power3.out' })
+            .from(card, { autoAlpha: 0, x: i === 0 ? 0 : i % 2 ? -side : side, y: 40, duration: 0.8, ease: 'power3.out' })
             .from(card.querySelector('.branch__no'), { scale: 0, rotate: -180, duration: 0.7, ease: 'back.out(2)' }, 0.2)
             .from(card.querySelectorAll('.branch__top, .branch__line, .link-more'), { autoAlpha: 0, x: -16, duration: 0.45, stagger: 0.07 }, 0.3)
         })

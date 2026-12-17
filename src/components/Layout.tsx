@@ -2,6 +2,7 @@ import { Suspense, useEffect, useRef, type ReactNode } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from '../lib/gsap'
 import { Ml } from './bits'
+import ChatBot from './ChatBot'
 import Footer from './Footer'
 import Header from './Header'
 
@@ -36,6 +37,7 @@ export default function Layout() {
         </Suspense>
       </main>
       <Footer />
+      <ChatBot />
     </>
   )
 }
