@@ -1,4 +1,5 @@
 import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from './gsap'
+import { addTilt, FINE_POINTER } from './tilt'
 
 /**
  * Site-wide scroll choreography (GSAP + ScrollTrigger), called once per page.
@@ -14,7 +15,6 @@ const ITEMS = [
   '.quick__item',
   '.fact',
   '.news-card',
-  '.branch',
   '.service',
   '.board__card',
   '.achieve__item',
@@ -23,7 +23,6 @@ const ITEMS = [
   '.contact__card',
   '.ledger',
   '.branches-glare',
-  '.branch-strip__item',
   '.more-card',
   '.scheme',
   '.calc',
@@ -31,6 +30,10 @@ const ITEMS = [
   '.rates__table-wrap',
   '.rates-home__list li',
 ]
+  .map((s) => `#main ${s}`)
+  .join(', ')
+/** Cards that lean toward the mouse pointer on hover (site-wide; big panels like the calculator are left out). */
+const TILT = ['.service', '.board__card', '.achieve__item', '.ev-info__card', '.steps > li', '.contact__card', '.more-card', '.news-card']
   .map((s) => `#main ${s}`)
   .join(', ')
 const PHOTOS = '#main figure:not(.news-card__media):not(.scheme__media) img'
@@ -51,12 +54,22 @@ export function useScrollReveal() {
         })
       })
 
-      gsap.set(ITEMS, { autoAlpha: 0, y: 44 })
+      // cards flip up into place from a slight 3D angle, a row at a time
+      gsap.set(ITEMS, { autoAlpha: 0, y: 56, rotationX: -22, scale: 0.96, transformPerspective: 900, transformOrigin: '50% 0%' })
       ScrollTrigger.batch(ITEMS, {
         start: 'top 90%',
         once: true,
         onEnter: (batch) =>
-          gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.09, overwrite: true }),
+          gsap.to(batch, {
+            autoAlpha: 1,
+            y: 0,
+            rotationX: 0,
+            scale: 1,
+            duration: 1,
+            ease: 'power3.out',
+            stagger: 0.1,
+            overwrite: true,
+          }),
       })
 
       gsap.utils.toArray<HTMLElement>(PHOTOS).forEach((img) => {
@@ -74,6 +87,7 @@ export function useScrollReveal() {
         scrollTrigger: { trigger: '#main .facts', start: 'top 85%', once: true },
       })
     })
+    mm.add(`${MOTION_OK} and ${FINE_POINTER}`, () => addTilt(gsap.utils.toArray<HTMLElement>(TILT), 6))
     return () => mm.revert()
   }, [])
 }

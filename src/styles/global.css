@@ -2897,3 +2897,220 @@ p {
 .site-header::before {
   background: rgba(255, 252, 248, 0.94) !important;
 }
+
+/* ---- Branch cards: route + pins (Home), hover flood + tilt (Dec 2026) ---- */
+.branch-strip__track {
+  position: relative;
+  margin-top: 1.25rem;
+}
+.branch-strip__track .branch-strip__list {
+  margin-top: 0;
+  perspective: 1000px;
+}
+.branch-strip__route {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .branch-strip__route {
+    display: block;
+    position: absolute;
+    left: 2%;
+    right: 2%;
+    top: 46px;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--gold-bright) 0 10px, transparent 10px 18px);
+    transform-origin: left center;
+    z-index: 0;
+  }
+}
+.branch-strip__item {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 1.2rem 1.2rem 1.25rem;
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.branch-strip__item:hover {
+  transform: none;
+  translate: 0 -8px;
+  border-color: transparent;
+  box-shadow: 0 26px 50px -24px rgba(46, 10, 15, 0.55);
+}
+/* maroon floods up from the bottom on hover */
+.branch-strip__item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(160deg, var(--brand), var(--brand-ink));
+  clip-path: circle(0% at 50% 110%);
+  transition: clip-path 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.branch-strip__item:hover::before,
+.branch-strip__item:focus-within::before {
+  clip-path: circle(150% at 50% 110%);
+}
+.branch-strip__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.3rem;
+}
+.branch-strip__pin {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50% 50% 50% 8px;
+  rotate: -45deg;
+  background: var(--brand);
+  color: #fff;
+  box-shadow: 0 8px 18px -8px rgba(125, 22, 33, 0.7);
+  transition:
+    background 0.35s ease,
+    color 0.35s ease,
+    scale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.branch-strip__pin svg {
+  rotate: 45deg;
+}
+.branch-strip__no {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--brand-line);
+  transition: color 0.35s ease;
+}
+.branch-strip__name,
+.branch-strip__ml,
+.branch-strip__tel {
+  transition: color 0.35s ease;
+}
+.branch-strip__item:hover .branch-strip__pin,
+.branch-strip__item:focus-within .branch-strip__pin {
+  background: var(--gold-bright);
+  color: var(--brand-ink);
+  scale: 1.12;
+}
+.branch-strip__item:hover .branch-strip__no,
+.branch-strip__item:focus-within .branch-strip__no {
+  color: rgba(251, 243, 236, 0.35);
+}
+.branch-strip__item:hover .branch-strip__name,
+.branch-strip__item:hover .branch-strip__tel,
+.branch-strip__item:focus-within .branch-strip__name,
+.branch-strip__item:focus-within .branch-strip__tel {
+  color: var(--on-dark);
+}
+.branch-strip__item:hover .branch-strip__ml,
+.branch-strip__item:focus-within .branch-strip__ml {
+  color: rgba(251, 243, 236, 0.75);
+}
+
+/* Branches page */
+.branches {
+  perspective: 1200px;
+}
+.branch {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.branch::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: linear-gradient(180deg, var(--brand), var(--gold-bright));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.branch:hover {
+  translate: 0 -6px;
+  border-color: rgba(125, 22, 33, 0.3);
+  box-shadow: 0 28px 56px -30px rgba(46, 10, 15, 0.5);
+}
+.branch:hover::before {
+  transform: scaleY(1);
+}
+.branch__no {
+  transition:
+    background 0.35s ease,
+    color 0.35s ease,
+    rotate 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.35s ease;
+}
+.branch:hover .branch__no {
+  background: var(--gold-bright);
+  color: var(--brand-ink);
+  rotate: 360deg;
+  box-shadow: 0 0 0 6px var(--gold-soft);
+}
+.branch:hover .branch__line:first-of-type svg {
+  animation: pin-hop 0.6s ease;
+}
+@keyframes pin-hop {
+  40% { translate: 0 -6px; }
+  70% { translate: 0 1px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .branch-strip__item::before,
+  .branch::before { transition: none; }
+  .branch:hover .branch__line svg { animation: none; }
+  .branch:hover .branch__no { rotate: 0deg; }
+}
+
+/* header: solid so page text never shows through */
+.site-header::before {
+  background: var(--paper) !important;
+}
+
+/* ---- Site-wide card mouse-over: lift, gold edge, icon pop (all pages) ---- */
+#main :is(.service, .board__card, .achieve__item, .ev-info__card, .steps > li, .contact__card, .more-card, .news-card) {
+  transform-style: preserve-3d;
+  transition:
+    translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+#main :is(.service, .board__card, .achieve__item, .ev-info__card, .steps > li, .more-card, .news-card):is(:hover, :focus-within) {
+  translate: 0 -6px;
+  border-color: rgba(125, 22, 33, 0.3);
+  box-shadow:
+    inset 0 3px 0 var(--gold-bright),
+    0 26px 50px -28px rgba(46, 10, 15, 0.5);
+}
+#main .contact__card:is(:hover, :focus-visible) {
+  translate: 0 -6px;
+  box-shadow: 0 26px 50px -24px rgba(46, 10, 15, 0.5);
+}
+#main :is(.quick__item, .service, .board__card, .achieve__item, .ev-info__card, .steps > li, .contact__card, .more-card) svg {
+  transition:
+    scale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    rotate 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    color 0.3s ease;
+}
+#main :is(.quick__item, .service, .board__card, .achieve__item, .ev-info__card, .steps > li, .contact__card, .more-card):hover svg:first-of-type {
+  scale: 1.15;
+  rotate: -8deg;
+}
+@media (prefers-reduced-motion: reduce) {
+  #main :is(.quick__item, .service, .board__card, .achieve__item, .ev-info__card, .steps > li, .contact__card, .more-card, .news-card):hover {
+    translate: none;
+  }
+  #main :is(.quick__item, .service, .board__card, .achieve__item, .ev-info__card, .steps > li, .contact__card, .more-card):hover svg {
+    scale: none;
+    rotate: none;
+  }
+}

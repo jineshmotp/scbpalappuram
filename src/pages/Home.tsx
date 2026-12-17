@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Link } from "react-router";
 import StatNumber from "../components/StatNumber";
 import SpotlightCard from "../components/reactbits/SpotlightCard";
@@ -17,6 +17,7 @@ import Counter from "../components/reactbits/Counter";
 import OpenBadge from "../components/OpenBadge";
 import { gsap, MOTION_OK, useGSAP } from "../lib/gsap";
 import { useScrollReveal } from "../lib/useScrollReveal";
+import { addTilt, FINE_POINTER } from "../lib/tilt";
 
 const SLIDES = [
   {
@@ -34,7 +35,22 @@ const SLIDES = [
 ] as const;
 const SLIDE_MS = 6500;
 
+// ShinyText needs a real colour (it can't read currentColor): cream where the panel is dark (≥960px), maroon on the light mobile panel
+const WIDE = "(min-width: 960px)";
+function useWide() {
+  return useSyncExternalStore(
+    (cb) => {
+      const mq = window.matchMedia(WIDE);
+      mq.addEventListener("change", cb);
+      return () => mq.removeEventListener("change", cb);
+    },
+    () => window.matchMedia(WIDE).matches,
+    () => true,
+  );
+}
+
 function Hero() {
+  const wide = useWide();
   const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -215,8 +231,8 @@ function Hero() {
       <aside className="hero__panel" aria-label="EV charging station">
         <p className="hero__panel-title">
           <ShinyText
-            color="currentColor"
-            shineColor="#e9c97a"
+            color={wide ? "#fbf3ec" : "#7d1621"}
+            shineColor={wide ? "#e9c97a" : "#c9a04a"}
             speed={3.2}
             delay={2}
           >
@@ -377,31 +393,8 @@ function AboutAndServices() {
           .from(".key-card__bar", { scaleX: 0, duration: 0.8, ease: "power3.inOut", stagger: 0.12 }, 0.45);
       });
       // Mouse over: the card tilts toward the pointer (mouse / trackpad only)
-      mm.add(`${MOTION_OK} and (hover: hover) and (pointer: fine)`, () => {
-        const cards = gsap.utils.toArray<HTMLElement>(".key-card");
-        const offs = cards.map((card) => {
-          gsap.set(card, { transformPerspective: 800 });
-          const rx = gsap.quickTo(card, "rotationX", { duration: 0.5, ease: "power3.out" });
-          const ry = gsap.quickTo(card, "rotationY", { duration: 0.5, ease: "power3.out" });
-          const move = (e: PointerEvent) => {
-            const r = card.getBoundingClientRect();
-            const x = (e.clientX - r.left) / r.width - 0.5;
-            const y = (e.clientY - r.top) / r.height - 0.5;
-            ry(x * 10);
-            rx(-y * 10);
-          };
-          const leave = () => {
-            rx(0);
-            ry(0);
-          };
-          card.addEventListener("pointermove", move);
-          card.addEventListener("pointerleave", leave);
-          return () => {
-            card.removeEventListener("pointermove", move);
-            card.removeEventListener("pointerleave", leave);
-          };
-        });
-        return () => offs.forEach((off) => off());
+      mm.add(`${MOTION_OK} and ${FINE_POINTER}`, () => {
+        return addTilt(gsap.utils.toArray<HTMLElement>(".key-card"));
       });
       return () => mm.revert();
     },
@@ -680,8 +673,30 @@ function RatesAndCalc() {
 }
 
 function BranchStrip() {
+  const root = useRef<HTMLElement>(null);
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        // the route draws across, the cards flip up onto it, then each pin drops into place
+        gsap
+          .timeline({ scrollTrigger: { trigger: ".branch-strip__track", start: "top 80%", once: true } })
+          .from(".branch-strip__route", { scaleX: 0, duration: 1.1, ease: "power2.inOut" }, 0)
+          .from(
+            ".branch-strip__item",
+            { autoAlpha: 0, y: 60, rotationX: -40, transformOrigin: "50% 0%", transformPerspective: 900, duration: 0.85, ease: "power3.out", stagger: 0.11 },
+            0.1,
+          )
+          .from(".branch-strip__pin", { y: -46, autoAlpha: 0, duration: 0.75, ease: "bounce.out", stagger: 0.11 }, 0.45)
+          .from(".branch-strip__no", { autoAlpha: 0, x: 10, duration: 0.4, stagger: 0.11 }, 0.7);
+      });
+      mm.add(`${MOTION_OK} and ${FINE_POINTER}`, () => addTilt(gsap.utils.toArray<HTMLElement>(".branch-strip__item"), 12));
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
   return (
-    <section className="section branch-strip" aria-labelledby="branch-strip-h">
+    <section ref={root} className="section branch-strip" aria-labelledby="branch-strip-h">
       <div className="container">
         <div className="row-head">
           <h2 className="h2" id="branch-strip-h">
@@ -691,22 +706,31 @@ function BranchStrip() {
             All branch details
           </Link>
         </div>
-        <ul className="branch-strip__list">
-          {BRANCHES.map((b) => (
-            <li key={b.name} className="branch-strip__item">
-              <span className="branch-strip__name">
-                {b.name}
-                {b.nameMl && <Ml className="branch-strip__ml">{b.nameMl}</Ml>}
-              </span>
-              {b.hours && <OpenBadge hours={b.hours} />}
-              {b.phone && (
-                <a href={telHref(b.phone)} className="branch-strip__tel">
-                  <Icon name="phone" size={16} /> {b.phone}
-                </a>
-              )}
-            </li>
-          ))}
-        </ul>
+        <div className="branch-strip__track">
+          <span className="branch-strip__route" aria-hidden="true" />
+          <ul className="branch-strip__list">
+            {BRANCHES.map((b, i) => (
+              <li key={b.name} className="branch-strip__item">
+                <span className="branch-strip__head" aria-hidden="true">
+                  <span className="branch-strip__pin">
+                    <Icon name="pin" size={22} />
+                  </span>
+                  <span className="branch-strip__no">{String(i + 1).padStart(2, "0")}</span>
+                </span>
+                <span className="branch-strip__name">
+                  {b.name}
+                  {b.nameMl && <Ml className="branch-strip__ml">{b.nameMl}</Ml>}
+                </span>
+                {b.hours && <OpenBadge hours={b.hours} />}
+                {b.phone && (
+                  <a href={telHref(b.phone)} className="branch-strip__tel">
+                    <Icon name="phone" size={16} /> {b.phone}
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
