@@ -264,7 +264,7 @@ function EnergyPath() {
           </p>
         </div>
         <figure className="energy__photo">
-          <img src="/images/ev-station.jpg" width={744} height={350} loading="lazy" decoding="async" alt="The SRK SCB EV charging station canopy with a Zeon fast charger, behind the bank's Lakkidi branch" />
+          <img src={`${import.meta.env.BASE_URL}images/ev-station.jpg`} width={744} height={350} loading="lazy" decoding="async" alt="The SRK SCB EV charging station canopy with a Zeon fast charger, behind the bank's Lakkidi branch" />
           <figcaption>
             {EV.address}, behind the Lakkidi branch
           </figcaption>

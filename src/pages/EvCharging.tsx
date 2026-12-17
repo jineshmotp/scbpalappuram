@@ -62,7 +62,7 @@ export default function EvCharging() {
       <section className="section">
         <div className="container ev-station">
           <figure className="ev-station__photo">
-            <img src="/images/ev-station.jpg" width={744} height={350} loading="lazy" decoding="async" alt="The SRK SCB EV charging station canopy with a Zeon fast charger, behind the bank's Lakkidi branch" />
+            <img src={`${import.meta.env.BASE_URL}images/ev-station.jpg`} width={744} height={350} loading="lazy" decoding="async" alt="The SRK SCB EV charging station canopy with a Zeon fast charger, behind the bank's Lakkidi branch" />
           </figure>
           <div>
             <h2 className="h2">

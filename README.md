@@ -60,3 +60,9 @@ Everything shown with a dashed gold **Placeholder** box, plus:
 - Fonts are self-hosted (Anek Malayalam + Anek Latin via Fontsource); no Google Fonts requests.
 - All motion respects `prefers-reduced-motion` (GSAP `matchMedia`); Malayalam is never split per character, so conjuncts render correctly.
 - Project-level Claude skills are in `.claude/skills` (frontend-design, GSAP, React Bits). `.claude/` is gitignored and must stay on this Mac.
+
+## Hosting (free, GitHub Pages)
+
+Every push to `main` on https://github.com/jineshmotp/scbpalappuram builds and publishes the site with `.github/workflows/pages.yml` at https://jineshmotp.github.io/scbpalappuram/.
+One-time setup in the repo: Settings → Pages → Source: **GitHub Actions**.
+The build sets `BASE_PATH=/scbpalappuram/`; local `npm run dev` still runs at `/`.

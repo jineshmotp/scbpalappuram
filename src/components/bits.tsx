@@ -24,5 +24,5 @@ export function Placeholder({ children, inline }: { children: ReactNode; inline?
  * Replace public/images/logo-interim.png with the bank's original logo file when it arrives.
  */
 export function Seal({ size = 56 }: { size?: number }) {
-  return <img src="/images/logo-interim.png" width={size} height={size} alt="SRKSCB logo" className="seal" decoding="async" />
+  return <img src={`${import.meta.env.BASE_URL}images/logo-interim.png`} width={size} height={size} alt="SRKSCB logo" className="seal" decoding="async" />
 }
