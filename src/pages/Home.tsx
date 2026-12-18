@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import StatNumber from "../components/StatNumber";
 import SpotlightCard from "../components/reactbits/SpotlightCard";
@@ -7,7 +7,6 @@ import ShinyText from "../components/reactbits/ShinyText";
 import GlareHover from "../components/reactbits/GlareHover";
 import AnimatedContent from "../components/reactbits/AnimatedContent";
 import Icon from "../components/Icon";
-import SolarScene from "../components/SolarScene";
 import ContactBand from "../components/ContactBand";
 import { Ml } from "../components/bits";
 import NewsCard from "../components/NewsCard";
@@ -25,32 +24,17 @@ const SLIDES = [
     label: "Photo of the bank’s building at Palappuram",
   },
   {
-    key: "photo",
-    label: "Photo of the bank’s EV charging station at Lakkidi Koottupatha",
+    key: "neethi",
+    label: "Photo of the bank’s Neethi Medicals at Lakkidi Koottupatha",
   },
   {
-    key: "art",
-    label: "Illustration: solar energy to the charger to your vehicle",
+    key: "photo",
+    label: "Photo of the bank’s EV charging station at Lakkidi Koottupatha",
   },
 ] as const;
 const SLIDE_MS = 6500;
 
-// ShinyText needs a real colour (it can't read currentColor): cream where the panel is dark (≥960px), maroon on the light mobile panel
-const WIDE = "(min-width: 960px)";
-function useWide() {
-  return useSyncExternalStore(
-    (cb) => {
-      const mq = window.matchMedia(WIDE);
-      mq.addEventListener("change", cb);
-      return () => mq.removeEventListener("change", cb);
-    },
-    () => window.matchMedia(WIDE).matches,
-    () => true,
-  );
-}
-
 function Hero() {
-  const wide = useWide();
   const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -136,7 +120,7 @@ function Hero() {
           className={`hero__slide hero__slide--bank${active === 0 ? " is-active" : ""}`}
           role="group"
           aria-roledescription="slide"
-          aria-label={`1 of 3: ${SLIDES[0].label}`}
+          aria-label={`1 of ${SLIDES.length}: ${SLIDES[0].label}`}
           aria-hidden={active !== 0}
         >
           <img
@@ -149,11 +133,27 @@ function Hero() {
           />
         </div>
         <div
-          className={`hero__slide${active === 1 ? " is-active" : ""}`}
+          className={`hero__slide hero__slide--neethi${active === 1 ? " is-active" : ""}`}
           role="group"
           aria-roledescription="slide"
-          aria-label={`2 of 3: ${SLIDES[1].label}`}
+          aria-label={`2 of ${SLIDES.length}: ${SLIDES[1].label}`}
           aria-hidden={active !== 1}
+        >
+          <img
+            src={`${import.meta.env.BASE_URL}images/neethi-medicals.webp`}
+            width={1200}
+            height={900}
+            loading="lazy"
+            decoding="async"
+            alt="SRK SCB Neethi Medicals, the bank's medical store at Lakkidi Koottupatha, with its blue sign beside the bank's red sign"
+          />
+        </div>
+        <div
+          className={`hero__slide${active === 2 ? " is-active" : ""}`}
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`3 of ${SLIDES.length}: ${SLIDES[2].label}`}
+          aria-hidden={active !== 2}
         >
           <img
             src={`${import.meta.env.BASE_URL}images/ev-station.jpg`}
@@ -163,15 +163,6 @@ function Hero() {
             decoding="async"
             alt="The SRK SCB EV charging station canopy with a Zeon fast charger, behind the bank's Lakkidi branch"
           />
-        </div>
-        <div
-          className={`hero__slide hero__slide--art${active === 2 ? " is-active" : ""}`}
-          role="group"
-          aria-roledescription="slide"
-          aria-label={`3 of 3: ${SLIDES[2].label}`}
-          aria-hidden={active !== 2}
-        >
-          <SolarScene delay={0.4} />
         </div>
         <div className="hero__dots">
           {SLIDES.map((sl, i) => (
@@ -229,50 +220,76 @@ function Hero() {
       </div>
 
       <aside className="hero__panel" aria-label="EV charging station">
-        <p className="hero__panel-title">
-          <ShinyText
-            color={wide ? "#fbf3ec" : "#7d1621"}
-            shineColor={wide ? "#e9c97a" : "#c9a04a"}
-            speed={3.2}
-            delay={2}
-          >
-            Solar based EV charging station
-          </ShinyText>
-        </p>
+        <div className="hero__panel-head">
+          <svg className="hero__leaf" viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 44c-1-9-6-15-15-19 2 10 7 16 15 19Z" fill="currentColor" opacity=".75" />
+            <path d="M24 44c1-9 6-15 15-19-2 10-7 16-15 19Z" fill="currentColor" opacity=".75" />
+            <path d="M24 42C17 32 17 18 24 5c7 13 7 27 0 37Z" fill="currentColor" />
+          </svg>
+          <p className="hero__panel-title">
+            <ShinyText
+              color="#fbf3ec"
+              shineColor="#e9c97a"
+              speed={3.2}
+              delay={2}
+            >
+              Solar based EV charging station
+            </ShinyText>
+          </p>
+        </div>
         <div className="hero__pill">
-          <Icon name="bolt" size={30} />
+          <span className="hero__pill-icon">
+            <Icon name="bolt" size={24} />
+          </span>
           <span>
             <strong>{BANK.evPowerKw} kW</strong>
             <small>Super fast charging</small>
           </span>
         </div>
-        <div className="hero__ring">
-          <svg
-            className="hero__ring-arc"
-            viewBox="0 0 168 168"
-            aria-hidden="true"
-          >
-            <circle
-              cx="84"
-              cy="84"
-              r="80"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeDasharray="440 63"
-              transform="rotate(-70 84 84)"
-            />
+        <div className="hero__panel-row">
+          <div className="hero__ring">
+            <svg
+              className="hero__ring-arc"
+              viewBox="0 0 168 168"
+              aria-hidden="true"
+            >
+              <circle
+                cx="84"
+                cy="84"
+                r="80"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeDasharray="440 63"
+                transform="rotate(-70 84 84)"
+              />
+            </svg>
+            <Icon name="clock" size={30} />
+            <span>
+              <strong>24 hr</strong>
+              <small>
+                Open 24x7
+                <br />
+                <Ml>എല്ലാ ദിവസവും</Ml>
+              </small>
+            </span>
+          </div>
+          {/* line art: charger and car, like the station itself */}
+          <svg className="hero__charger" viewBox="0 0 150 110" aria-hidden="true">
+            <g fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="8" y="10" width="34" height="88" rx="5" />
+              <rect x="15" y="20" width="20" height="18" rx="2" />
+              <path d="M27 50l-5 9h7l-5 9" />
+              <path d="M2 98h48" />
+              <path d="M42 34h10a6 6 0 0 1 6 6v30" />
+              <path d="M62 86V70c0-4 3-7 6-8l14-14c2-2 5-3 8-3h24c3 0 6 1 8 3l12 13c4 1 7 4 7 8v17" />
+              <path d="M72 86h62" />
+              <circle cx="78" cy="88" r="9" />
+              <circle cx="128" cy="88" r="9" />
+              <path d="M84 50l-8 11h56l-9-11" />
+            </g>
           </svg>
-          <Icon name="clock" size={30} />
-          <span>
-            <strong>24 hr</strong>
-            <small>
-              Service, every day
-              <br />
-              <Ml>എല്ലാ ദിവസവും</Ml>
-            </small>
-          </span>
         </div>
       </aside>
     </section>

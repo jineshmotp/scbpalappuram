@@ -3963,3 +3963,432 @@ small,
     height: 96px;
   }
 }
+
+/* ---- Hero EV panel, like the preview: big burgundy swoop with a gold rim, leaf mark,
+        cream 60 kW pill with a gold bolt, 24 hr ring beside a charger-and-car line drawing ---- */
+.hero__panel-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.hero__leaf {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  color: var(--gold-bright);
+}
+.hero__pill-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  color: #fff;
+}
+.hero__pill-icon svg {
+  color: #fff !important;
+}
+.hero__panel-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.hero__charger {
+  display: none;
+}
+@media (min-width: 960px) {
+  .hero__panel {
+    width: 360px;
+    padding: 2.5rem 1.75rem 6rem 4.5rem;
+    align-items: stretch;
+    background:
+      radial-gradient(70% 45% at 100% 0%, rgba(198, 154, 69, 0.2), transparent 70%),
+      linear-gradient(165deg, #8e1d2e 0%, var(--brand) 40%, var(--brand-dusk) 100%);
+    /* the swoop: a tall elliptical top-left corner, traced by a thin gold rim */
+    border-radius: 62% 0 0 0 / 100% 0 0 0;
+    box-shadow:
+      -3px 0 0 rgba(198, 154, 69, 0.9),
+      -14px 0 0 rgba(125, 23, 38, 0.12);
+  }
+  .hero__panel-title {
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.18;
+  }
+  .hero__pill {
+    padding: 0.5rem 1.25rem 0.5rem 0.55rem;
+    gap: 0.8rem;
+  }
+  .hero__pill strong {
+    font-family: var(--font-body);
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--brand);
+  }
+  .hero__ring {
+    width: 136px;
+    height: 136px;
+    flex: none;
+  }
+  .hero__ring strong {
+    font-family: var(--font-body);
+    font-size: 2rem;
+    font-weight: 800;
+  }
+  .hero__ring small {
+    font-size: 0.78rem;
+  }
+  .hero__charger {
+    display: block;
+    width: 120px;
+    height: auto;
+    color: var(--on-dark);
+    opacity: 0.9;
+  }
+}
+@media (min-width: 1300px) {
+  .hero__panel {
+    width: 420px;
+    padding-left: 6rem;
+  }
+  .hero__media {
+    width: 70%;
+  }
+}
+@media (max-width: 959px) {
+  .hero__leaf {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* ---- Hero photo shown whole (Dec 2026): a framed photo between the copy and the EV panel,
+        at the photo's own shape, so the bank building is never cut ---- */
+.hero__slide--bank img {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+@media (max-width: 959px) {
+  .hero__media {
+    aspect-ratio: 1601 / 983;
+  }
+}
+@media (min-width: 960px) {
+  .hero__copy {
+    max-width: 30rem;
+  }
+  .hero__media {
+    top: calc(50% - 1.75rem);
+    bottom: auto;
+    width: auto !important;
+    aspect-ratio: 1601 / 983;
+    translate: 0 -50%;
+    border-radius: var(--r-lg);
+    box-shadow:
+      0 0 0 6px var(--surface),
+      0 28px 60px -28px rgba(74, 13, 23, 0.45);
+  }
+  .hero__media::after {
+    display: none;
+  }
+  .hero__slide img {
+    object-position: 50% 50%;
+  }
+  .hero__slide--art {
+    padding: 1.25rem 1.5rem;
+  }
+  .hero__dots {
+    left: 50%;
+    bottom: 0.9rem;
+  }
+  .hero__panel {
+    width: 360px !important;
+    padding-left: 4.25rem !important;
+  }
+}
+@media (min-width: 960px) {
+  /* the copy column width drives both the headline size (its longest Malayalam line is
+     about 11.2em wide) and where the photo starts, so the two never overlap */
+  .hero {
+    --hero-copy: clamp(21rem, 32vw, 30rem);
+  }
+  .hero__copy {
+    max-width: var(--hero-copy);
+  }
+  .hero__title {
+    font-size: calc(var(--hero-copy) / 11.5);
+  }
+  .hero__media {
+    left: calc(max(var(--gutter), (100% - 1280px) / 2) + var(--hero-copy) + 2.5rem);
+    right: 365px;
+  }
+}
+@media (min-width: 960px) and (max-width: 1199px) {
+  .hero__panel {
+    width: 300px !important;
+    padding-left: 3rem !important;
+  }
+  .hero__media {
+    right: 315px;
+  }
+  .hero__charger {
+    display: none;
+  }
+}
+/* phones and tablets: the EV panel is a burgundy card with the same swoop and gold rim */
+@media (max-width: 959px) {
+  .hero__panel {
+    margin: 1.1rem var(--gutter) 0;
+    padding: 1.25rem 1.1rem 1.1rem 1.25rem !important;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    color: var(--on-dark);
+    background:
+      radial-gradient(70% 60% at 100% 0%, rgba(198, 154, 69, 0.22), transparent 70%),
+      linear-gradient(160deg, #8e1d2e 0%, var(--brand) 45%, var(--brand-dusk) 100%);
+    border-radius: 56px var(--r-md) var(--r-md) var(--r-md);
+    box-shadow: -3px -2px 0 rgba(198, 154, 69, 0.85);
+  }
+  .hero {
+    padding-bottom: 4.5rem;
+  }
+  .hero__panel-head {
+    grid-column: 1 / -1;
+  }
+  .hero__panel-title {
+    font-size: 1.15rem;
+    color: var(--on-dark);
+  }
+  .hero__pill,
+  .hero__ring {
+    border: 0;
+    padding: 0.6rem 0.75rem;
+  }
+  .hero__pill {
+    background: rgba(255, 252, 248, 0.96);
+    border-radius: 999px;
+    gap: 0.55rem;
+  }
+  .hero__pill-icon {
+    width: 38px;
+    height: 38px;
+  }
+  .hero__pill strong {
+    font-family: var(--font-body);
+    font-weight: 800;
+    color: var(--brand);
+  }
+  .hero__panel-row,
+  .hero__ring {
+    min-width: 0;
+  }
+  .hero__ring {
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 252, 248, 0.08);
+    box-shadow: inset 0 0 0 1px rgba(198, 154, 69, 0.55);
+    color: var(--on-dark);
+  }
+  .hero__ring svg:not(.hero__ring-arc) {
+    color: var(--gold-bright);
+  }
+  .hero__ring strong {
+    font-family: var(--font-body);
+    font-weight: 800;
+  }
+  .hero__ring small {
+    color: rgba(251, 243, 236, 0.85);
+  }
+}
+@media (max-width: 559px) {
+  .fact {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+  .fact__icon {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ---- Hero as the mockup's wide banner (Dec 2026): short hero, the bank photo edge to edge
+        from the copy to under the EV panel's swoop (no frame), cream fade into the copy ---- */
+@media (min-width: 960px) {
+  .hero {
+    --hero-copy: clamp(21rem, 27vw, 26rem);
+    min-height: 0;
+  }
+  .hero__grid {
+    min-height: clamp(340px, 25.5vw, 430px);
+    align-content: center;
+    padding-block: 1.4rem 4.1rem;
+  }
+  .hero__title {
+    font-size: calc(var(--hero-copy) / 12.4);
+    line-height: 1.14;
+    margin-bottom: 0.6rem;
+  }
+  .hero__sub {
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+  /* the English line repeats the Malayalam one; desktop keeps the banner short like the mockup */
+  .hero__en {
+    display: none;
+  }
+  .hero__cta {
+    flex-wrap: nowrap;
+    margin-top: 0.9rem;
+  }
+  .hero__cta .btn {
+    padding-inline: 1.1rem;
+    padding-block: 0.6rem;
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+  .hero__media {
+    top: 0 !important;
+    bottom: 0 !important;
+    left: calc(max(var(--gutter), (100% - 1280px) / 2) + var(--hero-copy) - 1rem) !important;
+    right: 330px !important;
+    width: auto !important;
+    aspect-ratio: auto !important;
+    translate: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .hero__media::after {
+    display: block !important;
+    background: linear-gradient(90deg, #fdf9f5 0%, rgba(253, 249, 245, 0.7) 5%, rgba(253, 249, 245, 0) 13%) !important;
+  }
+  .hero__slide img {
+    object-fit: cover;
+    object-position: 50% 66% !important;
+  }
+  .hero__dots {
+    bottom: 4.2rem !important;
+  }
+  .hero__panel {
+    width: 330px !important;
+    padding: 1.1rem 1.5rem 4.1rem 4rem !important;
+    justify-content: center !important;
+    gap: 0.6rem !important;
+    border-radius: 48% 0 0 0 / 100% 0 0 0 !important;
+  }
+  .hero__panel-title {
+    font-size: 1.35rem !important;
+  }
+  .hero__ring {
+    width: 100px !important;
+    height: 100px !important;
+  }
+  .hero__ring strong {
+    font-size: 1.5rem !important;
+  }
+  .hero__charger {
+    width: 100px !important;
+  }
+}
+@media (min-width: 960px) and (max-width: 1199px) {
+  .hero__media {
+    right: 230px !important;
+  }
+  .hero__panel {
+    width: 270px !important;
+    padding-left: 3rem !important;
+  }
+}
+@media (min-width: 960px) {
+  .hero__est {
+    margin-bottom: 0.5rem;
+  }
+  .hero__est + .hero__est,
+  .hero__est-sub {
+    margin-top: 0;
+  }
+  /* the small burgundy swoop with a gold rim in the banner's top-left corner, as in the mockup */
+  .hero:not(.x)::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    left: -150px;
+    top: -170px;
+    width: 230px;
+    height: 330px;
+    border-radius: 50%;
+    background: linear-gradient(160deg, #8e1d2e, var(--brand-dusk));
+    box-shadow: 4px 4px 0 rgba(198, 154, 69, 0.8);
+    pointer-events: none;
+  }
+  .hero__panel-title {
+    font-size: 1.2rem !important;
+  }
+}
+@media (max-width: 1299px) {
+  .hero:not(.x)::before {
+    display: none;
+  }
+}
+@media (min-width: 960px) and (max-width: 1399px) {
+  .hero__est {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+  .hero__est-rule {
+    width: 1.5rem;
+  }
+}
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .hero__media {
+    right: 300px !important;
+  }
+  .hero__panel {
+    width: 300px !important;
+    padding-left: 3.25rem !important;
+  }
+}
+/* Neethi Medicals: keep the blue sign in view in the wide banner */
+.hero__slide--neethi img {
+  object-position: 50% 42% !important;
+}
+
+/* ---- Photo meets the EV panel's curve with no gap (Dec 2026): the panel width is one
+        variable; its curve reaches 30% of that width in, and the photo runs 30% under it ---- */
+@media (min-width: 960px) {
+  .hero {
+    --panel-w: 330px;
+  }
+  .hero__panel {
+    width: var(--panel-w) !important;
+    border-radius: 30% 0 0 0 / 100% 0 0 0 !important;
+    padding-left: calc(var(--panel-w) * 0.2) !important;
+  }
+  .hero__media {
+    right: calc(var(--panel-w) * 0.72) !important;
+  }
+}
+@media (min-width: 960px) and (max-width: 1199px) {
+  .hero {
+    --panel-w: 270px;
+  }
+}
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .hero {
+    --panel-w: 300px;
+  }
+}
+@media (min-width: 1700px) {
+  .hero {
+    --panel-w: 360px;
+  }
+}
+@media (max-width: 1499px) {
+  .hero:not(.x)::before {
+    display: none;
+  }
+}
