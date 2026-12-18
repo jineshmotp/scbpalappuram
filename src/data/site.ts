@@ -156,8 +156,9 @@ export const SCHEMES = [
 ] as const
 
 export const OTHER_SERVICES = [
-  { ml: 'നീതി മെഡിക്കൽസ്', en: 'SRK SCB Neethi Medicals', where: 'Bank building, Lakkidi Koottupatha', whereMl: 'ബാങ്ക് ബിൽഡിംഗ്, ലക്കിടി കൂട്ടുപാത', phone: '', icon: 'medical' },
-  { ml: 'രാസവളം ഡിപ്പോ', en: 'Fertiliser depot', where: 'Old bank building, Palappuram', whereMl: 'പഴയ ബാങ്ക് ബിൽഡിംഗ്', phone: '9539585275', icon: 'leaf' },
+  // phone from the shop's own sign (photo, Dec 2026)
+  { ml: 'നീതി മെഡിക്കൽസ്', en: 'SRK SCB Neethi Medicals', what: 'A medical store run by the bank', where: 'Bank building, Lakkidi Koottupatha', whereMl: 'ബാങ്ക് ബിൽഡിംഗ്, ലക്കിടി കൂട്ടുപാത', phone: '9188295898', icon: 'medical', image: 'images/neethi-medicals.webp', map: 'Neethi Medicals Lakkidi Koottupatha Palakkad' },
+  { ml: 'രാസവളം ഡിപ്പോ', en: 'Fertiliser depot', what: 'Fertilisers for farmers, from the bank', where: 'Old bank building, Palappuram', whereMl: 'പഴയ ബാങ്ക് ബിൽഡിംഗ്', phone: '9539585275', icon: 'leaf', image: '', map: 'Sreeramakrishna Service Cooperative Bank Palappuram Palakkad' },
 ] as const
 
 export const TEAM_PHOTOS = [

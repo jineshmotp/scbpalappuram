@@ -186,21 +186,59 @@ export default function Services() {
           <ul className="more-grid">
             {OTHER_SERVICES.map((o) => (
               <li key={o.en} className="more-card">
-                <Icon name={o.icon} size={32} />
-                <h3>
-                  <Ml>{o.ml}</Ml>
-                  <span>{o.en}</span>
-                </h3>
-                <p>
-                  {o.where} <Ml className="more-card__ml">{o.whereMl}</Ml>
-                </p>
-                {o.phone ? (
-                  <a href={telHref(o.phone)}>
-                    <Icon name="phone" size={16} /> {o.phone}
-                  </a>
-                ) : (
-                  <Placeholder inline>Phone number</Placeholder>
-                )}
+                <div className={`more-card__media${o.image ? '' : ' more-card__media--art'}`}>
+                  {o.image ? (
+                    <img
+                      src={`${import.meta.env.BASE_URL}${o.image}`}
+                      width={1200}
+                      height={900}
+                      loading="lazy"
+                      decoding="async"
+                      alt={`${o.en}, ${o.where}`}
+                    />
+                  ) : (
+                    <Icon name={o.icon} size={96} />
+                  )}
+                  <span className="more-card__badge" aria-hidden="true">
+                    <Icon name={o.icon} size={26} />
+                  </span>
+                </div>
+                <div className="more-card__body">
+                  <h3>
+                    <Ml>{o.ml}</Ml>
+                    <span>{o.en}</span>
+                  </h3>
+                  <p className="more-card__what">{o.what}</p>
+                  <p className="more-card__where">
+                    <Icon name="pin" size={18} />
+                    <span>
+                      {o.where}
+                      <Ml className="more-card__ml">{o.whereMl}</Ml>
+                    </span>
+                  </p>
+                  <div className="more-card__actions">
+                    {o.phone ? (
+                      <a className="more-card__call" href={telHref(o.phone)}>
+                        <Icon name="phone" size={17} />
+                        <span>
+                          Call
+                          <small>{o.phone.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3')}</small>
+                        </span>
+                      </a>
+                    ) : (
+                      <Placeholder inline>Phone number</Placeholder>
+                    )}
+                    <a
+                      className="more-card__map"
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.map)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Icon name="pin" size={17} /> <span className="more-card__map-g">Google </span>Maps
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </div>
+                </div>
               </li>
             ))}
           </ul>

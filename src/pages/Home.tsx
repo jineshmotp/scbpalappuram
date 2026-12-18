@@ -66,13 +66,19 @@ function Hero() {
           .from(".hero__cta > *", { autoAlpha: 0, y: 10, duration: 0.45, stagger: 0.06 }, 0.25)
           .from(".hero__sub, .hero__en", { autoAlpha: 0, y: 8, duration: 0.45, stagger: 0.06 }, 0.3)
           .from(".hero__media", { clipPath: "inset(0 0 0 30%)", duration: 0.9, ease: "power3.inOut" }, 0)
-          .from(".hero__panel > *", { autoAlpha: 0, x: 16, duration: 0.45, stagger: 0.07 }, 0.45)
+          .from(".hero__panel > *", { autoAlpha: 0, x: 16, duration: 0.45, stagger: 0.07 }, 0.45);
+        // 24 hr: the arrow draws three-quarters of a circle (the arrowhead rides the tip), holds, fades, and starts again
+        gsap
+          .timeline({ repeat: -1, repeatDelay: 0.3, delay: 0.6 })
+          .set(".hero__ring-arc", { autoAlpha: 1 })
+          .fromTo(".hero__ring-arc circle", { drawSVG: "0% 0%" }, { drawSVG: "0% 75%", duration: 1.9, ease: "power1.inOut" }, 0)
           .fromTo(
-            ".hero__ring-arc circle",
-            { drawSVG: "0% 0%" },
-            { drawSVG: "0% 87.5%", duration: 0.85, ease: "power2.inOut" },
-            0.6,
-          );
+            ".hero__ring-head-g",
+            { rotation: 60, svgOrigin: "84 84" },
+            { rotation: 330, svgOrigin: "84 84", duration: 1.9, ease: "power1.inOut" },
+            0,
+          )
+          .to(".hero__ring-arc", { autoAlpha: 0, duration: 0.4 }, 2.7);
         gsap.to(".hero__slide img", {
           yPercent: 8,
           scale: 1.06,
@@ -248,9 +254,10 @@ function Hero() {
         </div>
         <div className="hero__panel-row">
           <div className="hero__ring">
+            {/* a circular arrow, as in the mockup: a three-quarter arc with an arrowhead at its end */}
             <svg
               className="hero__ring-arc"
-              viewBox="0 0 168 168"
+              viewBox="-8 -8 184 184"
               aria-hidden="true"
             >
               <circle
@@ -259,19 +266,22 @@ function Hero() {
                 r="80"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="3"
+                strokeWidth="6"
                 strokeLinecap="round"
-                strokeDasharray="440 63"
-                transform="rotate(-70 84 84)"
+                strokeDasharray="377 125.6"
+                transform="rotate(-40 84 84)"
               />
+              {/* arrowhead drawn at the 260° point, turned to the arc's end (230°) */}
+              <g className="hero__ring-head-g" transform="rotate(330 84 84)">
+                <path className="hero__ring-head" d="M68.5 -3.7 L83.9 2.8 L71.7 14.1 Z" fill="currentColor" />
+              </g>
             </svg>
             <Icon name="clock" size={30} />
             <span>
               <strong>24 hr</strong>
               <small>
                 Open 24x7
-                <br />
-                <Ml>എല്ലാ ദിവസവും</Ml>
+                <Ml className="hero__ring-ml">എല്ലാ ദിവസവും</Ml>
               </small>
             </span>
           </div>

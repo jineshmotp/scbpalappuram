@@ -207,7 +207,7 @@ const INTENTS: Intent[] = [
     words: ['medical', 'medicine', 'neethi', 'നീതി', 'pharmacy', 'marunnu', 'മരുന്ന്'],
     answer: () => {
       const m = OTHER_SERVICES[0]
-      return { ml: m.ml, lines: [`${m.en}: ${m.where}.`], links: [{ label: 'Other services', to: '/services#more' }] }
+      return { ml: m.ml, lines: [`${m.en}: ${m.where}.`, `Phone: ${m.phone}`], links: [{ label: 'Other services', to: '/services#more' }] }
     },
   },
   {
