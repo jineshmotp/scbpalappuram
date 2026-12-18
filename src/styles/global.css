@@ -769,14 +769,20 @@ p {
   font-size: 0.8rem;
   color: var(--muted);
 }
-@media (min-width: 720px) {
+/* five key services: two a row on phones (the last one takes the full row), one row from 900px */
+@media (max-width: 899px) {
+  .quick__list li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 900px) {
   .quick__list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 @media (min-width: 1100px) {
   .quick__list {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     padding: 0.75rem;
   }
   .quick__list li + li .quick__item {
@@ -6953,19 +6959,27 @@ small,
   text-align: left;
 }
 @media (min-width: 1100px) {
-  /* the branches card fills the fourth slot beside the hours, stacked */
-  .cinfo__branches {
-    grid-column: auto;
-    grid-template-columns: auto;
-    align-content: start;
-    justify-items: start;
-  }
-  .cinfo__branches-btn {
-    grid-column: auto;
-  }
-}
-@media (min-width: 1100px) {
   .more-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Key services strip: shorter (less padding; one line per name on desktop) */
+.quick__item {
+  padding-block: 0.55rem;
+}
+.quick__list {
+  padding: 0.35rem;
+}
+@media (min-width: 1100px) {
+  /* columns as wide as each name, so the long locker name fits on one line */
+  .quick__list {
+    padding: 0.4rem 0.5rem;
+    grid-template-columns: repeat(5, auto);
+    justify-content: space-between;
+  }
+  .quick__ml,
+  .quick__en {
+    white-space: nowrap;
   }
 }

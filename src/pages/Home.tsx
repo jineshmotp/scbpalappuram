@@ -1,22 +1,18 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router";
 import StatNumber from "../components/StatNumber";
-import SpotlightCard from "../components/reactbits/SpotlightCard";
 import Magnet from "../components/reactbits/Magnet";
 import ShinyText from "../components/reactbits/ShinyText";
 import GlareHover from "../components/reactbits/GlareHover";
-import AnimatedContent from "../components/reactbits/AnimatedContent";
 import Icon from "../components/Icon";
 import ContactBand from "../components/ContactBand";
 import { Ml } from "../components/bits";
 import NewsCard from "../components/NewsCard";
-import { BANK, BRANCHES, DEPOSIT_RATES, EV, NEWS, REPORT, SERVICES, telHref } from "../data/site";
+import { BANK, BRANCHES, DEPOSIT_RATES, EV, NEWS, REPORT, SERVICES } from "../data/site";
 import Calculators from "../components/Calculators";
 import Counter from "../components/reactbits/Counter";
-import OpenBadge from "../components/OpenBadge";
 import { gsap, MOTION_OK, useGSAP } from "../lib/gsap";
 import { useScrollReveal } from "../lib/useScrollReveal";
-import { addTilt, FINE_POINTER } from "../lib/tilt";
 
 // Hero photos. The EV slides reuse the inauguration gallery photos (INAUGURATION_PHOTOS in site.ts).
 const SLIDES = [
@@ -318,36 +314,6 @@ function Hero() {
 }
 
 // the six quick links from the preview: locker takes the solar slot (solar is part of the EV card)
-const QUICK_SERVICES = [
-  ...SERVICES.filter((s) => s.key !== "ev" && s.key !== "solar").map((s) => ({ ...s, icon: s.key as string })),
-  { key: "locker", icon: "locker", ml: "സേഫ് ഡെപ്പോസിറ്റ് ലോക്കർ", en: "Safe Deposit Locker", to: "/services#locker" },
-  ...SERVICES.filter((s) => s.key === "ev").map((s) => ({ ...s, icon: "ev", en: "EV Charging Station" })),
-];
-
-function QuickServices() {
-  return (
-    <section className="quick" aria-label="Services">
-      <div className="container">
-        <ul className="quick__list">
-          {QUICK_SERVICES.map((s) => (
-            <li key={s.key}>
-              <Link to={s.to} className="quick__item">
-                <span className="quick__icon">
-                  <Icon name={s.icon} size={30} />
-                </span>
-                <span className="quick__text">
-                  <Ml className="quick__ml">{s.ml}</Ml>
-                  <span className="quick__en">{s.en}</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
 // The bank in numbers, from the 2025–26 annual report. (Founding year, grade and EV power are already in the hero.)
 const FACTS = [
   { icon: "membership", num: <StatNumber value={REPORT.members} duration={1.6} />, ml: "അംഗങ്ങൾ", en: "Members" },
@@ -378,40 +344,34 @@ function Facts() {
   );
 }
 
-const KEY_SERVICES = [
-  {
-    icon: "deposits",
-    title: "Deposit Schemes",
-    ml: "നിക്ഷേപ പദ്ധതികൾ",
-    stat: `Up to ${DEPOSIT_RATES.rows[DEPOSIT_RATES.rows.length - 1].rate.toFixed(2)}%`,
-    text: "Fixed deposits from 15 days; 0.5% more for senior citizens.",
-    to: "/services#rates",
-  },
-  {
-    icon: "gold",
-    title: "Gold & other loans",
-    ml: "സ്വർണ്ണപ്പണയ വായ്പ",
-    stat: "Low interest",
-    text: "Gold loans and loans for individuals, business and community needs.",
-    to: "/services#loans",
-  },
-  {
-    icon: "ev",
-    title: "EV Charging Station",
-    ml: "ഇ.വി. ചാർജിംഗ്",
-    stat: "60 kW · 24x7",
-    text: "Solar based super fast charging at Lakkidi Koottupatha.",
-    to: "/ev-charging",
-  },
-  {
-    icon: "locker",
-    title: "Safe Deposit Locker",
-    ml: "സേഫ് ഡെപ്പോസിറ്റ് ലോക്കർ",
-    stat: "All branches",
-    text: "Keep gold, documents and valuables safe at your branch.",
-    to: "/services#locker",
-  },
-] as const;
+const QUICK_SERVICES = [
+  ...SERVICES.filter((s) => s.key !== "ev" && s.key !== "solar").map((s) => ({ ...s, icon: s.key as string })),
+  { key: "locker", icon: "locker", ml: "സേഫ് ഡെപ്പോസിറ്റ് ലോക്കർ", en: "Safe Deposit Locker", to: "/services#locker" },
+];
+
+function QuickServices() {
+  return (
+    <section className="quick" aria-label="Key services">
+      <div className="container">
+        <ul className="quick__list">
+          {QUICK_SERVICES.map((s) => (
+            <li key={s.key}>
+              <Link to={s.to} className="quick__item">
+                <span className="quick__icon">
+                  <Icon name={s.icon} size={30} />
+                </span>
+                <span className="quick__text">
+                  <Ml className="quick__ml">{s.ml}</Ml>
+                  <span className="quick__en">{s.en}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
 
 /* A rough map of the five branches, placed from where Google Maps finds each place: 19th Mile and Meetna to the
  * west, the head office at Palappuram, then Lakkidi and Lakkidi Gate to the east. Not to scale. */
@@ -501,40 +461,17 @@ function BranchMap() {
 }
 
 function AboutAndServices() {
-  const root = useRef<HTMLElement>(null);
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(MOTION_OK, () => {
-        // after the cards arrive (React Bits AnimatedContent): icons pop, gold bars draw
-        gsap
-          .timeline({ scrollTrigger: { trigger: ".key-grid", start: "top 82%", once: true } })
-          .from(".key-card__badge", { autoAlpha: 0, duration: 0.3, stagger: 0.12 }, 0.3)
-          // the pop is on the icon inside the badge: the badge's own transform belongs to the CSS hover
-          .from(".key-card__badge svg", { scale: 0, rotate: -40, duration: 0.7, ease: "back.out(2.4)", stagger: 0.12 }, 0.35)
-          .from(".key-card__stat", { autoAlpha: 0, x: 12, duration: 0.5, stagger: 0.12 }, 0.5)
-          .from(".key-card__bar", { scaleX: 0, duration: 0.8, ease: "power3.inOut", stagger: 0.12 }, 0.45);
-      });
-      // Mouse over: the card tilts toward the pointer (mouse / trackpad only)
-      mm.add(`${MOTION_OK} and ${FINE_POINTER}`, () => {
-        return addTilt(gsap.utils.toArray<HTMLElement>(".key-card"));
-      });
-      return () => mm.revert();
-    },
-    { scope: root },
-  );
   return (
-    <section ref={root} className="section">
+    <section className="section">
       <div className="container overview">
         <div className="overview__about">
           <h2 className="h2">
             About the bank <Ml className="h2__ml">ബാങ്കിനെക്കുറിച്ച്</Ml>
           </h2>
           <p className="prose">
-            {BANK.nameEn}, {BANK.place}, established in {BANK.established}, has
-            been a trusted financial partner of the community for over eight
-            decades, offering a wide range of banking and cooperative services
-            with a social commitment.
+            A member-owned cooperative bank in {BANK.place} since{" "}
+            {BANK.established}, now a {BANK.grade} with five branches, a
+            Neethi Medicals store and a solar EV charging station.
           </p>
           <Link to="/about" className="btn btn--outline">
             Read our story
@@ -562,46 +499,6 @@ function AboutAndServices() {
             <span className="btn btn--ghost-light">View branches</span>
           </Link>
         </GlareHover>
-
-        <div className="overview__services">
-          <h2 className="h2">
-            Key services <Ml className="h2__ml">പ്രധാന സേവനങ്ങൾ</Ml>
-          </h2>
-          <AnimatedContent
-            className="key-grid"
-            stagger={0.12}
-            distance={56}
-            duration={1}
-            ease="power3.out"
-            tilt={-14}
-            blur={6}
-            scale={0.94}
-            threshold={0.15}
-          >
-            {KEY_SERVICES.map((s) => (
-              <Link key={s.title} to={s.to} className="key-link">
-                <SpotlightCard
-                  className="key-card"
-                  theme="light"
-                  spotlightColor="rgba(125, 22, 33, 0.22)"
-                  spotlightSize={280}
-                >
-                  <span className="key-card__bar" aria-hidden="true" />
-                  <span className="key-card__top">
-                    <span className="key-card__badge">
-                      <Icon name={s.icon} size={28} />
-                    </span>
-                    <span className="key-card__stat">{s.stat}</span>
-                  </span>
-                  <span className="key-card__title">{s.title}</span>
-                  <Ml className="key-card__ml">{s.ml}</Ml>
-                  <span className="key-card__text">{s.text}</span>
-                  <span className="key-card__more">View details</span>
-                </SpotlightCard>
-              </Link>
-            ))}
-          </AnimatedContent>
-        </div>
       </div>
     </section>
   );
@@ -746,7 +643,7 @@ function NewsTeaser() {
         </div>
         <div className="news-row">
           {NEWS.slice(0, 3).map((n, i) => (
-            <NewsCard key={i} item={n} />
+            <NewsCard key={i} item={n} short />
           ))}
         </div>
       </div>
@@ -770,8 +667,8 @@ function RatesAndCalc() {
             <span className="rates-home__per">Fixed deposits, up to</span>
           </p>
           <p className="prose">
-            Fixed deposits at up to <strong>{top.toFixed(2)}%</strong> a year, and{" "}
-            <strong>{(top + DEPOSIT_RATES.seniorExtra).toFixed(2)}%</strong> for senior citizens.
+            Senior citizens get{" "}
+            <strong>{(top + DEPOSIT_RATES.seniorExtra).toFixed(2)}%</strong>, {DEPOSIT_RATES.seniorExtra}% more on every deposit.
           </p>
           <ul className="rates-home__list">
             {DEPOSIT_RATES.rows.slice(-3).map((r) => (
@@ -791,70 +688,6 @@ function RatesAndCalc() {
   );
 }
 
-function BranchStrip() {
-  const root = useRef<HTMLElement>(null);
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(MOTION_OK, () => {
-        // the route draws across, the cards flip up onto it, then each pin drops into place
-        gsap
-          .timeline({ scrollTrigger: { trigger: ".branch-strip__track", start: "top 80%", once: true } })
-          .from(".branch-strip__route", { scaleX: 0, duration: 1.1, ease: "power2.inOut" }, 0)
-          .from(
-            ".branch-strip__item",
-            { autoAlpha: 0, y: 60, rotationX: -40, transformOrigin: "50% 0%", transformPerspective: 900, duration: 0.85, ease: "power3.out", stagger: 0.11 },
-            0.1,
-          )
-          .from(".branch-strip__pin", { y: -46, autoAlpha: 0, duration: 0.75, ease: "bounce.out", stagger: 0.11 }, 0.45)
-          .from(".branch-strip__no", { autoAlpha: 0, x: 10, duration: 0.4, stagger: 0.11 }, 0.7);
-      });
-      mm.add(`${MOTION_OK} and ${FINE_POINTER}`, () => addTilt(gsap.utils.toArray<HTMLElement>(".branch-strip__item"), 12));
-      return () => mm.revert();
-    },
-    { scope: root },
-  );
-  return (
-    <section ref={root} className="section branch-strip" aria-labelledby="branch-strip-h">
-      <div className="container">
-        <div className="row-head">
-          <h2 className="h2" id="branch-strip-h">
-            Visit a branch <Ml className="h2__ml">ശാഖകൾ</Ml>
-          </h2>
-          <Link to="/branches" className="link-more">
-            All branch details
-          </Link>
-        </div>
-        <div className="branch-strip__track">
-          <span className="branch-strip__route" aria-hidden="true" />
-          <ul className="branch-strip__list">
-            {BRANCHES.map((b, i) => (
-              <li key={b.name} className="branch-strip__item">
-                <span className="branch-strip__head" aria-hidden="true">
-                  <span className="branch-strip__pin">
-                    <Icon name="pin" size={22} />
-                  </span>
-                  <span className="branch-strip__no">{String(i + 1).padStart(2, "0")}</span>
-                </span>
-                <span className="branch-strip__name">
-                  {b.name}
-                  {b.nameMl && <Ml className="branch-strip__ml">{b.nameMl}</Ml>}
-                </span>
-                {b.hours && <OpenBadge hours={b.hours} />}
-                {b.phone && (
-                  <a href={telHref(b.phone)} className="branch-strip__tel">
-                    <Icon name="phone" size={16} /> {b.phone}
-                  </a>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export default function Home() {
   useScrollReveal();
   return (
@@ -865,7 +698,6 @@ export default function Home() {
       <AboutAndServices />
       <RatesAndCalc />
       <EnergyPath />
-      <BranchStrip />
       <NewsTeaser />
       <ContactBand />
     </>

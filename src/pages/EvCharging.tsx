@@ -148,22 +148,6 @@ export default function EvCharging() {
             <dl className="ev-spec">
               <div>
                 <dt>
-                  <Icon name="bolt" size={18} /> Power
-                </dt>
-                <dd>
-                  <strong>{BANK.evPowerKw} kW</strong> super-fast charging
-                </dd>
-              </div>
-              <div>
-                <dt>
-                  <Icon name="clock" size={18} /> Hours
-                </dt>
-                <dd>
-                  <strong>24×7</strong> open every day
-                </dd>
-              </div>
-              <div>
-                <dt>
                   <Icon name="sun" size={18} /> Solar
                 </dt>
                 <dd>

@@ -1,7 +1,7 @@
 import { Link } from 'react-router'
 import Icon from '../components/Icon'
 import { PageHead } from '../components/Layout'
-import { Ml, Placeholder } from '../components/bits'
+import { Ml } from '../components/bits'
 import { BANK } from '../data/site'
 import { useScrollReveal } from '../lib/useScrollReveal'
 
@@ -87,23 +87,6 @@ export default function Contact() {
           <article className="cinfo__card">
             <h2 className="cinfo__title">
               <span className="cinfo__icon" aria-hidden="true">
-                <Icon name="pin" size={20} />
-              </span>
-              Postal address <Ml className="cinfo__ml">തപാൽ വിലാസം</Ml>
-            </h2>
-            <address className="cinfo__address">
-              {BANK.nameEn}
-              <br />
-              {BANK.postOffice}
-              <br />
-              {BANK.district}, {BANK.state}
-            </address>
-            <Placeholder inline>PIN code</Placeholder>
-          </article>
-
-          <article className="cinfo__card">
-            <h2 className="cinfo__title">
-              <span className="cinfo__icon" aria-hidden="true">
                 <Icon name="share" size={20} />
               </span>
               Social media <Ml className="cinfo__ml">സോഷ്യൽ മീഡിയ</Ml>
@@ -146,14 +129,8 @@ export default function Contact() {
               Visit the bank <Ml className="h2__ml">ബാങ്കിലേക്ക് വരൂ</Ml>
             </h2>
             <p>
-              {BANK.nameEn}, {BANK.postOffice}, {BANK.district}. Look for the red sign with the bank’s name.
+              The head office is beside the road in {BANK.place}. Look for the red sign with the bank’s name.
             </p>
-            <p>
-              Head office: 9:00 AM – 4:00 PM, Saturday 9:00 AM – 1:00 PM.
-            </p>
-            <a className="btn btn--solid" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${BANK.nameEn} ${BANK.place} ${BANK.district}`)}`} target="_blank" rel="noopener noreferrer">
-              Open in Google Maps
-            </a>
           </div>
         </div>
       </section>
