@@ -374,7 +374,7 @@ const KEY_SERVICES = [
     icon: "deposits",
     title: "Deposit Schemes",
     ml: "നിക്ഷേപ പദ്ധതികൾ",
-    stat: "Up to 8.75%",
+    stat: `Up to ${DEPOSIT_RATES.rows[DEPOSIT_RATES.rows.length - 1].rate.toFixed(2)}%`,
     text: "Fixed deposits from 15 days; 0.5% more for senior citizens.",
     to: "/services#rates",
   },

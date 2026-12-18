@@ -109,6 +109,10 @@ export default function EvCharging() {
                 <dd>24x7, every day</dd>
               </div>
               <div>
+                <dt>Solar</dt>
+                <dd>{EV.solarKw} kW solar plant at the station</dd>
+              </div>
+              <div>
                 <dt>Charger</dt>
                 <dd>{EV.charger}</dd>
               </div>

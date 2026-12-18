@@ -3,12 +3,12 @@ import ContactBand from '../components/ContactBand'
 import Icon, { type IconName } from '../components/Icon'
 import { PageHead } from '../components/Layout'
 import { Ml, Placeholder } from '../components/bits'
-import { BANK, DEPOSIT_RATES, OTHER_SERVICES, SCHEMES, telHref } from '../data/site'
+import { BANK, DEPOSIT_RATES, OTHER_SERVICES, REPORT, SCHEMES, WELFARE, telHref } from '../data/site'
 import RateTable from '../components/RateTable'
 import Calculators from '../components/Calculators'
 import { useScrollReveal } from '../lib/useScrollReveal'
 
-type Block = { id: string; icon: IconName; en: string; ml: string; text: string; need: string; link?: { to: string; label: string } }
+type Block = { id: string; icon: IconName; en: string; ml: string; text: string; need: string; points?: readonly string[]; link?: { to: string; label: string } }
 
 const BLOCKS: Block[] = [
   {
@@ -25,7 +25,8 @@ const BLOCKS: Block[] = [
     en: 'Deposit schemes',
     ml: 'നിക്ഷേപ പദ്ധതികൾ',
     text: `Fixed deposits from 15 days, at up to ${DEPOSIT_RATES.rows[DEPOSIT_RATES.rows.length - 1].rate.toFixed(2)}% a year, and ${DEPOSIT_RATES.seniorExtra}% more for senior citizens. Special schemes like Kudumbathinu Oru Karuthal.`,
-    need: 'Recurring deposit and other deposit schemes: details to be added.',
+    need: '',
+    points: ['Fixed deposit', 'Savings deposit', 'Current deposit', 'Recurring deposit', 'Daily deposit', 'Kudumbathinu Oru Karuthal'],
     link: { to: '#rates', label: 'See interest rates' },
   },
   {
@@ -33,8 +34,21 @@ const BLOCKS: Block[] = [
     icon: 'loans',
     en: 'Loan facilities',
     ml: 'വായ്പകൾ',
-    text: 'Gold loans at a low rate of interest, and other loans for individuals, business and community needs.',
-    need: 'Loan types, interest rates, eligibility and documents required.',
+    text: 'Loans for every need of our members, with gold loans given quickly at a low rate of interest.',
+    need: 'Interest rates, eligibility and documents for each loan.',
+    points: [
+      'Farm gold loan at 7% interest',
+      'Kisan Credit Card (KCC) loans for farmers',
+      'Vehicle loan',
+      'Housing loan',
+      'Solar loan',
+      'Loan to buy gold',
+      'Property loan, covered by the risk fund',
+      'Salary certificate loan',
+      'Collateral-free loans for Kudumbashree members',
+      'Interest-free MDS loans, monthly chits of different amounts',
+      'Deposit loan, up to 85% of the deposit',
+    ],
     link: { to: '#calculator', label: 'Work out your EMI' },
   },
   {
@@ -50,8 +64,14 @@ const BLOCKS: Block[] = [
     icon: 'membership',
     en: 'Membership',
     ml: 'അംഗത്വം',
-    text: 'Become a member of the cooperative and take part in the bank that serves your community.',
-    need: 'Who can join, share value, membership benefits and how to apply.',
+    text: `Become a member of the cooperative and take part in the bank that serves your community. ${REPORT.members.toLocaleString('en-IN')} members on ${REPORT.asOn}.`,
+    need: 'Share value and how to apply.',
+    points: [
+      'A class: people living in the bank’s area of work',
+      'B class: the Government',
+      'C class: gold loan members',
+      'D class: monthly savings scheme (MSS) members',
+    ],
   },
   {
     id: 'solar',
@@ -82,7 +102,7 @@ export default function Services() {
         lead={<p>Deposits, loans, savings, membership and solar schemes from your cooperative bank in {BANK.place}.</p>}
       >
         <nav className="chips" aria-label="Jump to a service">
-          {[...BLOCKS, { id: 'rates', en: 'Interest rates' }, { id: 'calculator', en: 'Calculators' }, { id: 'schemes', en: 'Special schemes' }, { id: 'more', en: 'Other services' }].map((b) =>
+          {[...BLOCKS, { id: 'welfare', en: 'Member welfare' }, { id: 'rates', en: 'Interest rates' }, { id: 'calculator', en: 'Calculators' }, { id: 'schemes', en: 'Special schemes' }, { id: 'more', en: 'Other services' }].map((b) =>
             'link' in b && b.link && !b.link.to.startsWith('#') ? (
               <Link key={b.id} to={b.link.to} className="chip">
                 {b.en}
@@ -109,6 +129,13 @@ export default function Services() {
                   <span>{b.en}</span>
                 </h2>
                 <p>{b.text}</p>
+                {b.points && (
+                  <ul className="service__points">
+                    {b.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                )}
                 {b.need && <Placeholder>{b.need}</Placeholder>}
                 {b.link &&
                   (b.link.to.startsWith('#') ? (
@@ -123,6 +150,25 @@ export default function Services() {
               </div>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section id="welfare" className="section">
+        <div className="container">
+          <h2 className="h2">
+            Member welfare <Ml className="h2__ml">അംഗ ക്ഷേമ പദ്ധതികൾ</Ml>
+          </h2>
+          <p className="section-lead">Help for members and their families when they need it most.</p>
+          <div className="welfare">
+            {WELFARE.map((w) => (
+              <article key={w.en} className="welfare__card">
+                <h3>
+                  {w.en} <Ml>{w.ml}</Ml>
+                </h3>
+                <p>{w.text}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

@@ -3,7 +3,7 @@ import ContactBand from "../components/ContactBand";
 import Icon from "../components/Icon";
 import { PageHead } from "../components/Layout";
 import { Ml, Placeholder } from "../components/bits";
-import { BANK, EV, MANAGEMENT, TEAM_PHOTOS } from "../data/site";
+import { BANK, BOARD_SINCE, DIRECTORS, EV, MANAGEMENT, REPORT, TEAM_PHOTOS } from "../data/site";
 import { gsap, MOTION_OK, useGSAP } from "../lib/gsap";
 import { useScrollReveal } from "../lib/useScrollReveal";
 
@@ -67,6 +67,14 @@ const TIMELINE = [
     placeholder: false,
   },
 ];
+
+/** "Ratheesh M. K." -> "RM": the first letter of the given name, then of the first initial. */
+function monogram(name: string) {
+  const parts = name.replace(/\./g, " ").split(/\s+/).filter(Boolean);
+  const main = parts.reduce((a, b) => (b.length > a.length ? b : a), "");
+  const other = parts.find((p) => p !== main);
+  return (main[0] + (other ? other[0] : "")).toUpperCase();
+}
 
 export default function About() {
   useScrollReveal();
@@ -151,9 +159,11 @@ export default function About() {
               become Sreeramakrishna Service Co-operative Bank Ltd.
             </p>
             <p className="prose">
-              Farming has always been at its heart. The bank set up lift
-              irrigation for about 80 acres of farmland in {BANK.place}, and it
-              still supplies fertiliser to farmers at a fair price. Its area of
+              Farming has always been at its heart. Its lift irrigation scheme
+              at SRK Nagar, Meetna waters 78 acres of paddy land, and it still
+              supplies fertiliser to farmers at a fair price. The bank has run in
+              profit every year since {REPORT.profitSince} and pays a dividend to
+              its members. Its area of
               work covers wards of Ottapalam Municipality and Lakkidi-Perur
               panchayat, on the banks of the Bharathapuzha, where Kunchan
               Nambiar, the creator of the Thullal art form, was born.
@@ -266,7 +276,7 @@ export default function About() {
             Management <Ml className="h2__ml">ഭരണസമിതി</Ml>
           </h2>
           <p className="section-lead">
-            The board of directors and staff who run the bank.
+            The President, Vice President and Secretary, with the board of directors elected by the members.
           </p>
           <ul className="board">
             {MANAGEMENT.map((m) => (
@@ -293,20 +303,29 @@ export default function About() {
                 </span>
               </li>
             ))}
-            {["Director", "Director", "Director"].map((role, i) => (
-              <li key={i} className="board__card">
-                <span className="board__photo" aria-hidden="true">
-                  <Icon name="membership" size={30} />
+          </ul>
+          <div className="directors__head">
+            <h3 className="directors__title">
+              Board of directors <Ml>ഡയറക്ടർ ബോർഡ്</Ml>
+            </h3>
+            <span className="directors__since">Elected {BOARD_SINCE}</span>
+          </div>
+          <ul className="directors">
+            {DIRECTORS.map((d) => (
+              <li key={d.name} className="dir-card">
+                <span className="dir-card__avatar" aria-hidden="true">
+                  {monogram(d.name)}
                 </span>
-                <span className="board__name">Name to be added</span>
-                <span className="board__role">{role}</span>
+                <span className="dir-card__text">
+                  <span className="dir-card__name">{d.name}</span>
+                  <Ml className="dir-card__ml">{d.nameMl}</Ml>
+                  <span className="dir-card__role">
+                    Director <Ml>ഡയറക്ടർ</Ml>
+                  </span>
+                </span>
               </li>
             ))}
           </ul>
-          <Placeholder>
-            Names of the other board members and the Vice President's photo are needed
-            from the bank.
-          </Placeholder>
         </div>
       </section>
 
@@ -339,6 +358,81 @@ export default function About() {
         </div>
       </section>
 
+      <section className="section year-nums" aria-labelledby="nums-h">
+        <div className="container">
+          <h2 className="h2" id="nums-h">
+            The year in numbers <Ml className="h2__ml">{REPORT.year} കണക്കുകൾ</Ml>
+          </h2>
+          <p className="section-lead">From the bank’s 86th annual report, as on {REPORT.asOn}.</p>
+          <dl className="year-nums__grid">
+            <div className="year-nums__item year-nums__item--lead">
+              <dt>Deposits <Ml>നിക്ഷേപങ്ങൾ</Ml></dt>
+              <dd>₹{REPORT.depositsCrore} crore</dd>
+              <p>Up from ₹{REPORT.depositsPrevCrore} crore. The ₹100 crore target is reached.</p>
+            </div>
+            <div className="year-nums__item">
+              <dt>Loans <Ml>വായ്പകൾ</Ml></dt>
+              <dd>₹{REPORT.loansCrore} crore</dd>
+              <p>Up from ₹{REPORT.loansPrevCrore} crore</p>
+            </div>
+            <div className="year-nums__item">
+              <dt>Members <Ml>അംഗങ്ങൾ</Ml></dt>
+              <dd>{REPORT.members.toLocaleString("en-IN")}</dd>
+              <p>Up from {REPORT.membersPrev.toLocaleString("en-IN")}</p>
+            </div>
+            <div className="year-nums__item">
+              <dt>Total business <Ml>മൊത്തം ബിസിനസ്</Ml></dt>
+              <dd>₹{REPORT.turnoverCrore} crore</dd>
+              <p>For the year {REPORT.year}</p>
+            </div>
+            <div className="year-nums__item">
+              <dt>Share capital <Ml>ഓഹരി മൂലധനം</Ml></dt>
+              <dd>₹{REPORT.shareCapitalLakh} lakh</dd>
+              <p>Held by members</p>
+            </div>
+            <div className="year-nums__item">
+              <dt>Net profit <Ml>അറ്റലാഭം</Ml></dt>
+              <dd>₹{REPORT.netProfitLakh} lakh</dd>
+              <p>In profit every year since {REPORT.profitSince}</p>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section className="section section--cream" aria-labelledby="care-h">
+        <div className="container">
+          <h2 className="h2" id="care-h">
+            Beyond banking <Ml className="h2__ml">സാമൂഹിക പ്രതിബദ്ധത</Ml>
+          </h2>
+          <ul className="care">
+            <li>
+              <h3>Pensions</h3>
+              <p>Since 2016 the bank has handed out the government’s social security pension to more than 3,000 people.</p>
+            </li>
+            <li>
+              <h3>A home after the 2018 flood</h3>
+              <p>Under the government’s Care Home scheme, the bank built a new house for a member at Mithranandapuram who lost theirs in the flood.</p>
+            </li>
+            <li>
+              <h3>Learning in the lockdown</h3>
+              <p>During Covid-19 it gave interest-free loans to buy phones for poor students, and televisions to anganwadis for online classes.</p>
+            </li>
+            <li>
+              <h3>Prizes for students</h3>
+              <p>Students who pass SSLC and Plus Two with top marks receive study materials from the bank each year.</p>
+            </li>
+            <li>
+              <h3>Festival markets</h3>
+              <p>Festival-season markets at every branch help keep prices down when they rise.</p>
+            </li>
+            <li>
+              <h3>Fertiliser and irrigation</h3>
+              <p>A fertiliser depot for farmers, and lift irrigation for 78 acres of paddy at SRK Nagar, Meetna.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
       <section className="section section--mist">
         <div className="container">
           <h2 className="h2">
@@ -360,12 +454,14 @@ export default function About() {
                 {EV.first}: {BANK.evPowerKw} kW super-fast charging, open 24x7.
               </p>
             </div>
-            <div className="achieve__item is-placeholder">
-              <Icon name="award" size={30} />
-              <h3>Award or recognition</h3>
-              <Placeholder>
-                Awards, rankings or recognitions received by the bank.
-              </Placeholder>
+            <div className="achieve__item">
+              <Icon name="deposits" size={30} />
+              <h3>₹100 crore in deposits</h3>
+              <p>
+                Deposits reached ₹{REPORT.depositsCrore} crore on {REPORT.asOn},
+                crossing the bank’s ₹100 crore target, with a total business of
+                ₹{REPORT.turnoverCrore} crore in {REPORT.year}.
+              </p>
             </div>
           </div>
         </div>

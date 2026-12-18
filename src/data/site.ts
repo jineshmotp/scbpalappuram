@@ -39,6 +39,7 @@ export const EV = {
   addressMl: 'ജവഹർ കോളേജ് റോഡ്, ലക്കിടി കൂട്ടുപാത',
   charger: 'Zeon',
   partners: ['Tech 7 Energy Solution', 'Zeon Electric'],
+  solarKw: 35,
   // from Zeon's "Initiate Charging" sheet at the station
   app: 'Zeon Charging',
   playStore: 'https://play.google.com/store/apps/details?id=com.namp.zeon',
@@ -52,6 +53,64 @@ export const MANAGEMENT = [
   { name: 'Muhammad Faisal', nameMl: 'മുഹമ്മദ് ഫൈസൽ', role: 'Vice President', roleMl: 'വൈസ് പ്രസിഡന്റ്', photo: '' },
   { name: 'Sheeba Menon', nameMl: 'ഷീബ മേനോൻ', role: 'Secretary', roleMl: 'സെക്രട്ടറി', photo: 'images/people/sheeba-menon.webp' },
 ]
+
+// Board of directors from 10 August 2024 (86th annual report, 2026). Names and roles only: the report's phone
+// numbers, addresses and member numbers are private and stay off the site.
+export const BOARD_SINCE = '10 August 2024'
+export const DIRECTORS = [
+  { name: 'Appu P.', nameMl: 'അപ്പു പി.' },
+  { name: 'Thomas', nameMl: 'തോമസ്' },
+  { name: 'Parameswaran P.', nameMl: 'പരമേശ്വരൻ പി.' },
+  { name: 'Ratheesh M. K.', nameMl: 'രതീഷ് എം.കെ.' },
+  { name: 'Sivanarayanan A. V.', nameMl: 'ശിവനാരായണൻ എ.വി.' },
+  { name: 'Jayasree P. R.', nameMl: 'ജയശ്രീ പി.ആർ.' },
+  { name: 'Sreemathi P.', nameMl: 'ശ്രീമതി പി.' },
+  { name: 'Rajani M. K.', nameMl: 'രജനി എം.കെ.' },
+  { name: 'Premjith K.', nameMl: 'പ്രേംജിത് കെ.' },
+  { name: 'Abida A.', nameMl: 'ആബിദ എ.' },
+  { name: 'Krishnankutty K. P. M.', nameMl: 'കൃഷ്ണൻകുട്ടി കെ.പി.എം.' },
+]
+
+// 2025–26 figures from the bank's 86th annual report (year ending 31 March 2026).
+export const REPORT = {
+  year: '2025–26',
+  asOn: '31 March 2026',
+  members: 25156,
+  membersPrev: 24653,
+  memberClasses: [
+    { cls: 'A', count: 6718, who: 'People living in the bank’s area of work' },
+    { cls: 'B', count: 1, who: 'The Government' },
+    { cls: 'C', count: 16206, who: 'Gold loan members' },
+    { cls: 'D', count: 2231, who: 'Monthly savings scheme (MSS) members' },
+  ],
+  shareCapitalLakh: 67.46,
+  depositsCrore: 102.58,
+  depositsPrevCrore: 90.45,
+  loansCrore: 73.65,
+  loansPrevCrore: 66.01,
+  turnoverCrore: 682.45,
+  netProfitLakh: 5.18,
+  profitSince: 2012,
+} as const
+
+// Member welfare schemes, from the annual report.
+export const WELFARE = [
+  {
+    ml: 'സഹകരണ റിസ്ക് ഫണ്ട്',
+    en: 'Co-operative Risk Fund',
+    text: 'If a borrower who repays on time dies during the loan period, the Kerala Co-operative Risk Fund Board clears up to ₹3 lakh of the loan. Borrowers who fall seriously ill can get up to ₹1.5 lakh. For farm and other loans (not gold or deposit loans), up to age 70.',
+  },
+  {
+    ml: 'മെമ്പർ റിലീഫ് ഫണ്ട്',
+    en: 'Member Relief Fund',
+    text: 'Up to ₹50,000 for A class members under treatment for cancer, kidney transplant or dialysis, paralysis, HIV, major heart surgery, liver cirrhosis, liver transplant and other serious illnesses. Open to members of at least 3 years.',
+  },
+  {
+    ml: 'ഡെത്ത് റിലീഫ് ഫണ്ട്',
+    en: 'Death Relief Fund',
+    text: 'The bank gives ₹5,000 to the family when a member dies. Members join the fund by paying ₹500.',
+  },
+] as const
 
 export type NavItem = { to: string; en: string; ml: string }
 
@@ -164,8 +223,8 @@ export const SCHEMES = [
 
 export const OTHER_SERVICES = [
   // phone from the shop's own sign (photo, Dec 2026)
-  { ml: 'നീതി മെഡിക്കൽസ്', en: 'SRK SCB Neethi Medicals', what: 'A medical store run by the bank', where: 'Bank building, Lakkidi Koottupatha', whereMl: 'ബാങ്ക് ബിൽഡിംഗ്, ലക്കിടി കൂട്ടുപാത', phone: '9188295898', icon: 'medical', image: 'images/neethi-medicals.webp', map: 'Neethi Medicals Lakkidi Koottupatha Palakkad' },
-  { ml: 'രാസവളം ഡിപ്പോ', en: 'Fertiliser depot', what: 'Fertilisers for farmers, from the bank', where: 'Old bank building, Palappuram', whereMl: 'പഴയ ബാങ്ക് ബിൽഡിംഗ്', phone: '9539585275', icon: 'leaf', image: '', map: 'Sreeramakrishna Service Cooperative Bank Palappuram Palakkad' },
+  { ml: 'നീതി മെഡിക്കൽസ്', en: 'SRK SCB Neethi Medicals', what: 'Medicines at 10% to 40% off, 8 AM to 8 PM', where: 'Bank building, Lakkidi Koottupatha', whereMl: 'ബാങ്ക് ബിൽഡിംഗ്, ലക്കിടി കൂട്ടുപാത', phone: '9188295898', icon: 'medical', image: 'images/neethi-medicals.webp', map: 'Neethi Medicals Lakkidi Koottupatha Palakkad' },
+  { ml: 'രാസവളം ഡിപ്പോ', en: 'Fertiliser depot', what: 'Fertilisers for farmers, from the bank', where: 'Bank’s own building, Kavu area, Palappuram', whereMl: 'ബാങ്കിന്റെ സ്വന്തം കെട്ടിടം, കാവ് പ്രദേശം', phone: '9539585275', icon: 'leaf', image: '', map: 'Sreeramakrishna Service Cooperative Bank Palappuram Palakkad' },
 ] as const
 
 export const TEAM_PHOTOS = [
@@ -203,7 +262,7 @@ export const NEWS: NewsItem[] = [
     titleMl: '86-ാമത് വാർഷിക പൊതുയോഗം',
     date: 'Saturday, 10 October 2026, 11:00 AM',
     iso: '2026-10-10',
-    body: 'The bank’s 86th annual general meeting was held at Palappuram, near Chinakkathoor Kavu ground.',
+    body: 'The bank’s 86th annual general meeting was held at the Palappuram Desa Committee hall, Chinakkathoor Kavu ground. The 2025–26 report: deposits crossed the ₹100 crore target to reach ₹102.58 crore, loans grew to ₹73.65 crore, members to 25,156, and the bank stayed in profit.',
     image: 'images/team-agm-2026.webp',
     placeholder: false,
   },
