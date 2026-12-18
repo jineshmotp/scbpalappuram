@@ -20,6 +20,9 @@ export default function Contact() {
               Phone <Ml>ഫോൺ</Ml>
             </span>
             <span className="contact__value">{BANK.phone}</span>
+            <span className="contact__go">
+              Call now <Icon name="arrow" size={16} />
+            </span>
           </a>
           <a className="contact__card" href={BANK.whatsappHref} target="_blank" rel="noopener noreferrer">
             <Icon name="whatsapp" size={32} />
@@ -27,6 +30,9 @@ export default function Contact() {
               WhatsApp <Ml>വാട്ട്സ്ആപ്പ്</Ml>
             </span>
             <span className="contact__value">{BANK.whatsapp}</span>
+            <span className="contact__go">
+              Chat on WhatsApp <Icon name="arrow" size={16} />
+            </span>
           </a>
           <a className="contact__card" href={MAP} target="_blank" rel="noopener noreferrer">
             <Icon name="pin" size={32} />
@@ -71,7 +77,7 @@ export default function Contact() {
             </Link>
           </article>
 
-          <article className="cinfo__card">
+          <article className="cinfo__card cinfo__card--wide">
             <h2 className="cinfo__title">
               <span className="cinfo__icon" aria-hidden="true">
                 <Icon name="mail" size={20} />
@@ -84,7 +90,7 @@ export default function Contact() {
             <p className="cinfo__note">For letters and documents. For anything urgent, please call.</p>
           </article>
 
-          <article className="cinfo__card">
+          <article className="cinfo__card cinfo__card--wide">
             <h2 className="cinfo__title">
               <span className="cinfo__icon" aria-hidden="true">
                 <Icon name="share" size={20} />
@@ -94,44 +100,24 @@ export default function Contact() {
             <dl className="cinfo__social">
               <div>
                 <dt>Facebook</dt>
-                <dd>{BANK.facebookName}</dd>
+                <dd>
+                  <a className="cinfo__link" href={BANK.facebookUrl} target="_blank" rel="noopener noreferrer">
+                    {BANK.facebookName} <Icon name="arrow" size={14} />
+                    <span className="sr-only"> (Facebook, opens in a new tab)</span>
+                  </a>
+                </dd>
               </div>
               <div>
                 <dt>Instagram</dt>
-                <dd>{BANK.instagram}</dd>
+                <dd>
+                  <a className="cinfo__link" href={BANK.instagramUrl} target="_blank" rel="noopener noreferrer">
+                    {BANK.instagram} <Icon name="arrow" size={14} />
+                    <span className="sr-only"> (Instagram, opens in a new tab)</span>
+                  </a>
+                </dd>
               </div>
             </dl>
           </article>
-
-          <Link to="/branches" className="cinfo__branches">
-            <span className="cinfo__icon cinfo__icon--light" aria-hidden="true">
-              <Icon name="branches" size={22} />
-            </span>
-            <span className="cinfo__branches-text">
-              <strong>
-                {BANK.branches} branches near you <Ml>ശാഖകൾ</Ml>
-              </strong>
-              <span>Palappuram, Lakkidi, Meetna, Lakkidi Gate and 19th Mile</span>
-            </span>
-            <span className="cinfo__branches-btn">
-              See all branches <Icon name="arrow" size={16} />
-            </span>
-          </Link>
-        </div>
-      </section>
-      <section className="section section--cream visit" aria-labelledby="visit-h">
-        <div className="container visit__grid">
-          <figure className="visit__photo">
-            <img src={`${import.meta.env.BASE_URL}images/bank-palappuram.webp`} width={1601} height={983} loading="lazy" decoding="async" alt="The bank building at Palappuram, beside the road, with the bank's name on a red sign" />
-          </figure>
-          <div className="visit__body">
-            <h2 className="h2" id="visit-h">
-              Visit the bank <Ml className="h2__ml">ബാങ്കിലേക്ക് വരൂ</Ml>
-            </h2>
-            <p>
-              The head office is beside the road in {BANK.place}. Look for the red sign with the bank’s name.
-            </p>
-          </div>
         </div>
       </section>
     </>

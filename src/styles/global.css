@@ -6939,14 +6939,9 @@ small,
   }
 }
 @media (min-width: 1100px) {
+  /* three equal cards, lined up with the phone / WhatsApp / address cards above */
   .cinfo {
-    grid-template-columns: 1.3fr 1fr 1fr;
-  }
-  .cinfo__card--hours {
-    grid-row: span 2;
-  }
-  .cinfo__branches {
-    grid-column: 2 / -1;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 /* social: label above the name, so long page names don't wrap against the edge */
@@ -6982,4 +6977,86 @@ small,
   .quick__en {
     white-space: nowrap;
   }
+}
+
+/* Contact: no empty gaps. Top cards: the action pill sits at the bottom of every card,
+   so the three line up. Below: hours on the left, email and social stacked beside it. */
+.contact .contact__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding: 1.5rem;
+}
+.contact .contact__card .contact__go {
+  margin-top: auto;
+}
+.contact .contact__card .contact__value {
+  margin-bottom: 0.6rem;
+}
+.contact .contact__value--sm {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.contact__card--primary .contact__go {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+.contact__card--primary:hover .contact__go {
+  background: #fff;
+  color: var(--brand);
+}
+.cinfo__card--hours .cinfo__go {
+  margin-top: auto;
+}
+.cinfo__card--hours {
+  align-content: stretch;
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 1100px) {
+  .cinfo__card--hours {
+    grid-row: span 2;
+  }
+  .cinfo__card--wide {
+    grid-column: 2 / -1;
+    align-content: center;
+  }
+  /* email: address and note side by side */
+  .cinfo__card--wide:has(.cinfo__big) {
+    grid-template-columns: auto 1fr;
+    column-gap: 2rem;
+    align-items: baseline;
+  }
+  .cinfo__card--wide:has(.cinfo__big) .cinfo__title {
+    grid-column: 1 / -1;
+  }
+  /* social: Facebook and Instagram side by side */
+  .cinfo__card--wide .cinfo__social {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .cinfo__card--wide .cinfo__social div {
+    border-bottom: 0;
+    padding: 0;
+  }
+}
+.cinfo__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: none;
+}
+.cinfo__link svg {
+  transition: transform 0.2s ease;
+}
+.cinfo__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cinfo__link:hover svg {
+  transform: translateX(3px);
 }

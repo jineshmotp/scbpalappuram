@@ -25,7 +25,10 @@ export const BANK = {
   whatsappHref: 'https://wa.me/918281049588',
   email: 'srkscbppm@gmail.com',
   facebookName: 'Sreeramakrishna Service Co-op Bank',
-  instagram: 'SRKSCB',
+  instagram: '@srkscb',
+  // the bank's own pages (from the user, Dec 2026)
+  facebookUrl: 'https://www.facebook.com/profile.php?id=61561538923973',
+  instagramUrl: 'https://www.instagram.com/srkscb/',
   // PLACEHOLDER: the bank's real internet banking address is not known yet.
   internetBankingUrl: '',
 } as const
