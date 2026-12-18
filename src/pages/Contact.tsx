@@ -97,26 +97,26 @@ export default function Contact() {
               </span>
               Social media <Ml className="cinfo__ml">സോഷ്യൽ മീഡിയ</Ml>
             </h2>
-            <dl className="cinfo__social">
-              <div>
-                <dt>Facebook</dt>
-                <dd>
-                  <a className="cinfo__link" href={BANK.facebookUrl} target="_blank" rel="noopener noreferrer">
-                    {BANK.facebookName} <Icon name="arrow" size={14} />
-                    <span className="sr-only"> (Facebook, opens in a new tab)</span>
+            <ul className="social-links">
+              {[
+                { name: 'Facebook', icon: 'facebook', handle: BANK.facebookName, href: BANK.facebookUrl },
+                { name: 'Instagram', icon: 'instagram', handle: BANK.instagram, href: BANK.instagramUrl },
+              ].map((x) => (
+                <li key={x.name}>
+                  <a className="social-link" href={x.href} target="_blank" rel="noopener noreferrer">
+                    <span className="social-link__icon" aria-hidden="true">
+                      <Icon name={x.icon} size={22} />
+                    </span>
+                    <span className="social-link__text">
+                      <span className="social-link__name">{x.name}</span>
+                      <span className="social-link__handle">{x.handle}</span>
+                    </span>
+                    <Icon name="arrow" size={16} className="social-link__go" />
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
-                </dd>
-              </div>
-              <div>
-                <dt>Instagram</dt>
-                <dd>
-                  <a className="cinfo__link" href={BANK.instagramUrl} target="_blank" rel="noopener noreferrer">
-                    {BANK.instagram} <Icon name="arrow" size={14} />
-                    <span className="sr-only"> (Instagram, opens in a new tab)</span>
-                  </a>
-                </dd>
-              </div>
-            </dl>
+                </li>
+              ))}
+            </ul>
           </article>
         </div>
       </section>
