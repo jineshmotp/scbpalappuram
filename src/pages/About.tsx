@@ -197,7 +197,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section section--mist">
+      <section className="section history">
         <div className="container">
           <h2 className="h2">
             Through the years <Ml className="h2__ml">നാൾവഴി</Ml>

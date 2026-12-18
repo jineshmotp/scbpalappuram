@@ -5818,141 +5818,136 @@ small,
 .htl__scroller::-webkit-scrollbar {
   display: none;
 }
-/* the road */
-.rm {
-  position: relative;
-  min-width: 46rem;
-  margin: 2rem 0 1.75rem;
+/* the 3D stage: a gold ribbon on a dark wine floor */
+.history {
+  background:
+    radial-gradient(60% 55% at 55% 45%, rgba(125, 23, 38, 0.55), transparent 70%),
+    var(--brand-ink);
+  color: var(--on-dark);
 }
-.rm__svg {
+.history .h2 {
+  color: #fff;
+}
+.history .h2__ml {
+  color: var(--gold-bright);
+}
+.history .section-lead {
+  color: rgba(251, 243, 236, 0.72);
+}
+.rm3 {
+  position: relative;
+  min-width: 44rem;
+}
+.rm3__svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
 }
-.rm__road,
-.rm__paved,
-.rm__lane {
-  fill: none;
-  stroke-linecap: round;
+/* the ribbon's thickness, seen below its near edge */
+.rm3__edge {
+  fill: rgba(26, 4, 8, 0.85);
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.45));
 }
-.rm__road {
-  stroke: #eadcd2;
-  stroke-width: 16;
+.rm3__road {
+  opacity: 0.62;
 }
-.rm__paved {
-  stroke: var(--brand);
-  stroke-width: 16;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
+.rm3__lit {
+  opacity: 1;
 }
-/* the gold centre line keeps flowing forward, like a road in motion */
-.rm__lane {
-  stroke: rgba(232, 196, 120, 0.95);
-  stroke-width: 1.6;
-  stroke-dasharray: 7 11;
-  animation: rm-flow 1.4s linear infinite;
-}
-@keyframes rm-flow {
-  to {
-    stroke-dashoffset: -36;
-  }
-}
-.rm__stop {
+.rm3__stop {
   position: absolute;
-  z-index: 2;
-  width: 44px;
-  height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   padding: 0;
   border: 0;
   background: none;
-  transform: translate(-50%, -50%);
   cursor: pointer;
   font: inherit;
+  transform: translate(-50%, calc(-100% + 5px)) scale(var(--depth, 1));
+  transform-origin: 50% 100%;
+  transition: opacity 0.5s ease;
 }
-.rm__dot {
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 22px;
-  height: 22px;
+.rm3__tag {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid rgba(232, 196, 120, 0.55);
+  border-radius: 6px;
+  background: rgba(46, 7, 14, 0.92);
+  color: #fbf3ec;
+  font-family: var(--font-head);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.7);
+  transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
+}
+.rm3__stem {
+  width: 1px;
+  height: 46px;
+  background: linear-gradient(rgba(232, 196, 120, 0.85), rgba(251, 243, 236, 0.9));
+}
+.rm3__dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: #fff;
-  border: 3px solid #e0c9bb;
-  box-shadow: 0 4px 10px -4px rgba(74, 13, 23, 0.45);
-  transition: border-color 0.4s ease, background 0.4s ease, transform 0.4s ease;
+  background: var(--brand-ink);
+  box-shadow: 0 0 0 2px #fbf3ec;
 }
-.rm__stop.is-past .rm__dot {
-  border-color: var(--brand);
+.rm3__stop.is-past .rm3__dot {
   background: var(--gold-bright);
 }
-.rm__stop.is-active .rm__dot {
+.rm3__stop:hover .rm3__tag {
   border-color: var(--gold-bright);
-  background: var(--brand);
-  transform: scale(1.3);
+  transform: translateY(-2px);
 }
-.rm__stop.is-active .rm__dot::after {
+.rm3__stop.is-active .rm3__tag {
+  background: var(--gold-bright);
+  border-color: var(--gold-bright);
+  color: var(--brand-ink);
+  transform: translateY(-4px);
+}
+.rm3__stop.is-active .rm3__dot {
+  background: var(--gold-bright);
+  box-shadow: 0 0 0 2px #fff, 0 0 14px 4px rgba(232, 196, 120, 0.8);
+}
+.rm3__stop.is-active .rm3__dot::after {
   content: '';
   position: absolute;
-  inset: -5px;
+  inset: -6px;
   border-radius: 50%;
   border: 1.5px solid var(--gold-bright);
   animation: htl-ring 2.2s ease-out infinite;
 }
-.rm__year {
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 0.2rem);
-  transform: translateX(-50%);
-  padding: 0.2rem 0.65rem;
-  border-radius: 999px;
-  white-space: nowrap;
-  font-family: var(--font-head);
-  font-size: 0.95rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--muted);
-  transition: background 0.35s ease, color 0.35s ease;
-}
-.rm__stop--low .rm__year {
-  bottom: auto;
-  top: calc(100% + 0.2rem);
-}
-.rm__stop.is-past .rm__year,
-.rm__stop:hover .rm__year {
-  color: var(--brand-deep);
-}
-.rm__stop.is-active .rm__year {
-  background: var(--brand);
-  color: #fff;
-  box-shadow: 0 8px 18px -10px rgba(74, 13, 23, 0.7);
-}
-.rm__stop:focus-visible {
+.rm3__stop:focus-visible {
   outline: none;
 }
-.rm__stop:focus-visible .rm__year {
-  outline: 2px solid var(--brand);
+.rm3__stop:focus-visible .rm3__tag {
+  outline: 2px solid #fff;
   outline-offset: 2px;
 }
-/* the traveller: a small gold light with a soft glow */
-.rm__light {
+/* the travelling light */
+.rm3__light {
   position: absolute;
-  z-index: 3;
-  width: 12px;
-  height: 12px;
-  margin: -6px 0 0 -6px;
+  z-index: 900;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
   border-radius: 50%;
-  background: #fff4d6;
-  box-shadow: 0 0 0 3px rgba(232, 196, 120, 0.9), 0 0 18px 6px rgba(232, 196, 120, 0.75);
+  background: #fffaf0;
+  box-shadow: 0 0 0 3px rgba(232, 196, 120, 0.9), 0 0 26px 10px rgba(244, 220, 160, 0.7);
   pointer-events: none;
+  transition: opacity 0.6s ease;
 }
 @media (prefers-reduced-motion: reduce) {
-  .rm__lane,
-  .rm__stop.is-active .rm__dot::after {
+  .rm3__stop.is-active .rm3__dot::after {
     animation: none;
   }
-  .rm__light {
+  .rm3__light {
     display: none;
   }
 }
@@ -6057,7 +6052,7 @@ small,
     margin: 0;
     padding: 0;
   }
-  .rm {
+  .rm3 {
     min-width: 0;
   }
   .htl__panel {
@@ -6145,4 +6140,24 @@ small,
 }
 #inauguration {
   scroll-margin-top: 110px;
+}
+
+/* History: on wide screens the road map sits on the left and the story on the right */
+@media (min-width: 1000px) {
+  .htl {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(19rem, 1fr);
+    align-items: center;
+    gap: 2.5rem;
+  }
+  .htl__panel {
+    grid-template-columns: 1fr;
+    margin-top: 0;
+    padding: 2rem 2rem 2rem 2.25rem;
+    min-height: 24rem;
+    align-content: center;
+  }
+  .htl__big {
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+  }
 }
