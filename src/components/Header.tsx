@@ -4,23 +4,6 @@ import { BANK, NAV } from '../data/site'
 import Icon from './Icon'
 import { Ml, Seal } from './bits'
 
-export function InternetBankingButton({ className = '' }: { className?: string }) {
-  const url = BANK.internetBankingUrl
-  if (url) {
-    return (
-      <a className={`btn btn--outline ${className}`} href={url} target="_blank" rel="noopener noreferrer">
-        <Icon name="lock" size={18} /> Internet Banking
-      </a>
-    )
-  }
-  // PLACEHOLDER until the bank gives its internet banking link.
-  return (
-    <span className={`btn btn--outline is-placeholder ${className}`} aria-disabled="true" title="Placeholder: the bank's internet banking link is needed">
-      <Icon name="lock" size={18} /> Internet Banking
-    </span>
-  )
-}
-
 export default function Header() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -63,7 +46,6 @@ export default function Header() {
           <a className="utility__item" href={BANK.whatsappHref} target="_blank" rel="noopener noreferrer">
             <Icon name="whatsapp" size={16} /> {BANK.whatsapp}
           </a>
-          <InternetBankingButton className="btn--sm" />
         </div>
       </div>
 
@@ -117,7 +99,6 @@ export default function Header() {
           <a className="btn btn--outline" href={BANK.whatsappHref} target="_blank" rel="noopener noreferrer">
             <Icon name="whatsapp" size={18} /> WhatsApp
           </a>
-          <InternetBankingButton />
         </div>
       </div>
     </header>
