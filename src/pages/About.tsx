@@ -7,27 +7,50 @@ import { BANK, EV, MANAGEMENT, TEAM_PHOTOS } from "../data/site";
 import { gsap, MOTION_OK, useGSAP } from "../lib/gsap";
 import { useScrollReveal } from "../lib/useScrollReveal";
 
+// History from the bank's own documentary video (Malayalam narration, about 2024). Years marked "confirm" in the
+// chat are still to be checked with the bank.
 const TIMELINE = [
   {
     year: String(BANK.established),
     title: "The bank is founded",
     ml: "ബാങ്ക് സ്ഥാപിതമായി",
-    text: `Started in ${BANK.place}, ${BANK.district} as a service cooperative bank. Ltd. No. ${BANK.licence}.`,
+    text: `Started at the Sreeramakrishna Ashram, ${BANK.place}, to help ordinary people, farmers and workers. It began with 33 members and a share capital of ₹82. Ltd. No. ${BANK.licence}.`,
     placeholder: false,
   },
   {
-    year: "Year",
-    title: "Milestone",
-    ml: "",
-    text: "Add an important milestone from the bank’s history (new building, new branch, award).",
-    placeholder: true,
+    year: "1970",
+    title: "Merger with the Lakkidi society",
+    ml: "ലക്കിടി സംഘവുമായി സംയോജനം",
+    text: "The bank joined with the Lakkidi Service Co-operative Society, which had served the Lakkidi area, to become Sreeramakrishna Service Co-operative Bank Ltd.",
+    placeholder: false,
   },
   {
-    year: "Year",
-    title: "Milestone",
-    ml: "",
-    text: "Add another milestone from the bank’s history.",
-    placeholder: true,
+    year: "2010",
+    title: "Meetna branch opens",
+    ml: "മീറ്റ്ന ശാഖ",
+    text: "A new branch opens at Meetna.",
+    placeholder: false,
+  },
+  {
+    year: "2018",
+    title: "Neethi Medicals",
+    ml: "നീതി മെഡിക്കൽസ്",
+    text: "The bank opens SRK SCB Neethi Medicals, bringing medicines for lifestyle diseases and more at a lower price.",
+    placeholder: false,
+  },
+  {
+    year: "2023",
+    title: "Lakkidi Gate branch opens",
+    ml: "ലക്കിടി ഗേറ്റ് ശാഖ",
+    text: "A branch opens at Lakkidi Gate.",
+    placeholder: false,
+  },
+  {
+    year: "2024",
+    title: "19th Mile Evening Branch",
+    ml: "19-ാം മൈൽ ഈവനിംഗ് ബ്രാഞ്ച്",
+    text: "On 5 August the evening branch at 19th Mile opens, inaugurated by Co-operation Minister Shri V. N. Vasavan, with Shri K. Premkumar MLA presiding.",
+    placeholder: false,
   },
   {
     year: "2026",
@@ -119,10 +142,22 @@ export default function About() {
               taluk and has run in profit year after year. In December 2026 it
               opened {EV.firstInline}.
             </p>
-            <Placeholder>
-              A longer history of the bank (founders, early years, growth) is
-              needed from the bank.
-            </Placeholder>
+            <p className="prose">
+              The bank was started in {BANK.established} at the Sreeramakrishna
+              Ashram to help ordinary people, farmers and workers. Its founders
+              included Sub Judge Krishna Nair and Vappala Sankaranarayana
+              Menon. It began with 33 members and a share capital of just ₹82.
+              In 1970 it joined with the Lakkidi Service Co-operative Society to
+              become Sreeramakrishna Service Co-operative Bank Ltd.
+            </p>
+            <p className="prose">
+              Farming has always been at its heart. The bank set up lift
+              irrigation for about 80 acres of farmland in {BANK.place}, and it
+              still supplies fertiliser to farmers at a fair price. Its area of
+              work covers wards of Ottapalam Municipality and Lakkidi-Perur
+              panchayat, on the banks of the Bharathapuzha, where Kunchan
+              Nambiar, the creator of the Thullal art form, was born.
+            </p>
           </div>
           <div className="story-side">
             <figure className="story-photo">
@@ -161,6 +196,33 @@ export default function About() {
               </div>
             </dl>
           </div>
+        </div>
+      </section>
+
+      <section className="section section--plain history-video">
+        <div className="container">
+          <h2 className="h2">
+            Our story on film <Ml className="h2__ml">ഞങ്ങളുടെ കഥ</Ml>
+          </h2>
+          <p className="section-lead">
+            A short film about the bank, its land and its people. In Malayalam,
+            about 5 minutes.
+          </p>
+          <video
+            className="history-video__player"
+            controls
+            preload="none"
+            playsInline
+            width={848}
+            height={480}
+            poster={`${import.meta.env.BASE_URL}images/bank-history-poster.webp`}
+          >
+            <source
+              src={`${import.meta.env.BASE_URL}video/bank-history.mp4`}
+              type="video/mp4"
+            />
+            Your browser cannot play this video.
+          </video>
         </div>
       </section>
 

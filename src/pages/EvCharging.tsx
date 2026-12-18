@@ -1,5 +1,6 @@
 import ContactBand from '../components/ContactBand'
 import Icon from '../components/Icon'
+import InaugurationGallery from '../components/InaugurationGallery'
 import SolarScene from '../components/SolarScene'
 import { Ml, Placeholder } from '../components/bits'
 import { BANK, EV } from '../data/site'
@@ -117,6 +118,12 @@ export default function EvCharging() {
               </div>
             </dl>
           </div>
+        </div>
+      </section>
+
+      <section id="inauguration" className="section section--plain">
+        <div className="container">
+          <InaugurationGallery />
         </div>
       </section>
 

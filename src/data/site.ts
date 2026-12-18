@@ -194,7 +194,7 @@ export const NEWS: NewsItem[] = [
     date: 'Saturday, 12 December 2026, 9:00 AM',
     iso: '2026-12-12',
     body: 'Shri K. Premkumar, MLA for Ottapalam, inaugurates the bank’s 60 kW super-fast EV charging station at Jawahar College Road, Lakkidi Koottupatha: the first in the cooperative sector in Palakkad district.',
-    image: 'images/ev-station-canopy.webp',
+    image: 'images/inauguration/ribbon.webp',
     placeholder: false,
   },
   {
@@ -241,3 +241,13 @@ export const NEWS: NewsItem[] = [
     placeholder: false,
   },
 ]
+
+// Photos from the EV charging station inauguration, 12 Dec 2026 (chosen by the user; one of each moment, no repeats)
+export const INAUGURATION_PHOTOS = [
+  { src: 'images/inauguration/ribbon.webp', caption: 'Shri K. Premkumar MLA cuts the ribbon to open the station', ml: 'ഉദ്ഘാടനം' },
+  { src: 'images/inauguration/first-charge.webp', caption: 'The first charge: the MLA plugs in an electric car', ml: 'ആദ്യ ചാർജിംഗ്' },
+  { src: 'images/inauguration/charger.webp', caption: 'At the 60 kW Zeon fast charger', ml: '60 kW ചാർജർ' },
+  { src: 'images/inauguration/speech.webp', caption: 'The MLA speaks at the inauguration function', ml: 'ഉദ്ഘാടന പ്രസംഗം' },
+  { src: 'images/inauguration/honour.webp', caption: 'The bank honours the MLA', ml: 'ആദരം' },
+  { src: 'images/inauguration/audience.webp', caption: 'Members and guests at the function', ml: 'സദസ്സ്' },
+] as const
