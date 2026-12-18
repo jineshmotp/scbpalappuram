@@ -7228,3 +7228,20 @@ small,
 }
 .branches-card__stage .bmap__label--t { transform: translate(-50%, calc(-100% - 12px)); }
 .branches-card__stage .bmap__label--b { transform: translate(-50%, 12px); }
+
+/* branches card, take 3: shorter */
+.branches-card:has(.bmap) {
+  min-height: 0;
+  padding: 1.4rem 1.5rem;
+  gap: 0.6rem;
+}
+.branches-card__stage {
+  min-height: 150px;
+}
+.branches-card__stage .bmap {
+  width: min(100%, 400px);
+  margin-block: 1.2rem 0.8rem;
+}
+.branches-card__intro .branches-card__num {
+  font-size: 3.6rem;
+}
