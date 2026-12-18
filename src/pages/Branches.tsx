@@ -28,7 +28,7 @@ export default function Branches() {
             .timeline({ scrollTrigger: { trigger: card, start: 'top 86%', once: true } })
             .from(card, { autoAlpha: 0, x: i === 0 ? 0 : i % 2 ? -side : side, y: 40, duration: 0.8, ease: 'power3.out' })
             .from(card.querySelector('.branch__no'), { scale: 0, rotate: -180, duration: 0.7, ease: 'back.out(2)' }, 0.2)
-            .from(card.querySelectorAll('.branch__top, .branch__line, .link-more'), { autoAlpha: 0, x: -16, duration: 0.45, stagger: 0.07 }, 0.3)
+            .from(card.querySelectorAll('.branch__top, .branch__line, .branch__hours, .branch__actions'), { autoAlpha: 0, x: -16, duration: 0.45, stagger: 0.07 }, 0.3)
         })
       })
       mm.add(`${MOTION_OK} and ${FINE_POINTER}`, () => addTilt(gsap.utils.toArray<HTMLElement>('.branch'), 4))
@@ -121,9 +121,31 @@ export default function Branches() {
                     </p>
                   )}
                   {!b.placeholder && (
-                    <a className="link-more" href={mapsLink(`${BANK.nameEn} ${b.address}`)} target="_blank" rel="noopener noreferrer">
-                      Open in Google Maps
-                    </a>
+                    <div className="branch__actions">
+                      <a
+                        className="branch__map"
+                        href={mapsLink(`${BANK.nameEn} ${b.address}`)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <span className="branch__map-pin" aria-hidden="true">
+                          <Icon name="pin" size={18} />
+                        </span>
+                        <span className="branch__map-text">
+                          Open in Google Maps
+                          <small>Directions to {b.name.replace(/ \(.*\)$/, '')}</small>
+                        </span>
+                        <span className="branch__map-arrow" aria-hidden="true">
+                          <Icon name="arrow" size={16} />
+                        </span>
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                      {(b.phone || b.mobile) && (
+                        <a className="branch__call" href={telHref((b.phone || b.mobile)!)}>
+                          <Icon name="phone" size={17} /> Call
+                        </a>
+                      )}
+                    </div>
                   )}
                 </div>
               </li>

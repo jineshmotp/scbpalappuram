@@ -280,14 +280,17 @@ function Hero() {
             <g fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
               <rect x="8" y="10" width="34" height="88" rx="5" />
               <rect x="15" y="20" width="20" height="18" rx="2" />
-              <path d="M27 50l-5 9h7l-5 9" />
+              <path className="hero__charger-bolt" d="M27 50l-5 9h7l-5 9" />
               <path d="M2 98h48" />
               <path d="M42 34h10a6 6 0 0 1 6 6v30" />
-              <path d="M62 86V70c0-4 3-7 6-8l14-14c2-2 5-3 8-3h24c3 0 6 1 8 3l12 13c4 1 7 4 7 8v17" />
-              <path d="M72 86h62" />
-              <circle cx="78" cy="88" r="9" />
-              <circle cx="128" cy="88" r="9" />
-              <path d="M84 50l-8 11h56l-9-11" />
+              <path className="hero__charger-flow" d="M42 34h10a6 6 0 0 1 6 6v30" />
+              <g className="hero__car">
+                <path d="M62 86V70c0-4 3-7 6-8l14-14c2-2 5-3 8-3h24c3 0 6 1 8 3l12 13c4 1 7 4 7 8v17" />
+                <path d="M72 86h62" />
+                <circle cx="78" cy="88" r="9" />
+                <circle cx="128" cy="88" r="9" />
+                <path d="M84 50l-8 11h56l-9-11" />
+              </g>
             </g>
           </svg>
         </div>

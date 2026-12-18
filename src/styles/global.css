@@ -4392,3 +4392,299 @@ small,
     display: none;
   }
 }
+
+/* =====================================================================
+   Branch cards v2 (Dec 2026): a burgundy-to-gold top edge, info rows with gold icon tiles,
+   a cream hours panel, and a footer with a real "Open in Google Maps" button plus Call
+   ===================================================================== */
+#main .branch {
+  padding: 1.5rem 1.5rem 1.25rem;
+  border-radius: 18px;
+  border: 1px solid var(--brand-line);
+  background:
+    linear-gradient(90deg, var(--brand), var(--gold-bright)) top / 100% 4px no-repeat,
+    var(--surface);
+  box-shadow: 0 6px 24px -14px rgba(74, 13, 23, 0.18);
+}
+#main .branch:first-child {
+  background:
+    linear-gradient(90deg, var(--brand), var(--gold-bright)) top / 100% 4px no-repeat,
+    radial-gradient(60% 90% at 100% 0%, var(--brand-soft), transparent 70%),
+    var(--surface);
+}
+#main .branch::before {
+  display: none; /* the top edge replaces the hover side bar */
+}
+.branch__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.branch__no {
+  box-shadow: 0 0 0 4px var(--gold-soft);
+}
+.branch__name {
+  font-weight: 700;
+}
+.branch__line {
+  gap: 0.7rem;
+  margin-bottom: 0.65rem;
+  color: var(--ink);
+}
+/* icon tiles */
+#main .branch__line > svg {
+  box-sizing: content-box;
+  padding: 7px;
+  border-radius: 10px;
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+.branch__hours {
+  border: 0;
+  background: var(--cream);
+  max-width: none;
+  margin: 0.2rem 0 1rem;
+}
+/* footer actions */
+.branch__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--brand-line);
+}
+.branch__map {
+  flex: 1 1 15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.9rem 0.5rem 0.5rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+  color: #fff;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: 0 10px 22px -14px rgba(74, 13, 23, 0.8);
+  transition:
+    box-shadow 0.25s ease,
+    translate 0.25s ease;
+}
+.branch__map-pin {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--brand);
+}
+.branch__map-text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.branch__map-text small {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgba(255, 252, 248, 0.78);
+}
+.branch__map-arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  rotate: -45deg; /* points up-right: leaves the site */
+  transition:
+    translate 0.25s ease,
+    background 0.25s ease;
+}
+.branch__map:hover,
+.branch__map:focus-visible {
+  translate: 0 -2px;
+  box-shadow: 0 16px 28px -14px rgba(74, 13, 23, 0.9);
+}
+.branch__map:hover .branch__map-arrow,
+.branch__map:focus-visible .branch__map-arrow {
+  background: var(--gold-bright);
+  color: var(--brand-ink);
+  translate: 2px -2px;
+}
+.branch__call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1.15rem;
+  border-radius: 14px;
+  border: 1.5px solid var(--brand);
+  color: var(--brand);
+  font-weight: 650;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+.branch__call:hover,
+.branch__call:focus-visible {
+  background: var(--brand);
+  color: #fff;
+}
+@media (min-width: 900px) {
+  /* head office: details on the left, hours and actions on the right */
+  #main .branch:first-child .branch__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+  #main .branch:first-child .branch__body > :is(.branch__tag, .branch__top) {
+    grid-column: 1 / -1;
+  }
+  #main .branch:first-child .branch__tag {
+    justify-self: start;
+  }
+  #main .branch:first-child .branch__hours {
+    grid-column: 2;
+    grid-row: 3 / span 2;
+    margin-top: 0;
+  }
+  #main .branch:first-child .branch__actions {
+    grid-column: 1 / -1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .branch__map,
+  .branch__map-arrow {
+    transition: none;
+  }
+}
+@media (min-width: 900px) {
+  #main .branch:first-child .branch__map {
+    flex: 0 1 24rem;
+  }
+}
+.branch__body > .branch__tag {
+  align-self: flex-start;
+}
+@media (max-width: 559px) {
+  .branch__actions {
+    flex-wrap: nowrap;
+  }
+  .branch__map {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 0.55rem;
+    padding-right: 0.6rem;
+  }
+  .branch__map-text {
+    font-size: 0.92rem;
+  }
+  .branch__map-text small {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .branch__map-arrow {
+    display: none;
+  }
+  .branch__call {
+    flex: none;
+    padding-inline: 0.9rem;
+  }
+}
+
+/* =====================================================================
+   Hero EV panel: quiet, always-on loops (Dec 2026). Only inner parts move (GSAP owns the
+   panel children's transform for the entrance), and everything stops for reduced motion.
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* leaf sways like it is in a breeze */
+  .hero__leaf {
+    transform-origin: 50% 92%;
+    animation: ev-sway 4.5s ease-in-out infinite;
+  }
+  /* 60 kW: the bolt pulses with a ripple, and a light sweeps across the pill */
+  .hero__pill {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero__pill::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(100deg, transparent 30%, rgba(198, 154, 69, 0.28) 50%, transparent 70%);
+    translate: -120% 0;
+    animation: ev-sweep 4s ease-in-out infinite 1.5s;
+  }
+  .hero__pill-icon {
+    animation: ev-ripple 2.2s ease-out infinite;
+  }
+  .hero__pill-icon svg {
+    animation: ev-zap 2.2s ease-in-out infinite;
+  }
+  /* 24 hr: the gold ring keeps turning, like a clock */
+  .hero__ring-arc {
+    animation: ev-spin 12s linear infinite;
+  }
+  .hero__ring > svg:not(.hero__ring-arc) {
+    animation: ev-tick 2s steps(1) infinite;
+  }
+  /* charger: the bolt flickers, energy runs down the cable, the car settles in */
+  .hero__charger-bolt {
+    animation: ev-flicker 1.8s ease-in-out infinite;
+  }
+  .hero__charger-flow {
+    stroke: var(--gold-bright);
+    stroke-dasharray: 6 52;
+    animation: ev-flow 1.4s linear infinite;
+  }
+  .hero__car {
+    animation: ev-car 3.2s ease-in-out infinite;
+  }
+}
+@keyframes ev-sway {
+  0%, 100% { rotate: -6deg; }
+  50% { rotate: 6deg; }
+}
+@keyframes ev-sweep {
+  0% { translate: -120% 0; }
+  45%, 100% { translate: 120% 0; }
+}
+@keyframes ev-ripple {
+  0% { box-shadow: 0 0 0 0 rgba(198, 154, 69, 0.7); }
+  70%, 100% { box-shadow: 0 0 0 12px rgba(198, 154, 69, 0); }
+}
+@keyframes ev-zap {
+  0%, 60%, 100% { scale: 1; }
+  10% { scale: 1.22; }
+  20% { scale: 0.95; }
+  30% { scale: 1.08; }
+}
+@keyframes ev-spin {
+  to { rotate: 360deg; }
+}
+@keyframes ev-tick {
+  0% { rotate: 0deg; }
+  50% { rotate: 8deg; }
+}
+@keyframes ev-flicker {
+  0%, 100% { stroke: currentColor; opacity: 1; }
+  40% { stroke: var(--gold-bright); opacity: 1; }
+  50% { opacity: 0.35; }
+  60% { stroke: var(--gold-bright); opacity: 1; }
+}
+@keyframes ev-flow {
+  to { stroke-dashoffset: -58; }
+}
+@keyframes ev-car {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -2px; }
+}
