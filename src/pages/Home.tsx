@@ -413,6 +413,94 @@ const KEY_SERVICES = [
   },
 ] as const;
 
+/* A rough map of the five branches, in the order of BRANCHES: Meetna in the south-west, the head office at
+ * Palappuram, Lakkidi to the east, then Lakkidi Gate and 19th Mile. Palappuram, Lakkidi and Meetna follow
+ * their places on OpenStreetMap; Lakkidi Gate and 19th Mile are placed roughly. Not to scale. */
+const MAP_W = 300;
+const MAP_H = 124;
+const MAP_STOPS: Record<string, { x: number; y: number; side: "t" | "b" }> = {
+  Palappuram: { x: 100, y: 60, side: "t" },
+  Lakkidi: { x: 172, y: 34, side: "t" },
+  Meetna: { x: 30, y: 94, side: "b" },
+  "Lakkidi Gate": { x: 206, y: 94, side: "b" },
+  "19th Mile": { x: 272, y: 58, side: "t" },
+};
+const ROAD = "M30 94 C 55 82, 74 66, 100 60 S 146 36, 172 34 S 200 62, 206 94 S 246 66, 272 58";
+const shortName = (name: string) => name.replace(/ \(.*\)| Evening Branch/g, "");
+
+function BranchMap() {
+  const root = useRef<HTMLSpanElement>(null);
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        const road = root.current?.querySelector<SVGPathElement>(".bmap__road");
+        const car = root.current?.querySelector<SVGCircleElement>(".bmap__car");
+        // once: the road draws itself and the branches drop on to it, head office first
+        gsap
+          .timeline({ scrollTrigger: { trigger: root.current, start: "top 85%", once: true } })
+          .fromTo(".bmap__road", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut" })
+          .from(".bmap__pin", { scale: 0, transformOrigin: "50% 50%", duration: 0.5, ease: "back.out(3)", stagger: 0.14 }, 0.3)
+          .from(".bmap__label", { autoAlpha: 0, y: 4, duration: 0.4, stagger: 0.14 }, 0.45);
+        // then a small light keeps driving between the branches
+        if (road && car) {
+          const len = road.getTotalLength();
+          const at = { t: 0 };
+          gsap.to(at, {
+            t: 1,
+            duration: 9,
+            ease: "sine.inOut",
+            repeat: -1,
+            yoyo: true,
+            delay: 2,
+            onUpdate: () => {
+              const pt = road.getPointAtLength(at.t * len);
+              car.setAttribute("cx", pt.x.toFixed(1));
+              car.setAttribute("cy", pt.y.toFixed(1));
+            },
+          });
+        }
+      });
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
+  return (
+    <span ref={root} className="bmap" aria-hidden="true">
+      <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} focusable="false">
+        <path className="bmap__casing" d={ROAD} />
+        <path className="bmap__road" d={ROAD} pathLength={1} />
+        <circle className="bmap__car" cx={30} cy={94} r={3.2} />
+        {BRANCHES.map((b, i) => {
+          const s = MAP_STOPS[shortName(b.name)];
+          if (!s) return null;
+          return (
+            <g key={b.name} className={`bmap__pin${i === 0 ? " bmap__pin--ho" : ""}`}>
+              {i === 0 && <circle className="bmap__ring" cx={s.x} cy={s.y} r={9} />}
+              <circle cx={s.x} cy={s.y} r={i === 0 ? 6.5 : 5} />
+            </g>
+          );
+        })}
+      </svg>
+      {BRANCHES.map((b, i) => {
+        const name = shortName(b.name);
+        const s = MAP_STOPS[name];
+        if (!s) return null;
+        return (
+          <span
+            key={b.name}
+            className={`bmap__label bmap__label--${s.side}${i === 0 ? " bmap__label--ho" : ""}`}
+            style={{ left: `${(s.x / MAP_W) * 100}%`, top: `${(s.y / MAP_H) * 100}%` }}
+          >
+            {name}
+            {i === 0 && <small>Head office</small>}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
 function AboutAndServices() {
   const root = useRef<HTMLElement>(null);
   useGSAP(
@@ -464,11 +552,7 @@ function AboutAndServices() {
           glareSize={220}
         >
           <Link to="/branches" className="branches-card">
-            <span className="branches-card__dots" aria-hidden="true">
-              {[0, 1, 2, 3, 4].map((i) => (
-                <i key={i} />
-              ))}
-            </span>
+            <BranchMap />
             <span className="branches-card__num">{BANK.branches}</span>
             <span className="branches-card__title">
               Branches <Ml>ശാഖകൾ</Ml>

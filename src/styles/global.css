@@ -864,25 +864,6 @@ p {
     radial-gradient(80% 70% at 90% 10%, rgba(201, 160, 74, 0.28), transparent 70%),
     linear-gradient(150deg, var(--brand), var(--brand-ink));
 }
-.branches-card__dots {
-  position: absolute;
-  inset: 1.5rem 1.5rem auto auto;
-  width: 150px;
-  height: 130px;
-}
-.branches-card__dots i {
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--gold-bright);
-  box-shadow: 0 0 0 6px rgba(201, 160, 74, 0.22);
-}
-.branches-card__dots i:nth-child(1) { left: 20%; top: 10%; }
-.branches-card__dots i:nth-child(2) { left: 70%; top: 0; }
-.branches-card__dots i:nth-child(3) { left: 50%; top: 45%; }
-.branches-card__dots i:nth-child(4) { left: 5%; top: 70%; }
-.branches-card__dots i:nth-child(5) { left: 80%; top: 80%; }
 .branches-card__num {
   font-size: 4.5rem;
   font-weight: 750;
@@ -2722,11 +2703,6 @@ p {
 .news-card__media--poster img {
   object-fit: contain;
   padding: 0.6rem;
-}
-@media (max-width: 559px) {
-  .branches-card__dots {
-    display: none;
-  }
 }
 .hero__slide--bank img {
   object-position: 45% 58%;
@@ -6160,4 +6136,90 @@ small,
   .htl__big {
     font-size: clamp(3.5rem, 6vw, 5.5rem);
   }
+}
+
+/* Home: rough map of the five branches inside the "5 Branches" card */
+.bmap {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  width: min(60%, 340px);
+  aspect-ratio: 300 / 124;
+  pointer-events: none;
+}
+.bmap svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.bmap__casing {
+  fill: none;
+  stroke: rgba(26, 4, 8, 0.45);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bmap__road {
+  fill: none;
+  stroke: var(--gold-bright);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.bmap__car {
+  fill: #fffaf0;
+  filter: drop-shadow(0 0 4px rgba(244, 220, 160, 0.95));
+}
+.bmap__pin circle {
+  fill: var(--brand-ink);
+  stroke: #fbf3ec;
+  stroke-width: 2;
+}
+.bmap__pin--ho circle {
+  fill: var(--gold-bright);
+  stroke: #fff;
+}
+.bmap__pin--ho .bmap__ring {
+  fill: none;
+  stroke: var(--gold-bright);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bmap-ring 2.4s ease-out infinite;
+}
+@keyframes bmap-ring {
+  from { transform: scale(0.7); opacity: 1; }
+  to { transform: scale(2.2); opacity: 0; }
+}
+.bmap__label {
+  position: absolute;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: rgba(251, 243, 236, 0.92);
+  white-space: nowrap;
+  text-align: center;
+}
+.bmap__label small {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 500;
+  color: rgba(232, 196, 120, 0.95);
+}
+.bmap__label--t { transform: translate(-50%, calc(-100% - 10px)); }
+.bmap__label--b { transform: translate(-50%, 10px); }
+.bmap__label--ho { font-size: 0.8rem; color: #fff; }
+.branches-card:has(.bmap) {
+  min-height: 340px;
+}
+@media (max-width: 559px) {
+  .branches-card:has(.bmap) { padding-top: 9.5rem; }
+  .bmap { width: calc(100% - 2.2rem); max-width: 330px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bmap__pin--ho .bmap__ring { animation: none; opacity: 0; }
+  .bmap__car { display: none; }
 }
