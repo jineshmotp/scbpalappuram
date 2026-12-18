@@ -11,7 +11,7 @@ import NewsCard from "../components/NewsCard";
 import { BANK, BRANCHES, DEPOSIT_RATES, EV, NEWS, REPORT, SERVICES } from "../data/site";
 import Calculators from "../components/Calculators";
 import Counter from "../components/reactbits/Counter";
-import { gsap, MOTION_OK, useGSAP } from "../lib/gsap";
+import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from "../lib/gsap";
 import { useScrollReveal } from "../lib/useScrollReveal";
 
 // Hero photos. The EV slides reuse the inauguration gallery photos (INAUGURATION_PHOTOS in site.ts).
@@ -388,44 +388,8 @@ const ROAD = "M34 44 C 46 60, 60 74, 80 74 S 110 46, 130 42 S 185 44, 205 52 S 2
 const shortName = (name: string) => name.replace(/ \(.*\)| Evening Branch/g, "");
 
 function BranchMap() {
-  const root = useRef<HTMLSpanElement>(null);
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(MOTION_OK, () => {
-        const road = root.current?.querySelector<SVGPathElement>(".bmap__road");
-        const car = root.current?.querySelector<SVGCircleElement>(".bmap__car");
-        // once: the road draws itself and the branches drop on to it, head office first
-        gsap
-          .timeline({ scrollTrigger: { trigger: root.current, start: "top 85%", once: true } })
-          .fromTo(".bmap__road", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut" })
-          .from(".bmap__pin", { scale: 0, transformOrigin: "50% 50%", duration: 0.5, ease: "back.out(3)", stagger: 0.14 }, 0.3)
-          .from(".bmap__label", { autoAlpha: 0, y: 4, duration: 0.4, stagger: 0.14 }, 0.45);
-        // then a small light keeps driving between the branches
-        if (road && car) {
-          const len = road.getTotalLength();
-          const at = { t: 0 };
-          gsap.to(at, {
-            t: 1,
-            duration: 9,
-            ease: "sine.inOut",
-            repeat: -1,
-            yoyo: true,
-            delay: 2,
-            onUpdate: () => {
-              const pt = road.getPointAtLength(at.t * len);
-              car.setAttribute("cx", pt.x.toFixed(1));
-              car.setAttribute("cy", pt.y.toFixed(1));
-            },
-          });
-        }
-      });
-      return () => mm.revert();
-    },
-    { scope: root },
-  );
   return (
-    <span ref={root} className="bmap" aria-hidden="true">
+    <span className="bmap" aria-hidden="true">
       <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} focusable="false">
         <path className="bmap__casing" d={ROAD} />
         <path className="bmap__road" d={ROAD} pathLength={1} />
@@ -460,6 +424,81 @@ function BranchMap() {
   );
 }
 
+// Branches card: the count and the route map take turns in one spot (count, then the map drawing
+// itself with a light driving along it, then the count again); the button never moves.
+function BranchesCard() {
+  const root = useRef<HTMLAnchorElement>(null);
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        const road = root.current?.querySelector<SVGPathElement>(".bmap__road");
+        const car = root.current?.querySelector<SVGCircleElement>(".bmap__car");
+        if (!road || !car) return;
+        const len = road.getTotalLength();
+        const at = { t: 0 };
+        const place = () => {
+          const pt = road.getPointAtLength(at.t * len);
+          car.setAttribute("cx", pt.x.toFixed(1));
+          car.setAttribute("cy", pt.y.toFixed(1));
+        };
+        place();
+        gsap.set(".bmap", { autoAlpha: 0 });
+        const tl = gsap.timeline({
+          repeat: -1,
+          paused: true,
+          defaults: { ease: "power2.out" },
+        });
+        tl
+          // the count
+          .fromTo(".branches-card__intro > *", { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.1 })
+          .to(".branches-card__intro > *", { autoAlpha: 0, y: -14, duration: 0.45, stagger: 0.06, ease: "power2.in" }, "+=2.6")
+          // the map
+          .set(".bmap", { autoAlpha: 1 })
+          .set(at, { t: 0, onComplete: place })
+          .fromTo(".bmap__road", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.3, ease: "power2.inOut" })
+          .fromTo(".bmap__casing", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, "<")
+          .fromTo(".bmap__pin", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.45, ease: "back.out(3)", stagger: 0.12 }, "<0.3")
+          .fromTo(".bmap__label", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.35, stagger: 0.12 }, "<0.1")
+          .fromTo(".bmap__car", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 })
+          .to(at, { t: 1, duration: 3.2, ease: "sine.inOut", onUpdate: place }, "<")
+          .to(".bmap", { autoAlpha: 0, y: -10, duration: 0.5, ease: "power2.in" }, "+=0.6")
+          .set(".bmap", { y: 0 });
+        // start when the card comes into view; pause while it is off screen
+        const st = ScrollTrigger.create({
+          trigger: root.current,
+          start: "top 85%",
+          end: "bottom top",
+          onToggle: (self) => (self.isActive ? tl.play() : tl.pause()),
+        });
+        return () => {
+          st.kill();
+          tl.kill();
+        };
+      });
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
+  return (
+    <Link ref={root} to="/branches" className="branches-card">
+      <span className="branches-card__stage">
+        <span className="branches-card__intro">
+          <span className="branches-card__num">{BANK.branches}</span>
+          <span className="branches-card__title">
+            Branches <Ml>ശാഖകൾ</Ml>
+          </span>
+          <span className="branches-card__text">
+            Serving the community across the region
+          </span>
+        </span>
+        <BranchMap />
+      </span>
+      <span className="btn btn--ghost-light">View branches</span>
+    </Link>
+  );
+}
+
 function AboutAndServices() {
   return (
     <section className="section">
@@ -487,17 +526,7 @@ function AboutAndServices() {
           glareOpacity={0.4}
           glareSize={220}
         >
-          <Link to="/branches" className="branches-card">
-            <BranchMap />
-            <span className="branches-card__num">{BANK.branches}</span>
-            <span className="branches-card__title">
-              Branches <Ml>ശാഖകൾ</Ml>
-            </span>
-            <span className="branches-card__text">
-              Serving the community across the region
-            </span>
-            <span className="btn btn--ghost-light">View branches</span>
-          </Link>
+          <BranchesCard />
         </GlareHover>
       </div>
     </section>

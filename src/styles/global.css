@@ -7153,3 +7153,78 @@ small,
 .social-link:hover .social-link__handle {
   color: var(--brand);
 }
+
+/* Home branches card: the count and the route map share one stage and take turns */
+.branches-card:has(.bmap) {
+  grid-template-rows: 1fr auto;
+  align-content: stretch;
+  min-height: 340px;
+}
+.branches-card__stage {
+  display: grid;
+  align-items: center;
+  min-height: 190px;
+}
+.branches-card__stage > * {
+  grid-area: 1 / 1;
+}
+.branches-card__intro {
+  display: grid;
+  gap: 0.3rem;
+  align-self: end;
+}
+.branches-card__stage .bmap {
+  position: relative;
+  top: auto;
+  right: auto;
+  justify-self: center;
+  width: min(100%, 400px);
+}
+@media (max-width: 559px) {
+  .branches-card:has(.bmap) { padding-top: 1.75rem; }
+  .branches-card__stage .bmap { width: calc(100% - 1.5rem); }
+}
+/* without motion: the count only */
+@media (prefers-reduced-motion: reduce) {
+  .branches-card__stage .bmap { display: none; }
+}
+
+/* branches card, take 2: the count sits in the middle; map names bigger and easy to read */
+.branches-card:has(.bmap) {
+  justify-items: center;
+  text-align: center;
+}
+.branches-card__intro {
+  align-self: center;
+  justify-items: center;
+}
+.branches-card__intro .branches-card__title {
+  justify-content: center;
+}
+.branches-card__intro .branches-card__text {
+  margin-bottom: 0;
+}
+.branches-card:has(.bmap) .btn {
+  justify-self: center;
+}
+.branches-card__stage {
+  width: 100%;
+  min-height: 210px;
+}
+.branches-card__stage .bmap {
+  width: min(100%, 440px);
+  margin-block: 1.4rem 1rem;
+}
+.branches-card__stage .bmap__label {
+  font-size: 0.85rem;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(40, 6, 12, 0.85);
+}
+.branches-card__stage .bmap__label small {
+  font-size: 0.68rem;
+}
+.branches-card__stage .bmap__label--ho {
+  font-size: 0.95rem;
+}
+.branches-card__stage .bmap__label--t { transform: translate(-50%, calc(-100% - 12px)); }
+.branches-card__stage .bmap__label--b { transform: translate(-50%, 12px); }
