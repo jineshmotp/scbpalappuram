@@ -29,6 +29,10 @@ const ITEMS = [
   '.rates__lead',
   '.rates__table-wrap',
   '.rates-home__list li',
+  '.dir-card',
+  '.welfare__card',
+  '.care li',
+  '.charge__way',
 ]
   .map((s) => `#main ${s}`)
   .join(', ')
@@ -78,6 +82,20 @@ export function useScrollReveal() {
           .from(img, { clipPath: 'inset(0 100% 0 0 round 18px)', duration: 1.2, ease: 'expo.inOut' })
           .from(img, { scale: 1.18, duration: 1.6, ease: 'power3.out' }, 0)
       })
+
+      // the year's figures: each number rises out of its ledger line, the lead figure first
+      const nums = gsap.utils.toArray<HTMLElement>('#main .year-nums__item')
+      if (nums.length) {
+        gsap
+          .timeline({ scrollTrigger: { trigger: '#main .year-nums__grid', start: 'top 82%', once: true } })
+          .from('#main .year-nums__grid', { borderTopColor: 'rgba(198,154,69,0)', duration: 0.6 })
+          .from(
+            nums.map((n) => n.querySelector('dd')),
+            { yPercent: 70, autoAlpha: 0, clipPath: 'inset(0 0 100% 0)', duration: 0.9, ease: 'power4.out', stagger: 0.09, clearProps: 'clipPath' },
+            0.1,
+          )
+          .from(nums.map((n) => [n.querySelector('dt'), n.querySelector('p')]).flat(), { autoAlpha: 0, duration: 0.6, stagger: 0.05 }, 0.35)
+      }
 
       gsap.from('#main .fact', {
         '--rule': 0,

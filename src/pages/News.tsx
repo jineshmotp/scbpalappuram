@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { PageHead } from '../components/Layout'
-import InaugurationGallery from '../components/InaugurationGallery'
 import NewsCard from '../components/NewsCard'
 import { NEWS } from '../data/site'
 import { useScrollReveal } from '../lib/useScrollReveal'
@@ -29,11 +28,6 @@ export default function News() {
               <NewsCard key={`${filter}-${i}`} item={n} wide as="h2" />
             ))}
           </div>
-        </div>
-      </section>
-      <section id="inauguration" className="section section--cream">
-        <div className="container">
-          <InaugurationGallery />
         </div>
       </section>
     </>

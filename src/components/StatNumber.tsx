@@ -26,10 +26,10 @@ export default function StatNumber({ value, suffix = '', duration = 1.4 }: { val
     return () => io.disconnect()
   }, [])
 
-  if (animate) return <CountUp to={value} duration={duration} suffix={suffix} />
+  if (animate) return <CountUp to={value} duration={duration} suffix={suffix} separator="," />
   return (
     <span ref={ref} style={{ fontVariantNumeric: 'tabular-nums' }}>
-      {value}
+      {value.toLocaleString('en-IN')}
       {suffix}
     </span>
   )

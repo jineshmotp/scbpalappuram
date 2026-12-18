@@ -1,10 +1,8 @@
-import { useRef } from "react";
 import ContactBand from "../components/ContactBand";
-import Icon from "../components/Icon";
 import { PageHead } from "../components/Layout";
-import { Ml, Placeholder } from "../components/bits";
+import { Ml } from "../components/bits";
+import HistoryTimeline from "../components/HistoryTimeline";
 import { BANK, BOARD_SINCE, DIRECTORS, EV, MANAGEMENT, REPORT, TEAM_PHOTOS } from "../data/site";
-import { gsap, MOTION_OK, useGSAP } from "../lib/gsap";
 import { useScrollReveal } from "../lib/useScrollReveal";
 
 // History from the bank's own documentary video (Malayalam narration, about 2024). Years marked "confirm" in the
@@ -63,7 +61,7 @@ const TIMELINE = [
     year: "Today",
     title: `${BANK.grade}, ${BANK.branches} branches`,
     ml: `${BANK.years} വർഷങ്ങളുടെ സേവനം`,
-    text: `A ${BANK.grade} in ${BANK.taluk} taluk, running in profit year after year, with ${BANK.branches} branches serving the community.`,
+    text: `A ${BANK.grade} in ${BANK.taluk} taluk with ${REPORT.members.toLocaleString("en-IN")} members, ₹${REPORT.depositsCrore} crore in deposits and ${BANK.branches} branches serving the community.`,
     placeholder: false,
   },
 ];
@@ -78,43 +76,6 @@ function monogram(name: string) {
 
 export default function About() {
   useScrollReveal();
-  const tl = useRef<HTMLDivElement>(null);
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(MOTION_OK, () => {
-        gsap.fromTo(
-          ".timeline__fill",
-          { scaleY: 0 },
-          {
-            scaleY: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: ".timeline",
-              start: "top 70%",
-              end: "bottom 60%",
-              scrub: 0.6,
-            },
-          },
-        );
-        gsap.utils.toArray<HTMLElement>(".timeline__item").forEach((item) => {
-          gsap.from(item, {
-            autoAlpha: 0.25,
-            x: 16,
-            ease: "none",
-            scrollTrigger: {
-              trigger: item,
-              start: "top 82%",
-              end: "top 62%",
-              scrub: 0.6,
-            },
-          });
-        });
-      });
-      return () => mm.revert();
-    },
-    { scope: tl },
-  );
 
   return (
     <>
@@ -147,7 +108,7 @@ export default function About() {
             </Ml>
             <p className="prose">
               Over the years it has grown into a {BANK.grade} in {BANK.taluk}{" "}
-              taluk and has run in profit year after year. In December 2026 it
+              taluk. In December 2026 it
               opened {EV.firstInline}.
             </p>
             <p className="prose">
@@ -241,32 +202,8 @@ export default function About() {
           <h2 className="h2">
             Through the years <Ml className="h2__ml">നാൾവഴി</Ml>
           </h2>
-          <div ref={tl} className="timeline">
-            <span className="timeline__track" aria-hidden="true">
-              <span className="timeline__fill" />
-            </span>
-            {TIMELINE.map((t, i) => (
-              <div
-                key={i}
-                className={`timeline__item ${t.placeholder ? "is-placeholder" : ""}`}
-              >
-                <span className="timeline__year">{t.year}</span>
-                <div className="timeline__body">
-                  <h3>{t.title}</h3>
-                  {t.ml && (
-                    <Ml as="p" className="timeline__ml">
-                      {t.ml}
-                    </Ml>
-                  )}
-                  {t.placeholder ? (
-                    <Placeholder>{t.text}</Placeholder>
-                  ) : (
-                    <p>{t.text}</p>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
+          <p className="section-lead">Eight decades of the bank, from 33 members in an ashram to five branches and an EV station.</p>
+          <HistoryTimeline items={TIMELINE} />
         </div>
       </section>
 
@@ -399,7 +336,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section section--cream" aria-labelledby="care-h">
+      <section className="section section--plain" aria-labelledby="care-h">
         <div className="container">
           <h2 className="h2" id="care-h">
             Beyond banking <Ml className="h2__ml">സാമൂഹിക പ്രതിബദ്ധത</Ml>
@@ -433,39 +370,6 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section section--mist">
-        <div className="container">
-          <h2 className="h2">
-            Achievements <Ml className="h2__ml">നേട്ടങ്ങൾ</Ml>
-          </h2>
-          <div className="achieve">
-            <div className="achieve__item">
-              <Icon name="award" size={30} />
-              <h3>{BANK.grade}</h3>
-              <p>
-                A Class 1 Special Grade bank in {BANK.taluk} taluk, running in
-                profit year after year.
-              </p>
-            </div>
-            <div className="achieve__item">
-              <Icon name="solar" size={30} />
-              <h3>First co-operative EV station in the district</h3>
-              <p>
-                {EV.first}: {BANK.evPowerKw} kW super-fast charging, open 24x7.
-              </p>
-            </div>
-            <div className="achieve__item">
-              <Icon name="deposits" size={30} />
-              <h3>₹100 crore in deposits</h3>
-              <p>
-                Deposits reached ₹{REPORT.depositsCrore} crore on {REPORT.asOn},
-                crossing the bank’s ₹100 crore target, with a total business of
-                ₹{REPORT.turnoverCrore} crore in {REPORT.year}.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
       <ContactBand />
     </>
   );

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "react-router";
 import StatNumber from "../components/StatNumber";
 import SpotlightCard from "../components/reactbits/SpotlightCard";
@@ -10,7 +10,7 @@ import Icon from "../components/Icon";
 import ContactBand from "../components/ContactBand";
 import { Ml } from "../components/bits";
 import NewsCard from "../components/NewsCard";
-import { BANK, BRANCHES, DEPOSIT_RATES, EV, NEWS, SERVICES, telHref } from "../data/site";
+import { BANK, BRANCHES, DEPOSIT_RATES, EV, NEWS, REPORT, SERVICES, telHref } from "../data/site";
 import Calculators from "../components/Calculators";
 import Counter from "../components/reactbits/Counter";
 import OpenBadge from "../components/OpenBadge";
@@ -18,18 +18,54 @@ import { gsap, MOTION_OK, useGSAP } from "../lib/gsap";
 import { useScrollReveal } from "../lib/useScrollReveal";
 import { addTilt, FINE_POINTER } from "../lib/tilt";
 
+// Hero photos. The EV slides reuse the inauguration gallery photos (INAUGURATION_PHOTOS in site.ts).
 const SLIDES = [
   {
     key: "bank",
+    mod: "bank",
+    src: "images/bank-palappuram.webp",
+    w: 1601,
+    h: 983,
     label: "Photo of the bank’s building at Palappuram",
+    alt: "The Sreeramakrishna Service Cooperative Bank building at Palappuram, with the bank's name in Malayalam on a red sign",
+  },
+  {
+    key: "ribbon",
+    mod: "",
+    pos: "62% 45%",
+    src: "images/inauguration/ribbon.webp",
+    w: 1200,
+    h: 800,
+    label: "Photo of the EV charging station inauguration",
+    alt: "Shri K. Premkumar MLA cuts the ribbon to open the bank's EV charging station, with bank directors and members around him",
+  },
+  {
+    key: "station",
+    mod: "",
+    src: "images/ev-station-canopy.webp",
+    w: 1500,
+    h: 1000,
+    label: "Photo of the bank’s EV charging station at Lakkidi Koottupatha",
+    alt: "The SRK SCB EV charging station: a green and white canopy reading EV Charging Station, Zeon, over a fast charger and parking bay",
+  },
+  {
+    key: "first-charge",
+    mod: "",
+    pos: "55% 40%",
+    src: "images/inauguration/first-charge.webp",
+    w: 1200,
+    h: 800,
+    label: "Photo of the first charge at the EV station",
+    alt: "The MLA plugs the charger into an electric car for the station's first charge, watched by bank directors",
   },
   {
     key: "neethi",
+    mod: "neethi",
+    src: "images/neethi-medicals.webp",
+    w: 1200,
+    h: 900,
     label: "Photo of the bank’s Neethi Medicals at Lakkidi Koottupatha",
-  },
-  {
-    key: "photo",
-    label: "Photo of the bank’s EV charging station at Lakkidi Koottupatha",
+    alt: "SRK SCB Neethi Medicals, the bank's medical store at Lakkidi Koottupatha, with its blue sign beside the bank's red sign",
   },
 ] as const;
 const SLIDE_MS = 6500;
@@ -122,54 +158,26 @@ function Hero() {
         onFocus={() => setPaused(true)}
         onBlur={() => setPaused(false)}
       >
-        <div
-          className={`hero__slide hero__slide--bank${active === 0 ? " is-active" : ""}`}
-          role="group"
-          aria-roledescription="slide"
-          aria-label={`1 of ${SLIDES.length}: ${SLIDES[0].label}`}
-          aria-hidden={active !== 0}
-        >
-          <img
-            src={`${import.meta.env.BASE_URL}images/bank-palappuram.webp`}
-            width={1601}
-            height={983}
-            fetchPriority="high"
-            decoding="async"
-            alt="The Sreeramakrishna Service Cooperative Bank building at Palappuram, with the bank's name in Malayalam on a red sign"
-          />
-        </div>
-        <div
-          className={`hero__slide hero__slide--neethi${active === 1 ? " is-active" : ""}`}
-          role="group"
-          aria-roledescription="slide"
-          aria-label={`2 of ${SLIDES.length}: ${SLIDES[1].label}`}
-          aria-hidden={active !== 1}
-        >
-          <img
-            src={`${import.meta.env.BASE_URL}images/neethi-medicals.webp`}
-            width={1200}
-            height={900}
-            loading="lazy"
-            decoding="async"
-            alt="SRK SCB Neethi Medicals, the bank's medical store at Lakkidi Koottupatha, with its blue sign beside the bank's red sign"
-          />
-        </div>
-        <div
-          className={`hero__slide${active === 2 ? " is-active" : ""}`}
-          role="group"
-          aria-roledescription="slide"
-          aria-label={`3 of ${SLIDES.length}: ${SLIDES[2].label}`}
-          aria-hidden={active !== 2}
-        >
-          <img
-            src={`${import.meta.env.BASE_URL}images/ev-station-canopy.webp`}
-            width={1500}
-            height={1000}
-            loading="lazy"
-            decoding="async"
-            alt="The SRK SCB EV charging station: a green and white canopy reading EV Charging Station, Zeon, over a fast charger and parking bay"
-          />
-        </div>
+        {SLIDES.map((sl, i) => (
+          <div
+            key={sl.key}
+            className={`hero__slide${sl.mod ? ` hero__slide--${sl.mod}` : ""}${active === i ? " is-active" : ""}`}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${SLIDES.length}: ${sl.label}`}
+            aria-hidden={active !== i}
+            style={"pos" in sl ? ({ "--pos": sl.pos } as CSSProperties) : undefined}
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}${sl.src}`}
+              width={sl.w}
+              height={sl.h}
+              {...(i === 0 ? { fetchPriority: "high" as const } : { loading: "lazy" as const })}
+              decoding="async"
+              alt={sl.alt}
+            />
+          </div>
+        ))}
         <div className="hero__dots">
           {SLIDES.map((sl, i) => (
             <button
@@ -340,16 +348,17 @@ function QuickServices() {
   );
 }
 
+// The bank in numbers, from the 2025–26 annual report. (Founding year, grade and EV power are already in the hero.)
 const FACTS = [
-  { icon: "calendar", num: <>{BANK.established}</>, ml: "സ്ഥാപിതം", en: "Established" },
-  { icon: "award", num: <>Class 1</>, ml: "സ്പെഷ്യൽ ഗ്രേഡ് ബാങ്ക്", en: "Special Grade Bank" },
-  { icon: "pin", num: <StatNumber value={BANK.branches} duration={1.2} />, ml: "ശാഖകൾ", en: "Branches" },
-  { icon: "bolt", num: <StatNumber value={BANK.evPowerKw} duration={1.4} suffix=" kW" />, ml: "സൂപ്പർ ഫാസ്റ്റ് ചാർജിംഗ്", en: "Super fast EV charging" },
+  { icon: "membership", num: <StatNumber value={REPORT.members} duration={1.6} />, ml: "അംഗങ്ങൾ", en: "Members" },
+  { icon: "deposits", num: <>₹{REPORT.depositsCrore} cr</>, ml: "നിക്ഷേപങ്ങൾ", en: "Deposits" },
+  { icon: "loans", num: <>₹{REPORT.loansCrore} cr</>, ml: "വായ്പകൾ", en: "Loans" },
+  { icon: "award", num: <>₹{Math.round(REPORT.turnoverCrore)} cr</>, ml: "മൊത്തം ബിസിനസ്", en: `Total business ${REPORT.year}` },
 ];
 
 function Facts() {
   return (
-    <section className="facts" aria-label="The bank in numbers">
+    <section className="facts" aria-label={`The bank in numbers, ${REPORT.year}`}>
       <div className="container facts__row">
         {FACTS.map((f) => (
           <div key={f.en} className="fact">

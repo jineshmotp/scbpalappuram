@@ -74,7 +74,7 @@ export default function Branches() {
                       <Icon name="pin" size={18} />
                       <span>
                         {b.address}
-                        {i > 0 && (
+                        {i > 0 && !import.meta.env.PROD && (
                           <>
                             {', '}
                             <Placeholder inline>Full address</Placeholder>

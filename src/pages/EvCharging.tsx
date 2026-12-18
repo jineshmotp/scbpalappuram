@@ -2,7 +2,7 @@ import ContactBand from '../components/ContactBand'
 import Icon from '../components/Icon'
 import InaugurationGallery from '../components/InaugurationGallery'
 import SolarScene from '../components/SolarScene'
-import { Ml, Placeholder } from '../components/bits'
+import { Ml } from '../components/bits'
 import { BANK, EV } from '../data/site'
 import { gsap, MOTION_OK, useGSAP } from '../lib/gsap'
 import { useRef } from 'react'
@@ -98,6 +98,10 @@ export default function EvCharging() {
                   <Ml>{EV.addressMl}</Ml>
                   <br />
                   {EV.site}.
+                  <br />
+                  <a className="link-more" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${EV.address}, ${BANK.district}, ${BANK.state}`)}`} target="_blank" rel="noopener noreferrer">
+                    Open in Google Maps<span className="sr-only"> (opens in a new tab)</span>
+                  </a>
                 </dd>
               </div>
               <div>
@@ -220,40 +224,6 @@ export default function EvCharging() {
         </div>
       </section>
 
-      <section className="section section--plain">
-        <div className="container ev-info">
-          <div className="ev-info__card">
-            <h2 className="h3">Charging rate</h2>
-            <Placeholder>Tariff per kWh or per session.</Placeholder>
-          </div>
-          <div className="ev-info__card">
-            <h2 className="h3">Connector types</h2>
-            <p>Open to all kinds of electric vehicles.</p>
-            <Placeholder>Connector types (for example CCS2).</Placeholder>
-          </div>
-          <div className="ev-info__card">
-            <h2 className="h3">Location</h2>
-            <p>
-              {EV.address}, {BANK.district}
-              <br />
-              <Ml>{EV.addressMl}</Ml>
-            </p>
-            <a className="link-more" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${EV.address}, ${BANK.district}, ${BANK.state}`)}`} target="_blank" rel="noopener noreferrer">
-              Open in Google Maps
-            </a>
-          </div>
-          <div className="ev-info__card">
-            <h2 className="h3">Help</h2>
-            <p>
-              Call <a href={BANK.phoneHref}>{BANK.phone}</a> or WhatsApp{' '}
-              <a href={BANK.whatsappHref} target="_blank" rel="noopener noreferrer">
-                {BANK.whatsapp}
-              </a>
-              .
-            </p>
-          </div>
-        </div>
-      </section>
       <ContactBand />
     </>
   )

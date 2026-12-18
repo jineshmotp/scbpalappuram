@@ -11,6 +11,8 @@ export function Ml({ children, as: Tag = 'span', className }: { children: ReactN
 
 /** Clearly marked spot where the bank's real content is still needed. */
 export function Placeholder({ children, inline }: { children: ReactNode; inline?: boolean }) {
+  // Notes for the bank show only in local development; visitors to the live site never see them.
+  if (import.meta.env.PROD) return null
   const Tag = inline ? 'span' : 'div'
   return (
     <Tag className={inline ? 'ph ph--inline' : 'ph'} data-placeholder="true">
