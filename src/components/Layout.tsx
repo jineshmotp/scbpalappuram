@@ -9,14 +9,32 @@ import Header from './Header'
 function useRouteReset() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
-    if (hash) {
-      const el = document.getElementById(hash.slice(1))
-      if (el) {
-        el.scrollIntoView({ block: 'start' })
-        return
-      }
+    if (!hash) {
+      window.scrollTo(0, 0)
+      return
     }
+    // Pages are lazy-loaded, so the target may not be in the page yet: wait for it (up to 3 s).
+    const id = decodeURIComponent(hash.slice(1))
+    const go = () => {
+      const el = document.getElementById(id)
+      if (el) el.scrollIntoView({ block: 'start' })
+      return !!el
+    }
+    if (go()) return
     window.scrollTo(0, 0)
+    const mo = new MutationObserver(() => {
+      if (go()) {
+        mo.disconnect()
+        // once more after images above it have taken their space
+        window.setTimeout(go, 350)
+      }
+    })
+    mo.observe(document.body, { childList: true, subtree: true })
+    const stop = window.setTimeout(() => mo.disconnect(), 3000)
+    return () => {
+      mo.disconnect()
+      window.clearTimeout(stop)
+    }
   }, [pathname, hash])
   useEffect(() => {
     document.fonts?.ready.then(() => ScrollTrigger.refresh())

@@ -6079,3 +6079,70 @@ small,
     display: none;
   }
 }
+
+/* Inauguration gallery: "Show all photos" */
+.inaug__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .inaug__item--more {
+    animation: inaug-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .inaug__item--more:nth-child(3n + 2) {
+    animation-delay: 0.06s;
+  }
+  .inaug__item--more:nth-child(3n) {
+    animation-delay: 0.12s;
+  }
+}
+@keyframes inaug-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+}
+
+/* News card that leads somewhere: the whole card is clickable (stretched link) */
+.news-card--link {
+  position: relative;
+  cursor: pointer;
+}
+.news-card__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  justify-self: start;
+  margin-top: 0.5rem;
+  font-weight: 650;
+  font-size: 0.92rem;
+  color: var(--brand);
+  text-decoration: none;
+}
+.news-card__go::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+.news-card__go svg {
+  transition: transform 0.25s ease;
+}
+.news-card--link:hover .news-card__go svg {
+  transform: translateX(4px);
+}
+.news-card--link:hover .news-card__title {
+  color: var(--brand);
+}
+.news-card__go:focus-visible {
+  outline: none;
+}
+.news-card--link:has(.news-card__go:focus-visible) {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+#inauguration {
+  scroll-margin-top: 110px;
+}

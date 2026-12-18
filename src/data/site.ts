@@ -232,6 +232,37 @@ export const TEAM_PHOTOS = [
   { src: 'images/team-2026.webp', w: 1080, h: 720, caption: 'The SRKSCB team', alt: 'Group photo of the bank’s team outside a bank building decorated with red and white balloons' },
 ] as const
 
+// Photos from the EV charging station inauguration, 12 Dec 2026 (chosen by the user; one of each moment, no repeats)
+export const INAUGURATION_PHOTOS = [
+  { src: 'images/inauguration/ribbon.webp', caption: 'Shri K. Premkumar MLA cuts the ribbon to open the station', ml: 'ഉദ്ഘാടനം' },
+  { src: 'images/inauguration/first-charge.webp', caption: 'The first charge: the MLA plugs in an electric car', ml: 'ആദ്യ ചാർജിംഗ്' },
+  { src: 'images/inauguration/charger.webp', caption: 'At the 60 kW Zeon fast charger', ml: '60 kW ചാർജർ' },
+  { src: 'images/inauguration/speech.webp', caption: 'The MLA speaks at the inauguration function', ml: 'ഉദ്ഘാടന പ്രസംഗം' },
+  { src: 'images/inauguration/honour.webp', caption: 'The bank honours the MLA', ml: 'ആദരം' },
+  { src: 'images/inauguration/audience.webp', caption: 'Members and guests at the function', ml: 'സദസ്സ്' },
+  { src: 'images/inauguration/address.webp', caption: 'The MLA addresses the gathering', ml: 'അഭിസംബോധന' },
+  { src: 'images/inauguration/with-members.webp', caption: 'The MLA with members after the inauguration', ml: 'അംഗങ്ങൾക്കൊപ്പം' },
+  { src: 'images/inauguration/group.webp', caption: 'Directors, staff and guests at the new station', ml: 'ഒത്തുചേരൽ' },
+  { src: 'images/inauguration/memento-1.webp', caption: 'The MLA presents a memento', ml: 'ഉപഹാര സമർപ്പണം' },
+  { src: 'images/inauguration/speaker-1.webp', caption: 'Felicitation speech', ml: 'ആശംസ' },
+  { src: 'images/inauguration/honour-guest.webp', caption: 'Honouring a guest', ml: 'ആദരം' },
+  { src: 'images/inauguration/memento-2.webp', caption: 'The MLA presents a memento', ml: 'ഉപഹാര സമർപ്പണം' },
+  { src: 'images/inauguration/speaker-2.webp', caption: 'Felicitation speech', ml: 'ആശംസ' },
+  { src: 'images/inauguration/speaker-3.webp', caption: 'On stage at the function', ml: 'വേദിയിൽ' },
+  { src: 'images/inauguration/memento-3.webp', caption: 'The MLA presents a memento', ml: 'ഉപഹാര സമർപ്പണം' },
+  { src: 'images/inauguration/speaker-4.webp', caption: 'Felicitation speech', ml: 'ആശംസ' },
+  { src: 'images/inauguration/speaker-5.webp', caption: 'Felicitation speech', ml: 'ആശംസ' },
+  { src: 'images/inauguration/memento-4.webp', caption: 'The MLA presents a memento', ml: 'ഉപഹാര സമർപ്പണം' },
+  { src: 'images/inauguration/stage.webp', caption: 'On stage at the function', ml: 'വേദിയിൽ' },
+  { src: 'images/inauguration/speaker-6.webp', caption: 'Felicitation speech', ml: 'ആശംസ' },
+  { src: 'images/inauguration/memento-5.webp', caption: 'The MLA presents a memento', ml: 'ഉപഹാര സമർപ്പണം' },
+  { src: 'images/inauguration/speaker-7.webp', caption: 'Felicitation speech', ml: 'ആശംസ' },
+  { src: 'images/inauguration/speaker-8.webp', caption: 'Felicitation speech', ml: 'ആശംസ' },
+  { src: 'images/inauguration/speaker-9.webp', caption: 'Felicitation speech', ml: 'ആശംസ' },
+  { src: 'images/inauguration/speaker-10.webp', caption: 'Felicitation speech', ml: 'ആശംസ' },
+  { src: 'images/inauguration/station.webp', caption: 'The station on opening day', ml: 'ചാർജിംഗ് സ്റ്റേഷൻ' },
+] as const
+
 export type NewsItem = {
   kind: 'News' | 'Event'
   title: string
@@ -242,6 +273,8 @@ export type NewsItem = {
   image?: string
   /** Posters are shown whole (contain) instead of cropped */
   poster?: boolean
+  /** Where the whole card leads, with its button text */
+  link?: { to: string; label: string }
   placeholder: boolean
 }
 
@@ -254,6 +287,7 @@ export const NEWS: NewsItem[] = [
     iso: '2026-12-12',
     body: 'Shri K. Premkumar, MLA for Ottapalam, inaugurates the bank’s 60 kW super-fast EV charging station at Jawahar College Road, Lakkidi Koottupatha: the first in the cooperative sector in Palakkad district.',
     image: 'images/inauguration/ribbon.webp',
+    link: { to: '/ev-charging#inauguration', label: `See all ${INAUGURATION_PHOTOS.length} photos` },
     placeholder: false,
   },
   {
@@ -301,12 +335,3 @@ export const NEWS: NewsItem[] = [
   },
 ]
 
-// Photos from the EV charging station inauguration, 12 Dec 2026 (chosen by the user; one of each moment, no repeats)
-export const INAUGURATION_PHOTOS = [
-  { src: 'images/inauguration/ribbon.webp', caption: 'Shri K. Premkumar MLA cuts the ribbon to open the station', ml: 'ഉദ്ഘാടനം' },
-  { src: 'images/inauguration/first-charge.webp', caption: 'The first charge: the MLA plugs in an electric car', ml: 'ആദ്യ ചാർജിംഗ്' },
-  { src: 'images/inauguration/charger.webp', caption: 'At the 60 kW Zeon fast charger', ml: '60 kW ചാർജർ' },
-  { src: 'images/inauguration/speech.webp', caption: 'The MLA speaks at the inauguration function', ml: 'ഉദ്ഘാടന പ്രസംഗം' },
-  { src: 'images/inauguration/honour.webp', caption: 'The bank honours the MLA', ml: 'ആദരം' },
-  { src: 'images/inauguration/audience.webp', caption: 'Members and guests at the function', ml: 'സദസ്സ്' },
-] as const

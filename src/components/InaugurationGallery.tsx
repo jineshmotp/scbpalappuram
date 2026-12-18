@@ -3,11 +3,15 @@ import { INAUGURATION_PHOTOS } from '../data/site'
 import { Ml } from './bits'
 
 const PHOTOS = INAUGURATION_PHOTOS
+// The grid opens with the lead photo and 8 more (four even rows); the rest come in with "Show all photos".
+const FIRST = 9
 const url = (src: string) => `${import.meta.env.BASE_URL}${src}`
 
 /** Photos from the EV charging station inauguration. Click a photo to open it in a full-screen viewer. */
 export default function InaugurationGallery({ as: H = 'h2' }: { as?: 'h2' | 'h3' }) {
   const [open, setOpen] = useState<number | null>(null)
+  const [all, setAll] = useState(false)
+  const more = useRef<HTMLUListElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const opener = useRef<HTMLButtonElement | null>(null)
   const touchX = useRef<number | null>(null)
@@ -53,9 +57,9 @@ export default function InaugurationGallery({ as: H = 'h2' }: { as?: 'h2' | 'h3'
         </H>
         <p className="inaug__lead">Shri K. Premkumar, MLA for Ottapalam, opened the station on Saturday, 12 December 2026.</p>
       </div>
-      <ul className="inaug__grid">
-        {PHOTOS.map((p, i) => (
-          <li key={p.src} className={`inaug__item${i === 0 ? ' inaug__item--lead' : ''}`}>
+      <ul ref={more} className="inaug__grid">
+        {(all ? PHOTOS : PHOTOS.slice(0, FIRST)).map((p, i) => (
+          <li key={p.src} className={`inaug__item${i === 0 ? ' inaug__item--lead' : ''}${i >= FIRST ? ' inaug__item--more' : ''}`}>
             <button type="button" className="inaug__btn" onClick={(e) => show(i, e.currentTarget)} aria-label={`Open photo ${i + 1} of ${PHOTOS.length}: ${p.caption}`}>
               <img src={url(p.src)} width={1200} height={800} loading="lazy" decoding="async" alt="" />
               <span className="inaug__cap">
@@ -71,6 +75,21 @@ export default function InaugurationGallery({ as: H = 'h2' }: { as?: 'h2' | 'h3'
           </li>
         ))}
       </ul>
+      {PHOTOS.length > FIRST && (
+        <div className="inaug__more">
+          <button
+            type="button"
+            className="btn btn--outline"
+            aria-expanded={all}
+            onClick={() => {
+              setAll((v) => !v)
+              if (all) more.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
+            }}
+          >
+            {all ? 'Show fewer photos' : `Show all ${PHOTOS.length} photos`}
+          </button>
+        </div>
+      )}
 
       <dialog
         ref={dialog}
