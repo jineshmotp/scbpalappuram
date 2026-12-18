@@ -209,9 +209,21 @@ export default function About() {
           <ul className="board">
             {MANAGEMENT.map((m) => (
               <li key={m.role} className="board__card board__card--real">
-                <span className="board__photo" aria-hidden="true">
-                  {m.name.replace(/^[A-Z]\. /, "").charAt(0)}
-                </span>
+                {m.photo ? (
+                  <img
+                    className="board__photo board__photo--img"
+                    src={`${import.meta.env.BASE_URL}${m.photo}`}
+                    width={84}
+                    height={84}
+                    loading="lazy"
+                    decoding="async"
+                    alt={`${m.name}, ${m.role}`}
+                  />
+                ) : (
+                  <span className="board__photo" aria-hidden="true">
+                    {m.name.replace(/^[A-Z]\. /, "").charAt(0)}
+                  </span>
+                )}
                 <span className="board__name">{m.name}</span>
                 <Ml className="board__ml">{m.nameMl}</Ml>
                 <span className="board__role">
@@ -230,7 +242,7 @@ export default function About() {
             ))}
           </ul>
           <Placeholder>
-            Names of the other board members and individual photos are needed
+            Names of the other board members and the Vice President's photo are needed
             from the bank.
           </Placeholder>
         </div>

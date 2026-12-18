@@ -42,9 +42,9 @@ export const EV = {
 } as const
 
 export const MANAGEMENT = [
-  { name: 'N. Azees', nameMl: 'എൻ. അസീസ്', role: 'President', roleMl: 'പ്രസിഡന്റ്' },
-  { name: 'Muhammad Faisal', nameMl: 'മുഹമ്മദ് ഫൈസൽ', role: 'Vice President', roleMl: 'വൈസ് പ്രസിഡന്റ്' },
-  { name: 'Sheeba Menon', nameMl: 'ഷീബ മേനോൻ', role: 'Secretary', roleMl: 'സെക്രട്ടറി' },
+  { name: 'N. Azees', nameMl: 'എൻ. അസീസ്', role: 'President', roleMl: 'പ്രസിഡന്റ്', photo: 'images/people/n-azees.webp' },
+  { name: 'Muhammad Faisal', nameMl: 'മുഹമ്മദ് ഫൈസൽ', role: 'Vice President', roleMl: 'വൈസ് പ്രസിഡന്റ്', photo: '' },
+  { name: 'Sheeba Menon', nameMl: 'ഷീബ മേനോൻ', role: 'Secretary', roleMl: 'സെക്രട്ടറി', photo: 'images/people/sheeba-menon.webp' },
 ]
 
 export type NavItem = { to: string; en: string; ml: string }

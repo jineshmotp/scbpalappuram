@@ -3952,3 +3952,14 @@ small,
     white-space: nowrap;
   }
 }
+.board__photo--img {
+  object-fit: cover;
+  object-position: center 30%;
+  background: var(--brand-soft);
+}
+@media (min-width: 900px) {
+  .board__card--real .board__photo {
+    width: 96px;
+    height: 96px;
+  }
+}
