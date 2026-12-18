@@ -110,6 +110,7 @@ const INTENTS: Intent[] = [
         lines: [
           ...DEPOSIT_RATES.rows.map((r) => `${r.en}: ${pct(r.rate)} (senior ${pct(r.rate + extra)})`),
           `Senior citizens get ${extra}% more.`,
+          `Savings bank account: ${pct(DEPOSIT_RATES.savings)} a year.`,
         ],
         links: [{ label: 'FD calculator', to: '/services#calculator' }, { label: 'Rate table', to: '/services#rates' }],
         note: DEPOSIT_RATES.source,

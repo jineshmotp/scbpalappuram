@@ -118,18 +118,19 @@ export function openState(hours: Hours, now = new Date()): { open: boolean; labe
   return { open: true, label: `Open now · closes ${fmt(c)}` }
 }
 
-// Fixed deposit rates as published by the bank ("Kudumbathinu Oru Karuthal" poster; matches the
-// Cooperation Department circular 9/2025 deposit-campaign rates). Rates change: always confirm at the branch.
+// Deposit rates from the bank's rate board (photo from the user, Dec 2026): FD rows, savings bank 4%,
+// and 0.5% more for senior citizens. Rates change: always confirm at the branch.
 export const DEPOSIT_RATES = {
-  source: 'As published by the bank (Cooperation Department circular 9/2025). Rates may change; please confirm at the branch.',
+  source: 'As displayed at the bank. Rates may change; please confirm at the branch.',
   seniorExtra: 0.5,
+  savings: 4,
   rows: [
     { ml: '15 ദിവസം മുതൽ 45 ദിവസം വരെ', en: '15 to 45 days', minDays: 15, maxDays: 45, rate: 6.25 },
     { ml: '46 ദിവസം മുതൽ 90 ദിവസം വരെ', en: '46 to 90 days', minDays: 46, maxDays: 90, rate: 6.75 },
-    { ml: '91 ദിവസം മുതൽ 179 ദിവസം വരെ', en: '91 to 179 days', minDays: 91, maxDays: 179, rate: 7.25 },
+    { ml: '91 ദിവസം മുതൽ 179 ദിവസം വരെ', en: '91 to 179 days', minDays: 91, maxDays: 179, rate: 7 },
     { ml: '180 ദിവസം മുതൽ 364 ദിവസം വരെ', en: '180 to 364 days', minDays: 180, maxDays: 364, rate: 7.75 },
-    { ml: '1 വർഷം മുതൽ 2 വർഷത്തിന് താഴെ', en: '1 year to under 2 years', minDays: 365, maxDays: 729, rate: 8.5 },
-    { ml: '2 വർഷവും അതിനു മുകളിലും', en: '2 years and above', minDays: 730, maxDays: 3650, rate: 8.75 },
+    { ml: '1 വർഷം മുതൽ 2 വർഷത്തിന് താഴെ', en: '1 year to under 2 years', minDays: 365, maxDays: 729, rate: 8 },
+    { ml: '2 വർഷവും അതിനു മുകളിലും', en: '2 years and above', minDays: 730, maxDays: 3650, rate: 8.1 },
   ],
 } as const
 

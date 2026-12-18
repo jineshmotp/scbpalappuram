@@ -5136,3 +5136,28 @@ small,
   background: var(--brand);
   color: var(--on-dark);
 }
+
+/* ---------- Rate table: savings bank row (from the bank's rate board) ---------- */
+.rates__savings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  margin: 0.75rem 0 0;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--r-md);
+  background: #fff;
+  border: 1px solid var(--brand-line);
+  font-weight: 650;
+  color: var(--brand-deep);
+}
+.rates__savings [lang='ml'] {
+  font-weight: 500;
+  font-size: 0.9em;
+  color: var(--muted);
+}
+.rates__savings strong {
+  margin-left: auto;
+  font-size: 1.15rem;
+  color: var(--brand);
+}

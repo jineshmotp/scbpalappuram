@@ -3,7 +3,7 @@ import ContactBand from '../components/ContactBand'
 import Icon, { type IconName } from '../components/Icon'
 import { PageHead } from '../components/Layout'
 import { Ml, Placeholder } from '../components/bits'
-import { BANK, OTHER_SERVICES, SCHEMES, telHref } from '../data/site'
+import { BANK, DEPOSIT_RATES, OTHER_SERVICES, SCHEMES, telHref } from '../data/site'
 import RateTable from '../components/RateTable'
 import Calculators from '../components/Calculators'
 import { useScrollReveal } from '../lib/useScrollReveal'
@@ -16,15 +16,15 @@ const BLOCKS: Block[] = [
     icon: 'savings',
     en: 'Savings account',
     ml: 'സേവിംഗ്സ് അക്കൗണ്ട്',
-    text: 'Open a savings account for your everyday money with your local cooperative bank.',
-    need: 'Account types, minimum balance, interest rate and documents required.',
+    text: `Open a savings account for your everyday money with your local cooperative bank. Savings bank interest: ${DEPOSIT_RATES.savings.toFixed(2)}% a year.`,
+    need: 'Account types, minimum balance and documents required.',
   },
   {
     id: 'deposits',
     icon: 'deposits',
     en: 'Deposit schemes',
     ml: 'നിക്ഷേപ പദ്ധതികൾ',
-    text: 'Fixed deposits from 15 days, at up to 8.75% a year, and 0.5% more for senior citizens. Special schemes like Kudumbathinu Oru Karuthal.',
+    text: `Fixed deposits from 15 days, at up to ${DEPOSIT_RATES.rows[DEPOSIT_RATES.rows.length - 1].rate.toFixed(2)}% a year, and ${DEPOSIT_RATES.seniorExtra}% more for senior citizens. Special schemes like Kudumbathinu Oru Karuthal.`,
     need: 'Recurring deposit and other deposit schemes: details to be added.',
     link: { to: '#rates', label: 'See interest rates' },
   },

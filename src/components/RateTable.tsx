@@ -43,6 +43,10 @@ export default function RateTable() {
             ))}
           </tbody>
         </table>
+        <p className="rates__savings">
+          Savings bank account <Ml>സേവിംഗ്സ് ബാങ്ക് അക്കൗണ്ട്</Ml>
+          <strong>{DEPOSIT_RATES.savings.toFixed(2)}%</strong>
+        </p>
         <p className="rates__source">{DEPOSIT_RATES.source}</p>
       </div>
     </div>
