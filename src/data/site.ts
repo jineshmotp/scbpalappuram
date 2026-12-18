@@ -194,7 +194,7 @@ export const NEWS: NewsItem[] = [
     date: 'Saturday, 12 December 2026, 9:00 AM',
     iso: '2026-12-12',
     body: 'Shri K. Premkumar, MLA for Ottapalam, inaugurates the bank’s 60 kW super-fast EV charging station at Jawahar College Road, Lakkidi Koottupatha: the first in the cooperative sector in Palakkad district.',
-    image: 'images/ev-station.jpg',
+    image: 'images/ev-station-canopy.webp',
     placeholder: false,
   },
   {

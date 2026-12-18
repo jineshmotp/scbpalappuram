@@ -162,12 +162,12 @@ function Hero() {
           aria-hidden={active !== 2}
         >
           <img
-            src={`${import.meta.env.BASE_URL}images/ev-station.jpg`}
-            width={744}
-            height={350}
+            src={`${import.meta.env.BASE_URL}images/ev-station-canopy.webp`}
+            width={1500}
+            height={1000}
             loading="lazy"
             decoding="async"
-            alt="The SRK SCB EV charging station canopy with a Zeon fast charger, behind the bank's Lakkidi branch"
+            alt="The SRK SCB EV charging station: a green and white canopy reading EV Charging Station, Zeon, over a fast charger and parking bay"
           />
         </div>
         <div className="hero__dots">
@@ -606,12 +606,12 @@ function EnergyPath() {
         </div>
         <figure className="energy__photo">
           <img
-            src={`${import.meta.env.BASE_URL}images/ev-station.jpg`}
-            width={744}
-            height={350}
+            src={`${import.meta.env.BASE_URL}images/ev-station-canopy.webp`}
+            width={1500}
+            height={1000}
             loading="lazy"
             decoding="async"
-            alt="The SRK SCB EV charging station canopy with a Zeon fast charger, behind the bank's Lakkidi branch"
+            alt="The SRK SCB EV charging station: a green and white canopy reading EV Charging Station, Zeon, over a fast charger and parking bay"
           />
           <figcaption>{EV.address}, behind the Lakkidi branch</figcaption>
         </figure>
