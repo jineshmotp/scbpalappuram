@@ -155,6 +155,7 @@ const INTENTS: Intent[] = [
         `${EV.first}.`,
         `${BANK.evPowerKw} kW super fast charging, solar based, open 24 hours every day.`,
         `Where: ${EV.address}, ${EV.site.charAt(0).toLowerCase()}${EV.site.slice(1)}.`,
+        `Charge with the ${EV.app} app or a Zeon RFID key. Zeon help: ${EV.helpPhone}.`,
       ],
       links: [
         { label: 'EV charging details', to: '/ev-charging' },

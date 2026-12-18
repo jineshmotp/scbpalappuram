@@ -39,6 +39,12 @@ export const EV = {
   addressMl: 'ജവഹർ കോളേജ് റോഡ്, ലക്കിടി കൂട്ടുപാത',
   charger: 'Zeon',
   partners: ['Tech 7 Energy Solution', 'Zeon Electric'],
+  // from Zeon's "Initiate Charging" sheet at the station
+  app: 'Zeon Charging',
+  playStore: 'https://play.google.com/store/apps/details?id=com.namp.zeon',
+  appStore: 'https://apps.apple.com/in/app/zeon-charging/id1539882735',
+  helpPhone: '+91 9789 616161',
+  helpHref: 'tel:+919789616161',
 } as const
 
 export const MANAGEMENT = [
