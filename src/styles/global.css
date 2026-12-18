@@ -6223,3 +6223,385 @@ small,
   .bmap__pin--ho .bmap__ring { animation: none; opacity: 0; }
   .bmap__car { display: none; }
 }
+
+/* ---------- Branch locator (Branches page): a row of branch cards above a large map ---------- */
+.loc {
+  display: grid;
+  gap: 1.1rem;
+}
+.loc__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+.loc__count {
+  margin: 0;
+  color: var(--muted);
+}
+.loc__count strong {
+  font-family: var(--font-head);
+  font-size: 1.2rem;
+  color: var(--brand-ink);
+}
+.loc__filter {
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+}
+.loc__filter button {
+  padding: 0.4rem 0.95rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--brand);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.loc__filter button[aria-pressed='true'] {
+  background: var(--brand);
+  color: #fff;
+}
+.loc__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.loc__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1rem 1rem 1.05rem;
+  border: 1px solid var(--brand-line);
+  border-radius: var(--r-lg);
+  background: #fff;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.loc__card:hover {
+  border-color: rgba(125, 23, 38, 0.35);
+}
+.loc__card.is-active {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 1px var(--brand), 0 18px 36px -24px rgba(74, 13, 23, 0.6);
+}
+/* the active card points down at the map */
+.loc__card.is-active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  background: #fff;
+  border-right: 1px solid var(--brand);
+  border-bottom: 1px solid var(--brand);
+  transform: rotate(45deg);
+}
+.loc__head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+/* the whole card picks the branch; links inside stay on top */
+.loc__head::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.loc__head:focus-visible {
+  outline: none;
+}
+.loc__head:focus-visible::before {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.loc__phones a,
+.loc__note a,
+.loc__go {
+  position: relative;
+  z-index: 1;
+}
+.loc__pin {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--brand);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.loc__card.is-active .loc__pin {
+  background: var(--brand);
+  color: #fff;
+}
+.loc__names {
+  display: grid;
+  min-width: 0;
+}
+.loc__name {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.02rem;
+  line-height: 1.2;
+  color: var(--brand-ink);
+}
+.loc__ml {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.loc__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.loc__tag {
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--brand-ink);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.loc__hours {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  font-size: 0.84rem;
+}
+.loc__hours div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.loc__hours dt {
+  color: var(--muted);
+}
+.loc__hours dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: right;
+}
+.loc__phones {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.loc__phones a {
+  color: var(--brand);
+  text-decoration: none;
+  justify-self: start;
+}
+.loc__phones a:hover {
+  text-decoration: underline;
+}
+.loc__note {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.loc__note svg {
+  flex: none;
+  color: var(--gold-bright);
+}
+.loc__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: auto;
+  align-self: flex-start;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--brand);
+  text-decoration: none;
+}
+.loc__go:hover {
+  text-decoration: underline;
+}
+.loc__map {
+  position: relative;
+  overflow: hidden;
+  height: 480px;
+  border: 1px solid var(--brand-line);
+  border-radius: var(--r-lg);
+  background: var(--cream);
+  scroll-margin-top: 100px;
+}
+.loc__map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.loc__map-label {
+  position: absolute;
+  z-index: 1;
+  right: 0.9rem;
+  top: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.5);
+}
+.loc__empty {
+  margin: 0;
+  padding: 1.25rem;
+  border: 1px dashed var(--brand-line);
+  border-radius: var(--r-lg);
+  color: var(--muted);
+}
+.loc__empty button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--brand);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+/* Below desktop: the cards become a sideways carousel; the map follows the card in the middle */
+@media (max-width: 1099px) {
+  .loc__track {
+    grid-auto-columns: min(78%, 280px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0.25rem var(--gutter) 0.9rem;
+    scrollbar-width: none;
+  }
+  .loc__track::-webkit-scrollbar {
+    display: none;
+  }
+  .loc__card {
+    scroll-snap-align: center;
+  }
+  .loc__map {
+    height: 380px;
+  }
+}
+@media (min-width: 1100px) {
+  .loc__hint {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loc__card {
+    transition: none;
+  }
+}
+
+/* Branch map (Leaflet): logo pins */
+.lmap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  font: inherit;
+  background: var(--cream);
+}
+.loc__map-label {
+  z-index: 500;
+}
+.lmap-pin__in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 6px 8px rgba(40, 6, 12, 0.35));
+  transition: filter 0.2s ease;
+}
+.lmap-pin__body {
+  box-sizing: border-box;
+  display: block;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 2px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--brand);
+  overflow: hidden;
+}
+.lmap .lmap-pin__body img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.lmap-pin__tip {
+  flex: none;
+  width: 0;
+  height: 0;
+  margin-top: -1px;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid var(--brand);
+}
+/* the street map in warm, slightly muted tones so the pins stand out */
+.lmap-tiles {
+  filter: saturate(0.75) sepia(0.12);
+}
+.lmap-pin.is-active .lmap-pin__body {
+  border-width: 3px;
+  box-shadow: 0 0 0 4px rgba(198, 154, 69, 0.55);
+}
+.lmap-pin.is-active .lmap-pin__tip {
+  border-left-width: 9px;
+  border-right-width: 9px;
+  border-top-width: 13px;
+}
+.lmap-pin:hover .lmap-pin__in {
+  filter: drop-shadow(0 8px 12px rgba(40, 6, 12, 0.5));
+}
+.lmap-tip {
+  padding: 0.3rem 0.65rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand-ink);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.82rem;
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.5);
+}
+.lmap-tip::before {
+  border-top-color: var(--brand-ink) !important;
+}
+.lmap .leaflet-control-attribution {
+  font-size: 0.66rem;
+}

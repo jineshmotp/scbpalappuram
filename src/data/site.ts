@@ -148,17 +148,20 @@ export type Branch = {
   hours?: Hours
   hoursText?: string
   placeholder: boolean
+  /** [latitude, longitude] for the branch map. `geoExact: false` means the place, not the building. */
+  geo: [number, number]
+  geoExact: boolean
 }
 
 export const telHref = (n: string) => `tel:+91${n.replace(/\s/g, '').replace(/^0/, '')}`
 
 // Branch phones and hours from the bank's notices ("Kudumbathinu Oru Karuthal" poster and 2025 deposit campaign poster).
 export const BRANCHES: Branch[] = [
-  { name: 'Palappuram (Head Office)', nameMl: 'പാലപ്പുറം (ഹെഡ് ഓഫീസ്)', address: 'Palappuram P.O., Palakkad, Kerala', phone: '0466 2249588', mobile: '8281049588', hours: { weekday: [h(9), h(16)], saturday: [h(9), h(13)] }, hoursText: '9:00 AM – 4:00 PM · Saturday 9:00 AM – 1:00 PM', placeholder: false },
-  { name: 'Lakkidi', nameMl: 'ലക്കിടി', address: 'Lakkidi', phone: '0466 2230236', mobile: '9400159588', hours: { weekday: [h(8), h(15)], saturday: [h(8), h(12)] }, hoursText: '8:00 AM – 3:00 PM · Saturday 8:00 AM – 12 noon', placeholder: false },
-  { name: 'Meetna', nameMl: 'മീറ്റ്ന', address: 'Meetna', phone: '0466 2247331', mobile: '9400359588', hours: { weekday: [h(8), h(15)], saturday: [h(8), h(12)] }, hoursText: '8:00 AM – 3:00 PM · Saturday 8:00 AM – 12 noon', placeholder: false },
-  { name: 'Lakkidi Gate', nameMl: 'ലക്കിടി ഗെയ്റ്റ്', address: 'Lakkidi Gate', phone: '0466 2932927', mobile: '9400059588', hours: { weekday: [h(9), h(16)], saturday: [h(9), h(13)] }, hoursText: '9:00 AM – 4:00 PM · Saturday 9:00 AM – 1:00 PM', placeholder: false },
-  { name: '19th Mile Evening Branch', nameMl: '19-ാം മൈൽ ഈവനിംഗ്', address: '19th Mile', phone: '0466 2211236', mobile: '8075073796', hours: { weekday: [h(13), h(20)], saturday: [h(13), h(17)] }, hoursText: '1:00 PM – 8:00 PM · Saturday 1:00 PM – 5:00 PM', placeholder: false },
+  { name: 'Palappuram (Head Office)', nameMl: 'പാലപ്പുറം (ഹെഡ് ഓഫീസ്)', address: 'Palappuram P.O., Palakkad, Kerala', phone: '0466 2249588', mobile: '8281049588', hours: { weekday: [h(9), h(16)], saturday: [h(9), h(13)] }, hoursText: '9:00 AM – 4:00 PM · Saturday 9:00 AM – 1:00 PM', placeholder: false, geo: [10.77089, 76.41887], geoExact: true },
+  { name: 'Lakkidi', nameMl: 'ലക്കിടി', address: 'Lakkidi', phone: '0466 2230236', mobile: '9400159588', hours: { weekday: [h(8), h(15)], saturday: [h(8), h(12)] }, hoursText: '8:00 AM – 3:00 PM · Saturday 8:00 AM – 12 noon', placeholder: false, geo: [10.7747, 76.43085], geoExact: true },
+  { name: 'Meetna', nameMl: 'മീറ്റ്ന', address: 'Meetna', phone: '0466 2247331', mobile: '9400359588', hours: { weekday: [h(8), h(15)], saturday: [h(8), h(12)] }, hoursText: '8:00 AM – 3:00 PM · Saturday 8:00 AM – 12 noon', placeholder: false, geo: [10.76032, 76.40537], geoExact: false },
+  { name: 'Lakkidi Gate', nameMl: 'ലക്കിടി ഗെയ്റ്റ്', address: 'Lakkidi Gate', phone: '0466 2932927', mobile: '9400059588', hours: { weekday: [h(9), h(16)], saturday: [h(9), h(13)] }, hoursText: '9:00 AM – 4:00 PM · Saturday 9:00 AM – 1:00 PM', placeholder: false, geo: [10.74544, 76.45533], geoExact: false },
+  { name: '19th Mile Evening Branch', nameMl: '19-ാം മൈൽ ഈവനിംഗ്', address: '19th Mile', phone: '0466 2211236', mobile: '8075073796', hours: { weekday: [h(13), h(20)], saturday: [h(13), h(17)] }, hoursText: '1:00 PM – 8:00 PM · Saturday 1:00 PM – 5:00 PM', placeholder: false, geo: [10.76896, 76.39438], geoExact: false },
 ]
 
 /** Is a branch open at this moment (India time)? */

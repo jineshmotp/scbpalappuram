@@ -413,19 +413,18 @@ const KEY_SERVICES = [
   },
 ] as const;
 
-/* A rough map of the five branches, in the order of BRANCHES: Meetna in the south-west, the head office at
- * Palappuram, Lakkidi to the east, then Lakkidi Gate and 19th Mile. Palappuram, Lakkidi and Meetna follow
- * their places on OpenStreetMap; Lakkidi Gate and 19th Mile are placed roughly. Not to scale. */
+/* A rough map of the five branches, placed from where Google Maps finds each place: 19th Mile and Meetna to the
+ * west, the head office at Palappuram, then Lakkidi and Lakkidi Gate to the east. Not to scale. */
 const MAP_W = 300;
 const MAP_H = 124;
 const MAP_STOPS: Record<string, { x: number; y: number; side: "t" | "b" }> = {
-  Palappuram: { x: 100, y: 60, side: "t" },
-  Lakkidi: { x: 172, y: 34, side: "t" },
-  Meetna: { x: 30, y: 94, side: "b" },
-  "Lakkidi Gate": { x: 206, y: 94, side: "b" },
-  "19th Mile": { x: 272, y: 58, side: "t" },
+  Palappuram: { x: 130, y: 42, side: "t" },
+  Lakkidi: { x: 205, y: 52, side: "t" },
+  Meetna: { x: 80, y: 74, side: "b" },
+  "Lakkidi Gate": { x: 264, y: 94, side: "b" },
+  "19th Mile": { x: 34, y: 44, side: "t" },
 };
-const ROAD = "M30 94 C 55 82, 74 66, 100 60 S 146 36, 172 34 S 200 62, 206 94 S 246 66, 272 58";
+const ROAD = "M34 44 C 46 60, 60 74, 80 74 S 110 46, 130 42 S 185 44, 205 52 S 250 72, 264 94";
 const shortName = (name: string) => name.replace(/ \(.*\)| Evening Branch/g, "");
 
 function BranchMap() {
@@ -470,7 +469,7 @@ function BranchMap() {
       <svg viewBox={`0 0 ${MAP_W} ${MAP_H}`} focusable="false">
         <path className="bmap__casing" d={ROAD} />
         <path className="bmap__road" d={ROAD} pathLength={1} />
-        <circle className="bmap__car" cx={30} cy={94} r={3.2} />
+        <circle className="bmap__car" cx={34} cy={44} r={3.2} />
         {BRANCHES.map((b, i) => {
           const s = MAP_STOPS[shortName(b.name)];
           if (!s) return null;

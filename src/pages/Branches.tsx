@@ -1,41 +1,102 @@
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import ContactBand from '../components/ContactBand'
 import Icon from '../components/Icon'
 import OpenBadge from '../components/OpenBadge'
 import { PageHead } from '../components/Layout'
-import { Ml, Placeholder } from '../components/bits'
-import { BANK, BRANCHES, telHref } from '../data/site'
-import { useRef } from 'react'
+import { Ml } from '../components/bits'
+import { BANK, BRANCHES, openState, telHref } from '../data/site'
 import { gsap, MOTION_OK, useGSAP } from '../lib/gsap'
-import { addTilt, FINE_POINTER } from '../lib/tilt'
 import { useScrollReveal } from '../lib/useScrollReveal'
 
-const mapsLink = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`
+const BranchLeaflet = lazy(() => import('../components/BranchLeaflet'))
 
+const short = (name: string) => name.replace(/ \(.*\)$/, '')
+// The head office is on the map under the bank's own name; the other branches by their place.
+const mapQuery = (i: number) =>
+  i === 0 ? `${BANK.nameEn}, Palappuram, Palakkad, Kerala` : `${BRANCHES[i].address}, Ottapalam, Palakkad, Kerala`
+// Directions go to the building where it is known on the map, otherwise to the place.
+const mapsLink = (i: number) =>
+  BRANCHES[i].geoExact
+    ? `https://www.google.com/maps/dir/?api=1&destination=${BRANCHES[i].geo.join(',')}`
+    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery(i))}`
+
+type Filter = 'all' | 'open'
+
+/**
+ * Branch locator: a row of branch cards above a large map. Picking a card moves the map to that branch.
+ * On phones the cards are a sideways carousel, and the map follows whichever card is swiped to the middle.
+ * "Open now" narrows the cards to branches open at this moment.
+ */
 export default function Branches() {
   useScrollReveal()
-  const list = useRef<HTMLOListElement>(null)
+  const root = useRef<HTMLDivElement>(null)
+  const track = useRef<HTMLOListElement>(null)
+  const [active, setActive] = useState(0)
+  const [filter, setFilter] = useState<Filter>('all')
+  const shown = BRANCHES.map((b, i) => ({ b, i })).filter(({ b }) => filter === 'all' || (b.hours && openState(b.hours).open))
+
   useGSAP(
     () => {
       const mm = gsap.matchMedia()
-      mm.add({ motion: MOTION_OK, wide: '(min-width: 900px)' }, (ctx) => {
-        // sideways slide only where there is room; on phones a sideways offset would widen the page
-        const side = ctx.conditions?.wide ? 50 : 0
-        if (!ctx.conditions?.motion) return
-        gsap.utils.toArray<HTMLElement>('.branch').forEach((card, i) => {
-          // cards slide in from alternating sides; the number spins in, then each detail line follows
-          gsap
-            .timeline({ scrollTrigger: { trigger: card, start: 'top 86%', once: true } })
-            .from(card, { autoAlpha: 0, x: i === 0 ? 0 : i % 2 ? -side : side, y: 40, duration: 0.8, ease: 'power3.out' })
-            .from(card.querySelector('.branch__no'), { scale: 0, rotate: -180, duration: 0.7, ease: 'back.out(2)' }, 0.2)
-            .from(card.querySelectorAll('.branch__top, .branch__line, .branch__hours, .branch__actions'), { autoAlpha: 0, x: -16, duration: 0.45, stagger: 0.07 }, 0.3)
-        })
+      mm.add(MOTION_OK, () => {
+        gsap
+          .timeline({ scrollTrigger: { trigger: root.current, start: 'top 85%', once: true } })
+          .from('.loc__card', { autoAlpha: 0, y: 24, duration: 0.55, ease: 'power3.out', stagger: 0.08, clearProps: 'transform' })
+          .from('.loc__map', { autoAlpha: 0, y: 30, duration: 0.8, ease: 'power3.out', clearProps: 'transform' }, 0.25)
       })
-      mm.add(`${MOTION_OK} and ${FINE_POINTER}`, () => addTilt(gsap.utils.toArray<HTMLElement>('.branch'), 4))
       return () => mm.revert()
     },
-    { scope: list },
+    { scope: root },
   )
+
+  // Swiping the carousel (when it scrolls): the card nearest the middle becomes the map's branch,
+  // once the swipe settles so the map is not reloaded for every card passed on the way.
+  useEffect(() => {
+    const el = track.current
+    if (!el) return
+    let timer = 0
+    const onScroll = () => {
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => {
+        if (el.scrollWidth <= el.clientWidth) return
+        const mid = el.getBoundingClientRect().left + el.clientWidth / 2
+        let best: HTMLElement | null = null
+        let dist = Infinity
+        el.querySelectorAll<HTMLElement>('.loc__card').forEach((c) => {
+          const r = c.getBoundingClientRect()
+          const d = Math.abs(r.left + r.width / 2 - mid)
+          if (d < dist) {
+            dist = d
+            best = c
+          }
+        })
+        const i = Number((best as HTMLElement | null)?.dataset.index)
+        if (!Number.isNaN(i)) setActive(i)
+      }, 180)
+    }
+    el.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      el.removeEventListener('scroll', onScroll)
+      window.clearTimeout(timer)
+    }
+  }, [])
+
+  // Picking a card by tap or keyboard: centre it in the carousel too.
+  const pick = (i: number) => {
+    setActive(i)
+    const el = track.current
+    const card = el?.querySelector<HTMLElement>(`[data-index="${i}"]`)
+    if (el && card && el.scrollWidth > el.clientWidth) {
+      el.scrollTo({
+        left: card.offsetLeft - (el.clientWidth - card.offsetWidth) / 2,
+        behavior: window.matchMedia(MOTION_OK).matches ? 'smooth' : 'auto',
+      })
+    }
+  }
+
+  const b = BRANCHES[active]
+
   return (
     <>
       <PageHead
@@ -47,110 +108,91 @@ export default function Branches() {
           </p>
         }
       />
-      <section className="section">
-        <div className="container">
-          <ol ref={list} className="branches">
-            {BRANCHES.map((b, i) => (
-              <li key={i} className={`branch ${b.placeholder ? 'is-placeholder' : ''}`}>
-                <span className="branch__no" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <div className="branch__body">
-                  {i === 0 && (
-                    <span className="branch__tag">
-                      Head office <Ml>ഹെഡ് ഓഫീസ്</Ml>
-                    </span>
-                  )}
-                  <div className="branch__top">
-                    <h2 className="branch__name">
-                      {b.name} {b.nameMl && <Ml className="branch__ml">{b.nameMl}</Ml>}
-                    </h2>
-                    {b.hours && <OpenBadge hours={b.hours} />}
-                  </div>
-                  {b.placeholder ? (
-                    <Placeholder>{b.address}</Placeholder>
-                  ) : (
-                    <p className="branch__line">
-                      <Icon name="pin" size={18} />
-                      <span>
-                        {b.address}
-                        {i > 0 && !import.meta.env.PROD && (
-                          <>
-                            {', '}
-                            <Placeholder inline>Full address</Placeholder>
-                          </>
-                        )}
+      <section className="section loc-section">
+        <div ref={root} className="container loc">
+          <div className="loc__bar">
+            <p className="loc__count">
+              <strong>{shown.length}</strong> {shown.length === 1 ? 'branch' : 'branches'}
+              <span className="loc__hint"> · swipe to see each on the map</span>
+            </p>
+            <div className="loc__filter" role="group" aria-label="Show branches">
+              {(['all', 'open'] as Filter[]).map((f) => (
+                <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}>
+                  {f === 'all' ? 'All' : 'Open now'}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {shown.length === 0 ? (
+            <p className="loc__empty">
+              No branch is open right now. Weekday hours start at 8 AM; the 19th Mile evening branch is open until 8 PM.{' '}
+              <button type="button" onClick={() => setFilter('all')}>
+                Show all branches
+              </button>
+            </p>
+          ) : (
+            <ol ref={track} className="loc__track">
+              {shown.map(({ b: br, i }) => {
+                const on = i === active
+                return (
+                  <li key={br.name} data-index={i} className={`loc__card${on ? ' is-active' : ''}`}>
+                    <button type="button" className="loc__head" aria-pressed={on} onClick={() => pick(i)}>
+                      <span className="loc__pin" aria-hidden="true">
+                        <Icon name="pin" size={18} />
                       </span>
-                    </p>
-                  )}
-                  {(b.phone || b.mobile) && (
-                    <p className="branch__line branch__phones">
-                      <Icon name="phone" size={18} />
-                      <span>
-                        {b.phone && <a href={telHref(b.phone)}>{b.phone}</a>}
-                        {b.phone && b.mobile && ' · '}
-                        {b.mobile && <a href={telHref(b.mobile)}>{b.mobile}</a>}
+                      <span className="loc__names">
+                        <span className="loc__name">{short(br.name)}</span>
+                        {br.nameMl && <Ml className="loc__ml">{br.nameMl.replace(/ \(.*\)$/, '')}</Ml>}
                       </span>
-                    </p>
-                  )}
-                  {b.hoursText ? (
-                    <dl className="branch__hours">
-                      {b.hoursText.split(' · ').map((part, k) => {
-                        const sat = part.startsWith('Saturday')
-                        return (
-                          <div key={k}>
-                            <dt>
-                              <Icon name="clock" size={16} /> {sat ? 'Saturday' : 'Mon – Fri'}
-                            </dt>
-                            <dd>{sat ? part.replace(/^Saturday\s*/, '') : part}</dd>
-                          </div>
-                        )
-                      })}
-                    </dl>
-                  ) : (
-                    <p className="branch__line">
-                      <Icon name="clock" size={18} /> <Placeholder inline>Working hours</Placeholder>
-                    </p>
-                  )}
-                  {b.name === 'Lakkidi' && (
-                    <p className="branch__line">
-                      <Icon name="bolt" size={18} />
-                      <span>
-                        The bank’s <Link to="/ev-charging">EV charging station</Link> is behind this branch.
-                      </span>
-                    </p>
-                  )}
-                  {!b.placeholder && (
-                    <div className="branch__actions">
-                      <a
-                        className="branch__map"
-                        href={mapsLink(`${BANK.nameEn} ${b.address}`)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <span className="branch__map-pin" aria-hidden="true">
-                          <Icon name="pin" size={18} />
-                        </span>
-                        <span className="branch__map-text">
-                          Open in Google Maps
-                          <small>Directions to {b.name.replace(/ \(.*\)$/, '')}</small>
-                        </span>
-                        <span className="branch__map-arrow" aria-hidden="true">
-                          <Icon name="arrow" size={16} />
-                        </span>
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      </a>
-                      {(b.phone || b.mobile) && (
-                        <a className="branch__call" href={telHref((b.phone || b.mobile)!)}>
-                          <Icon name="phone" size={17} /> Call
-                        </a>
-                      )}
+                      <span className="sr-only">: show on the map</span>
+                    </button>
+                    <div className="loc__meta">
+                      {i === 0 && <span className="loc__tag">Head office</span>}
+                      {br.hours && <OpenBadge hours={br.hours} />}
                     </div>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ol>
+                    {br.hoursText && (
+                      <dl className="loc__hours">
+                        {br.hoursText.split(' · ').map((part) => {
+                          const sat = part.startsWith('Saturday')
+                          return (
+                            <div key={part}>
+                              <dt>{sat ? 'Sat' : 'Mon – Fri'}</dt>
+                              <dd>{sat ? part.replace(/^Saturday\s*/, '') : part}</dd>
+                            </div>
+                          )
+                        })}
+                      </dl>
+                    )}
+                    {(br.phone || br.mobile) && (
+                      <p className="loc__phones">
+                        {br.phone && <a href={telHref(br.phone)}>{br.phone}</a>}
+                        {br.mobile && <a href={telHref(br.mobile)}>{br.mobile}</a>}
+                      </p>
+                    )}
+                    {br.name === 'Lakkidi' && (
+                      <p className="loc__note">
+                        <Icon name="bolt" size={15} /> <Link to="/ev-charging">EV station</Link> behind the branch
+                      </p>
+                    )}
+                    <a className="loc__go" href={mapsLink(i)} target="_blank" rel="noopener noreferrer">
+                      Directions <Icon name="arrow" size={15} />
+                      <span className="sr-only"> to {short(br.name)} (opens in a new tab)</span>
+                    </a>
+                  </li>
+                )
+              })}
+            </ol>
+          )}
+
+          <div className="loc__map">
+            <p className="loc__map-label" aria-hidden="true">
+              <Icon name="pin" size={15} /> {short(b.name)}
+            </p>
+            <Suspense fallback={null}>
+              <BranchLeaflet active={active} onPick={pick} />
+            </Suspense>
+          </div>
         </div>
       </section>
       <ContactBand />
