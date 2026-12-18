@@ -33,10 +33,44 @@ export default function EvCharging() {
     () => {
       const mm = gsap.matchMedia()
       mm.add(MOTION_OK, () => {
+        // Arrival: title rises, the "first in Palakkad" note slides in, then each spec slides in with
+        // its icon popping and the kW figure counting up.
+        const kw = { v: 0 }
+        const kwEl = root.current?.querySelector<HTMLElement>('.ev-hero__kw')
         gsap
           .timeline({ defaults: { ease: 'power3.out' } })
           .from('.ev-hero__ml', { yPercent: 50, autoAlpha: 0, duration: 0.8 })
-          .from('.ev-hero__en, .ev-hero__spec', { y: 14, autoAlpha: 0, duration: 0.6, stagger: 0.08 }, '-=0.5')
+          .from('.ev-hero__en', { y: 14, autoAlpha: 0, duration: 0.6 }, '-=0.5')
+          .from('.ev-hero__first', { autoAlpha: 0, x: -24, duration: 0.7 }, '-=0.3')
+          .from('.ev-hero__spec', { x: -40, autoAlpha: 0, duration: 0.6, stagger: 0.14 }, '-=0.3')
+          .from('.ev-hero__spec svg', { scale: 0, rotate: -90, duration: 0.6, ease: 'back.out(2.6)', stagger: 0.14 }, '<0.15')
+          .to(
+            kw,
+            {
+              v: BANK.evPowerKw,
+              duration: 1.4,
+              ease: 'power2.out',
+              onUpdate: () => {
+                if (kwEl) kwEl.textContent = String(Math.round(kw.v))
+              },
+            },
+            '<',
+          )
+          .add(() => root.current?.classList.add('is-live'))
+          // Then, quietly while the page is open: the bolt flickers with charge, the clock ticks, the sun
+          // turns, and a light sweeps across the power row now and then (CSS, once is-live).
+          .to('.ev-hero__spec--big svg', {
+            keyframes: [
+              { opacity: 0.35, duration: 0.08 },
+              { opacity: 1, duration: 0.12 },
+              { opacity: 0.5, duration: 0.06 },
+              { opacity: 1, duration: 0.2 },
+            ],
+            repeat: -1,
+            repeatDelay: 2.6,
+          })
+          .to('.ev-hero__spec--sun svg', { rotate: 360, duration: 14, ease: 'none', repeat: -1 }, '<')
+          .to('.ev-hero__spec--clock svg', { rotate: 10, duration: 1, ease: 'steps(4)', repeat: -1, yoyo: true }, '<')
       })
       return () => mm.revert()
     },
@@ -59,15 +93,17 @@ export default function EvCharging() {
             <ul className="ev-hero__specs">
               <li className="ev-hero__spec ev-hero__spec--big">
                 <Icon name="bolt" size={34} />
-                <strong>{BANK.evPowerKw} kW</strong>
+                <strong>
+                  <span className="ev-hero__kw">{BANK.evPowerKw}</span> kW
+                </strong>
                 <span>Super fast charging</span>
               </li>
-              <li className="ev-hero__spec">
+              <li className="ev-hero__spec ev-hero__spec--clock">
                 <Icon name="clock" size={28} />
                 <strong>24 hr</strong>
                 <span>Open 24x7 to all kinds of electric vehicles</span>
               </li>
-              <li className="ev-hero__spec">
+              <li className="ev-hero__spec ev-hero__spec--sun">
                 <Icon name="sun" size={28} />
                 <strong>Solar</strong>
                 <span>Solar based charging station</span>
@@ -89,39 +125,63 @@ export default function EvCharging() {
             <h2 className="h2">
               The station <Ml className="h2__ml">ചാർജിംഗ് സ്റ്റേഷൻ</Ml>
             </h2>
-            <dl className="ev-facts">
+            <div className="ev-where">
+              <span className="ev-where__icon" aria-hidden="true">
+                <Icon name="pin" size={20} />
+              </span>
+              <div className="ev-where__text">
+                <p className="ev-where__addr">{EV.address}</p>
+                <Ml as="p" className="ev-where__ml">
+                  {EV.addressMl}
+                </Ml>
+                <p className="ev-where__site">{EV.site}.</p>
+              </div>
+              <a
+                className="btn btn--solid btn--sm ev-where__go"
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${EV.address}, ${BANK.district}, ${BANK.state}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Directions<span className="sr-only"> to the station (opens in a new tab)</span>
+              </a>
+            </div>
+            <dl className="ev-spec">
               <div>
-                <dt>Where</dt>
+                <dt>
+                  <Icon name="bolt" size={18} /> Power
+                </dt>
                 <dd>
-                  {EV.address}
-                  <br />
-                  <Ml>{EV.addressMl}</Ml>
-                  <br />
-                  {EV.site}.
-                  <br />
-                  <a className="link-more" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${EV.address}, ${BANK.district}, ${BANK.state}`)}`} target="_blank" rel="noopener noreferrer">
-                    Open in Google Maps<span className="sr-only"> (opens in a new tab)</span>
-                  </a>
+                  <strong>{BANK.evPowerKw} kW</strong> super-fast charging
                 </dd>
               </div>
               <div>
-                <dt>Power</dt>
-                <dd>{BANK.evPowerKw} kW super-fast charging</dd>
+                <dt>
+                  <Icon name="clock" size={18} /> Hours
+                </dt>
+                <dd>
+                  <strong>24×7</strong> open every day
+                </dd>
               </div>
               <div>
-                <dt>Hours</dt>
-                <dd>24x7, every day</dd>
+                <dt>
+                  <Icon name="sun" size={18} /> Solar
+                </dt>
+                <dd>
+                  <strong>{EV.solarKw} kW</strong> solar plant at the station
+                </dd>
               </div>
               <div>
-                <dt>Solar</dt>
-                <dd>{EV.solarKw} kW solar plant at the station</dd>
+                <dt>
+                  <Icon name="ev" size={18} /> Charger
+                </dt>
+                <dd>
+                  <strong>{EV.charger}</strong> fast charger
+                </dd>
               </div>
-              <div>
-                <dt>Charger</dt>
-                <dd>{EV.charger}</dd>
-              </div>
-              <div>
-                <dt>Partners</dt>
+              <div className="ev-spec__wide">
+                <dt>
+                  <Icon name="award" size={18} /> Partners
+                </dt>
                 <dd>{EV.partners.join(' and ')}</dd>
               </div>
             </dl>

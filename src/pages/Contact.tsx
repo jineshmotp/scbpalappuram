@@ -38,55 +38,102 @@ export default function Contact() {
               <br />
               {BANK.postOffice}, {BANK.district}, {BANK.state}
             </span>
-            <span className="link-more">Open in Google Maps</span>
+            <span className="contact__go">
+              Directions <Icon name="arrow" size={16} />
+            </span>
           </a>
         </div>
-        <div className="container contact__more">
-          <div>
-            <h2 className="h3">Office hours</h2>
-            <dl className="branch__hours">
+        <div className="container cinfo">
+          <article className="cinfo__card cinfo__card--hours">
+            <h2 className="cinfo__title">
+              <span className="cinfo__icon" aria-hidden="true">
+                <Icon name="clock" size={20} />
+              </span>
+              Office hours <Ml className="cinfo__ml">പ്രവൃത്തി സമയം</Ml>
+            </h2>
+            <dl className="cinfo__hours">
               <div>
-                <dt>Head office, Mon – Fri</dt>
+                <dt>Monday – Friday</dt>
                 <dd>9:00 AM – 4:00 PM</dd>
               </div>
               <div>
                 <dt>Saturday</dt>
                 <dd>9:00 AM – 1:00 PM</dd>
               </div>
+              <div>
+                <dt>Sunday</dt>
+                <dd className="cinfo__muted">Please call to confirm</dd>
+              </div>
             </dl>
-            <p>
-              Branches open from 8 AM; the 19th Mile evening branch is open until 8 PM. <Link to="/branches">All branch hours</Link>
-            </p>
-          </div>
-          <div>
-            <h2 className="h3">Email</h2>
-            <p>
-              <a href={`mailto:${BANK.email}`}>{BANK.email}</a>
-            </p>
-          </div>
-          <div>
-            <h2 className="h3">Postal address</h2>
-            <p>
-              {BANK.nameEn}, {BANK.postOffice}, {BANK.district}, {BANK.state}
-            </p>
-            <Placeholder inline>PIN code</Placeholder>
-          </div>
-          <div>
-            <h2 className="h3">Social media</h2>
-            <p>
-              Facebook: {BANK.facebookName}
+            <p className="cinfo__note">Head office, Palappuram. Branches open from 8 AM; the 19th Mile evening branch is open until 8 PM.</p>
+            <Link to="/branches" className="cinfo__go">
+              All branch hours <Icon name="arrow" size={16} />
+            </Link>
+          </article>
+
+          <article className="cinfo__card">
+            <h2 className="cinfo__title">
+              <span className="cinfo__icon" aria-hidden="true">
+                <Icon name="mail" size={20} />
+              </span>
+              Email <Ml className="cinfo__ml">ഇമെയിൽ</Ml>
+            </h2>
+            <a className="cinfo__big" href={`mailto:${BANK.email}`}>
+              {BANK.email}
+            </a>
+            <p className="cinfo__note">For letters and documents. For anything urgent, please call.</p>
+          </article>
+
+          <article className="cinfo__card">
+            <h2 className="cinfo__title">
+              <span className="cinfo__icon" aria-hidden="true">
+                <Icon name="pin" size={20} />
+              </span>
+              Postal address <Ml className="cinfo__ml">തപാൽ വിലാസം</Ml>
+            </h2>
+            <address className="cinfo__address">
+              {BANK.nameEn}
               <br />
-              Instagram: {BANK.instagram}
-            </p>
-          </div>
-          <div>
-            <h2 className="h3">Other branches</h2>
-            <p>
-              <Link to="/branches" className="link-more">
-                See all {BANK.branches} branches
-              </Link>
-            </p>
-          </div>
+              {BANK.postOffice}
+              <br />
+              {BANK.district}, {BANK.state}
+            </address>
+            <Placeholder inline>PIN code</Placeholder>
+          </article>
+
+          <article className="cinfo__card">
+            <h2 className="cinfo__title">
+              <span className="cinfo__icon" aria-hidden="true">
+                <Icon name="share" size={20} />
+              </span>
+              Social media <Ml className="cinfo__ml">സോഷ്യൽ മീഡിയ</Ml>
+            </h2>
+            <dl className="cinfo__social">
+              <div>
+                <dt>Facebook</dt>
+                <dd>{BANK.facebookName}</dd>
+              </div>
+              <div>
+                <dt>Instagram</dt>
+                <dd>{BANK.instagram}</dd>
+              </div>
+            </dl>
+          </article>
+
+          <Link to="/branches" className="cinfo__branches">
+            <span className="cinfo__icon cinfo__icon--light" aria-hidden="true">
+              <Icon name="branches" size={22} />
+            </span>
+            <span className="cinfo__branches-text">
+              <strong>
+                {BANK.branches} branches near you <Ml>ശാഖകൾ</Ml>
+              </strong>
+              <span>Palappuram, Lakkidi, Meetna, Lakkidi Gate and 19th Mile</span>
+            </span>
+            <span className="cinfo__branches-btn">
+              See all branches <Icon name="arrow" size={16} />
+            </span>
+          </Link>
         </div>
       </section>
       <section className="section section--cream visit" aria-labelledby="visit-h">

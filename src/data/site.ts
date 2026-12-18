@@ -225,6 +225,8 @@ export const SCHEMES = [
 ] as const
 
 export const OTHER_SERVICES = [
+  // the bank's own station; details on the EV Charging page
+  { ml: 'ഇ.വി. ചാർജിംഗ് സ്റ്റേഷൻ', en: 'EV charging station', what: '60 kW solar based fast charging, open 24x7', where: 'Jawahar College Road, Lakkidi Koottupatha', whereMl: 'ജവഹർ കോളേജ് റോഡ്, ലക്കിടി കൂട്ടുപാത', phone: '', link: '/ev-charging', icon: 'ev', image: 'images/ev-station-canopy.webp', map: 'Sree Ramakrishna Service Co-operative Bank Lakkidi Koottupatha' },
   // phone from the shop's own sign (photo, Dec 2026)
   { ml: 'നീതി മെഡിക്കൽസ്', en: 'SRK SCB Neethi Medicals', what: 'Medicines at 10% to 40% off, 8 AM to 8 PM', where: 'Bank building, Lakkidi Koottupatha', whereMl: 'ബാങ്ക് ബിൽഡിംഗ്, ലക്കിടി കൂട്ടുപാത', phone: '9188295898', icon: 'medical', image: 'images/neethi-medicals.webp', map: 'Neethi Medicals Lakkidi Koottupatha Palakkad' },
   { ml: 'രാസവളം ഡിപ്പോ', en: 'Fertiliser depot', what: 'Fertilisers for farmers, from the bank', where: 'Bank’s own building, Kavu area, Palappuram', whereMl: 'ബാങ്കിന്റെ സ്വന്തം കെട്ടിടം, കാവ് പ്രദേശം', phone: '9539585275', icon: 'leaf', image: '', map: 'Sreeramakrishna Service Cooperative Bank Palappuram Palakkad' },

@@ -20,7 +20,7 @@ const ITEMS = [
   '.achieve__item',
   '.ev-info__card',
   '.steps > li',
-  '.contact__card',
+  '.contact__card', '.cinfo__card', '.cinfo__branches',
   '.ledger',
   '.branches-glare',
   '.more-card',

@@ -81,15 +81,6 @@ const BLOCKS: Block[] = [
     text: 'Initiatives for sustainable local development, including solar energy.',
     need: 'Details of the solar schemes (for homes, farms or businesses) and how to apply.',
   },
-  {
-    id: 'ev',
-    icon: 'ev',
-    en: 'EV charging station',
-    ml: 'ഇ.വി. ചാർജിംഗ് സ്റ്റേഷൻ',
-    text: `Solar based ${BANK.evPowerKw} kW super fast charging, open 24 hours every day.`,
-    need: '',
-    link: { to: '/ev-charging', label: 'See EV charging' },
-  },
 ]
 
 export default function Services() {
@@ -263,7 +254,15 @@ export default function Services() {
                     </span>
                   </p>
                   <div className="more-card__actions">
-                    {o.phone ? (
+                    {'link' in o ? (
+                      <Link className="more-card__call" to={o.link}>
+                        <Icon name="ev" size={17} />
+                        <span>
+                          Station details
+                          <small>Charging, app, photos</small>
+                        </span>
+                      </Link>
+                    ) : o.phone ? (
                       <a className="more-card__call" href={telHref(o.phone)}>
                         <Icon name="phone" size={17} />
                         <span>
@@ -288,9 +287,6 @@ export default function Services() {
               </li>
             ))}
           </ul>
-          <p className="note">
-            For anything else, call <a href={BANK.phoneHref}>{BANK.phone}</a> or visit the nearest branch.
-          </p>
         </div>
       </section>
       <ContactBand />

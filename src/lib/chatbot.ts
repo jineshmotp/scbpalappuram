@@ -208,7 +208,7 @@ const INTENTS: Intent[] = [
     key: 'medical',
     words: ['medical', 'medicine', 'neethi', 'നീതി', 'pharmacy', 'marunnu', 'മരുന്ന്'],
     answer: () => {
-      const m = OTHER_SERVICES[0]
+      const m = OTHER_SERVICES.find((o) => o.icon === 'medical')!
       return { ml: m.ml, lines: [`${m.en}: ${m.where}.`, `Phone: ${m.phone}`], links: [{ label: 'Other services', to: '/services#more' }] }
     },
   },
@@ -216,7 +216,7 @@ const INTENTS: Intent[] = [
     key: 'fertiliser',
     words: ['fertiliser', 'fertilizer', 'valam', 'വളം', 'depot', 'farming', 'krishi', 'കൃഷി'],
     answer: () => {
-      const f = OTHER_SERVICES[1]
+      const f = OTHER_SERVICES.find((o) => o.icon === 'leaf')!
       return { ml: f.ml, lines: [`${f.en}: ${f.where}.`, `Phone: ${f.phone}`], links: [{ label: `Call ${f.phone}`, href: telHref(f.phone) }] }
     },
   },
