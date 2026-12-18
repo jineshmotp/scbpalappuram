@@ -56,6 +56,11 @@ export default function Branches() {
                   {i + 1}
                 </span>
                 <div className="branch__body">
+                  {i === 0 && (
+                    <span className="branch__tag">
+                      Head office <Ml>ഹെഡ് ഓഫീസ്</Ml>
+                    </span>
+                  )}
                   <div className="branch__top">
                     <h2 className="branch__name">
                       {b.name} {b.nameMl && <Ml className="branch__ml">{b.nameMl}</Ml>}
@@ -79,7 +84,7 @@ export default function Branches() {
                     </p>
                   )}
                   {(b.phone || b.mobile) && (
-                    <p className="branch__line">
+                    <p className="branch__line branch__phones">
                       <Icon name="phone" size={18} />
                       <span>
                         {b.phone && <a href={telHref(b.phone)}>{b.phone}</a>}
@@ -88,9 +93,25 @@ export default function Branches() {
                       </span>
                     </p>
                   )}
-                  <p className="branch__line">
-                    <Icon name="clock" size={18} /> {b.hoursText ? <span>{b.hoursText}</span> : <Placeholder inline>Working hours</Placeholder>}
-                  </p>
+                  {b.hoursText ? (
+                    <dl className="branch__hours">
+                      {b.hoursText.split(' · ').map((part, k) => {
+                        const sat = part.startsWith('Saturday')
+                        return (
+                          <div key={k}>
+                            <dt>
+                              <Icon name="clock" size={16} /> {sat ? 'Saturday' : 'Mon – Fri'}
+                            </dt>
+                            <dd>{sat ? part.replace(/^Saturday\s*/, '') : part}</dd>
+                          </div>
+                        )
+                      })}
+                    </dl>
+                  ) : (
+                    <p className="branch__line">
+                      <Icon name="clock" size={18} /> <Placeholder inline>Working hours</Placeholder>
+                    </p>
+                  )}
                   {b.name === 'Lakkidi' && (
                     <p className="branch__line">
                       <Icon name="bolt" size={18} />

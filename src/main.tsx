@@ -1,7 +1,8 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/anek-latin/wght.css'
-import '@fontsource-variable/anek-malayalam/wght.css'
+import '@fontsource-variable/inter/wght.css'
+import '@fontsource-variable/plus-jakarta-sans/wght.css'
+import '@fontsource-variable/noto-sans-malayalam/wght.css'
 import './styles/global.css'
 import App from './App.tsx'
 

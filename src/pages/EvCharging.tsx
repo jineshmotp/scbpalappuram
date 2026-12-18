@@ -38,8 +38,8 @@ export default function EvCharging() {
               <span>{EV.first}.</span>
             </p>
             <ul className="ev-hero__specs">
-              <li className="ev-hero__spec">
-                <Icon name="bolt" size={28} />
+              <li className="ev-hero__spec ev-hero__spec--big">
+                <Icon name="bolt" size={34} />
                 <strong>{BANK.evPowerKw} kW</strong>
                 <span>Super fast charging</span>
               </li>

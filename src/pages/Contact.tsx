@@ -44,11 +44,16 @@ export default function Contact() {
         <div className="container contact__more">
           <div>
             <h2 className="h3">Office hours</h2>
-            <p>
-              Head office: 9:00 AM – 4:00 PM
-              <br />
-              Saturday: 9:00 AM – 1:00 PM
-            </p>
+            <dl className="branch__hours">
+              <div>
+                <dt>Head office, Mon – Fri</dt>
+                <dd>9:00 AM – 4:00 PM</dd>
+              </div>
+              <div>
+                <dt>Saturday</dt>
+                <dd>9:00 AM – 1:00 PM</dd>
+              </div>
+            </dl>
             <p>
               Branches open from 8 AM; the 19th Mile evening branch is open until 8 PM. <Link to="/branches">All branch hours</Link>
             </p>

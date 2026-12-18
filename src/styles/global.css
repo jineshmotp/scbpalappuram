@@ -1,30 +1,36 @@
 /* ---------- Tokens ---------- */
 :root {
-  /* ---- SRKSCB palette: the logo's maroon, kasavu cream and gold. One place only. ---- */
-  --brand: #7d1621; /* logo maroon: buttons, headings, links, icons */
-  --brand-deep: #5a0f18; /* hover / pressed, strong headings */
-  --brand-dusk: #4a0e16; /* dark panel gradient partner, contact band */
-  --brand-ink: #2e0a0f; /* darkest panels: hero art, EV band, footer */
-  --brand-soft: #f6e8e6; /* tinted fills: icon tiles, badges */
-  --brand-line: #eaded6; /* borders and dividers */
-  --paper: #fffcf8; /* page background, warm white */
-  --cream: #f6efe8; /* alternate sections */
-  --ink: #2b2422; /* body text, charcoal */
-  --muted: #6e625d; /* secondary text */
-  --gold: #9a7224; /* gold text on light backgrounds */
-  --gold-bright: #c9a04a; /* kasavu gold accent: rules, energy line, focus */
-  --gold-soft: #f5ead2; /* placeholder boxes, step numbers */
-  --on-dark: #fbf3ec; /* text and line art on maroon panels */
+  /* ---- "Modern Heritage" palette (Dec 2026): burgundy identity, ivory ground, muted gold. One place only.
+     Use: ~65% ivory/white, 20% burgundy, 10% beige, 5% gold. ---- */
+  --brand: #7d1726; /* deep burgundy: buttons, headings, links, primary icons */
+  --brand-deep: #5e111d; /* hover / pressed */
+  --brand-dusk: #4a0d17; /* dark wine: footer, dark sections */
+  --brand-ink: #4a0d17; /* darkest panels share the dark wine */
+  --brand-soft: #f6e9e8; /* tinted fills: icon tiles, badges */
+  --brand-line: #e9ded5; /* 1px soft beige borders */
+  --paper: #fffcf8; /* warm ivory page background */
+  --surface: #ffffff; /* cards */
+  --cream: #f5eee7; /* soft beige alternate sections */
+  --ink: #292322; /* charcoal body text */
+  --muted: #786f6b; /* secondary text */
+  --gold: #9c7631; /* gold text on light backgrounds (AA contrast) */
+  --gold-bright: #c69a45; /* muted gold accent: rules, secondary icons, focus */
+  --gold-soft: #f6ecd8; /* placeholder boxes, chips */
+  --on-dark: #fbf3ec; /* text on burgundy */
 
-  --font: 'Anek Latin Variable', 'Anek Malayalam Variable', system-ui, sans-serif;
-  --font-ml: 'Anek Malayalam Variable', 'Noto Sans Malayalam', sans-serif;
+  --font-body: 'Inter Variable', 'Noto Sans Malayalam Variable', system-ui, sans-serif;
+  --font-head: 'Plus Jakarta Sans Variable', 'Noto Sans Malayalam Variable', system-ui, sans-serif;
+  --font: var(--font-body);
+  --font-ml: 'Noto Sans Malayalam Variable', 'Noto Sans Malayalam', sans-serif;
 
-  --r-sm: 10px;
-  --r-md: 18px;
-  --r-lg: 32px;
-  --shadow: 0 1px 2px rgba(46, 10, 15, 0.05), 0 16px 40px -24px rgba(46, 10, 15, 0.3);
+  --r-sm: 12px; /* buttons, inputs */
+  --r-md: 16px; /* cards */
+  --r-lg: 22px; /* large panels and photos */
+  --shadow: 0 4px 20px rgba(74, 13, 23, 0.06);
+  --shadow-lift: 0 14px 34px -14px rgba(74, 13, 23, 0.22);
+  --container: 1280px;
   --gutter: clamp(1rem, 4vw, 2.5rem);
-  --section: clamp(3.5rem, 8vw, 6.5rem);
+  --section: clamp(3.5rem, 7vw, 6rem);
 }
 
 /* ---------- Base ---------- */
@@ -3426,4 +3432,523 @@ p {
 /* safety net: nothing animating in from the side may widen the page */
 #main > section {
   overflow-x: clip;
+}
+
+/* =====================================================================
+   MODERN HERITAGE LAYER (Dec 2026) — type scale + one set of component rules for all pages.
+   Inter body, Plus Jakarta Sans headings, Noto Sans Malayalam; cards 16px, buttons 12px,
+   1px beige borders, soft shadows, 1280px content width.
+   ===================================================================== */
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  font-weight: 400;
+}
+:lang(ml) {
+  font-family: var(--font-ml);
+}
+h1,
+h2,
+h3,
+.h2,
+.h3,
+.hero__title,
+.page-head__ml,
+.key-card__title,
+.news-card__title,
+.branch__name,
+.fact__num,
+.rates__big,
+.ev-facts dd {
+  font-family: var(--font-head);
+}
+.h2 {
+  font-size: clamp(1.5rem, 2.6vw, 1.75rem); /* 24 → 28px */
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.h2__ml {
+  font-size: 0.72em;
+  font-weight: 500;
+}
+.h3 {
+  font-size: clamp(1.06rem, 1.4vw, 1.125rem); /* 17 → 18px */
+  font-weight: 600;
+}
+.hero__title {
+  font-size: clamp(1.875rem, 3.6vw, 3rem); /* 30 → 48px: Noto Malayalam runs wide */
+  font-weight: 800;
+  line-height: 1.25;
+}
+.page-head__ml {
+  font-size: clamp(1.875rem, 4vw, 2.5rem); /* 30 → 40px */
+  font-weight: 800;
+  line-height: 1.3;
+}
+.page-head__en {
+  font-family: var(--font-head);
+  font-weight: 600;
+}
+/* financial figures: Inter 800, aligned digits */
+.fact__num,
+.rates__big,
+.rates-home__big,
+.calc__result-value,
+.key-card__stat,
+.ev-facts dd,
+.branch-strip__tel,
+.contact__card strong,
+.counter {
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.fact__num {
+  font-weight: 800;
+}
+small,
+.small,
+.chat__safe {
+  font-size: 0.8125rem;
+}
+@media (max-width: 640px) {
+  body {
+    font-size: 0.9375rem;
+  }
+}
+
+.container {
+  max-width: calc(var(--container) + 2 * var(--gutter));
+}
+
+/* buttons: burgundy, 12px corners */
+.btn {
+  border-radius: var(--r-sm);
+  font-family: var(--font-head);
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+.btn--solid {
+  background: var(--brand);
+  border-color: var(--brand);
+  box-shadow: 0 6px 16px -8px rgba(125, 23, 38, 0.55);
+}
+.btn--solid:hover {
+  background: var(--brand-deep);
+  border-color: var(--brand-deep);
+}
+.btn--outline {
+  background: var(--surface);
+  border: 1px solid var(--brand);
+}
+
+/* cards: white, 16px, 1px beige border, very soft shadow */
+#main :is(.key-card.spotlight-card, .branch-strip__item, .branch, .service, .board__card, .achieve__item,
+  .ev-info__card, .steps > li, .contact__card:not(.contact__card--primary), .more-card, .news-card,
+  .calc, .rates__table-wrap, .scheme) {
+  border-radius: var(--r-md);
+}
+#main :is(.key-card.spotlight-card, .branch-strip__item, .branch, .service, .board__card, .achieve__item,
+  .ev-info__card, .steps > li, .contact__card:not(.contact__card--primary), .more-card, .news-card,
+  .calc, .rates__table-wrap, .scheme) {
+  background: var(--surface);
+  border: 1px solid var(--brand-line);
+  box-shadow: var(--shadow);
+}
+.key-card.spotlight-card {
+  --spotlight-card-surface: var(--surface) !important;
+}
+/* photos: one radius */
+#main figure:not(.hero__media) img,
+.story-photo,
+.visit__photo,
+.team-photo {
+  border-radius: var(--r-lg);
+}
+
+/* icons: burgundy outline primary, gold secondary */
+.key-card__badge,
+.quick__icon,
+.more-card > svg {
+  color: var(--brand);
+}
+.fact__icon,
+.ev-info__card svg,
+.branch__line svg {
+  color: var(--gold-bright);
+}
+
+/* sections: ivory / beige rhythm */
+.section {
+  padding-block: var(--section);
+}
+.section--cream {
+  background: var(--cream);
+}
+
+/* Home stats: icon + figure + label, thin gold dividers */
+.facts {
+  padding-block: 2.5rem 0;
+}
+.fact {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.25rem 0;
+}
+.fact::before {
+  display: none;
+}
+.fact__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+.fact__body {
+  display: grid;
+  gap: 0.15rem;
+}
+.fact__num {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  color: var(--brand);
+}
+@media (min-width: 820px) {
+  .fact + .fact {
+    border-left: 1px solid var(--brand-line);
+    padding-left: 1.5rem;
+  }
+}
+.quick__ml {
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+@media (min-width: 1100px) {
+  .quick__item {
+    gap: 0.6rem;
+    padding-inline: 0.6rem;
+  }
+  .quick__icon svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* ---- About: elegant milestones, matching portraits, equal team photos, achievement tiles ---- */
+.timeline__body {
+  padding: 1.15rem 1.3rem;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--brand-line);
+  box-shadow: var(--shadow);
+}
+.timeline__item.is-placeholder .timeline__body {
+  background: transparent;
+  box-shadow: none;
+  border-style: dashed;
+}
+.timeline__year {
+  justify-self: start;
+  padding: 0.25rem 0.85rem;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.timeline__item::before {
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 0 4px var(--paper);
+}
+.timeline__body h3 {
+  font-size: 1.125rem;
+}
+@media (min-width: 900px) {
+  .timeline {
+    padding-left: 0;
+    gap: 1.25rem;
+  }
+  .timeline__track {
+    left: 50%;
+    translate: -50% 0;
+  }
+  .timeline__item {
+    grid-template-columns: none;
+    width: calc(50% - 2.5rem);
+    gap: 0.6rem;
+  }
+  .timeline__item:nth-child(even) {
+    justify-self: start;
+    text-align: right;
+  }
+  .timeline__item:nth-child(even) .timeline__year {
+    justify-self: end;
+  }
+  .timeline__item:nth-child(even) .timeline__body p {
+    margin-left: auto;
+  }
+  .timeline__item:nth-child(odd) {
+    justify-self: end;
+  }
+  .timeline__item::before {
+    top: 0.55rem;
+  }
+  .timeline__item:nth-child(even)::before {
+    left: auto;
+    right: calc(-2.5rem - 7px);
+  }
+  .timeline__item:nth-child(odd)::before {
+    left: calc(-2.5rem - 7px);
+  }
+  /* each card overlaps the next a little: an alternating rhythm instead of a long list */
+  .timeline__item + .timeline__item {
+    margin-top: -3.5rem;
+  }
+}
+
+.board__card {
+  gap: 0.3rem;
+  padding: 1.5rem 0.9rem 1.3rem;
+  border: 1px dashed #d8c08a;
+  background: transparent;
+}
+.board__card--real {
+  border: 1px solid var(--brand-line);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.board__photo {
+  width: 84px;
+  height: 84px;
+  margin-bottom: 0.6rem;
+  font-family: var(--font-head);
+  font-size: 1.9rem;
+  font-weight: 700;
+  box-shadow:
+    0 0 0 3px var(--surface),
+    0 0 0 5px var(--gold-bright);
+}
+.board__card:not(.board__card--real) .board__photo {
+  box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px #e3d3ad;
+}
+.board__name {
+  font-family: var(--font-head);
+  font-size: 1rem;
+}
+
+@media (min-width: 900px) {
+  .team {
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+  .team__photo {
+    display: flex;
+    flex-direction: column;
+  }
+  .team__photo img {
+    flex: 1;
+    aspect-ratio: 3 / 2;
+  }
+}
+
+.achieve__item > svg {
+  box-sizing: content-box;
+  width: 28px;
+  height: 28px;
+  padding: 13px;
+  border-radius: 14px;
+  background: var(--gold-soft);
+  color: var(--gold);
+}
+.achieve__item.is-placeholder {
+  background: transparent;
+  box-shadow: none;
+  border-style: dashed;
+}
+/* the EV service card stays a dark burgundy feature card */
+#main .service.service--ev {
+  background: linear-gradient(150deg, var(--brand), var(--brand-dusk));
+  border-color: transparent;
+  color: var(--on-dark);
+}
+/* EV: the 60 kW figure is the page's big number */
+.ev-hero__spec--big {
+  flex-wrap: wrap;
+  padding-block: 1rem;
+  border-color: rgba(198, 154, 69, 0.55) !important;
+  background: rgba(198, 154, 69, 0.12) !important;
+}
+.ev-hero__spec--big strong {
+  font-family: var(--font-body);
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--gold-bright);
+  font-variant-numeric: tabular-nums;
+}
+.ev-hero__spec--big svg {
+  color: var(--gold-bright);
+}
+
+/* ---- News page: editorial layout — the latest story is a wide feature, the rest an even grid ---- */
+.news-list .news-card__media {
+  aspect-ratio: 3 / 2;
+}
+.news-card__kind {
+  justify-self: start;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  color: var(--gold);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.news-card__date {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+@media (min-width: 760px) {
+  .news-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+@media (min-width: 960px) {
+  .news-list > .news-card:first-child {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    column-gap: 2.5rem;
+    align-content: center;
+    padding: 2rem 2.25rem 2rem 0;
+  }
+  .news-list > .news-card:first-child > * {
+    grid-column: 2;
+  }
+  .news-list > .news-card:first-child .news-card__media {
+    grid-column: 1;
+    grid-row: 1 / span 6;
+    margin: -2rem 0 -2rem 0;
+    aspect-ratio: auto;
+    min-height: 380px;
+  }
+  .news-list > .news-card:first-child .news-card__title {
+    font-size: 1.6rem;
+    line-height: 1.25;
+  }
+  .news-list > .news-card:first-child .news-card__body {
+    font-size: 1.02rem;
+    max-width: 46ch;
+  }
+}
+
+/* ---- Branches: head-office highlight, big phone numbers, hours table ---- */
+.branch__tag {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin-bottom: 0.6rem;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.branch__tag [lang='ml'] {
+  font-weight: 500;
+  opacity: 0.85;
+}
+#main .branch:first-child {
+  background: linear-gradient(135deg, var(--surface) 55%, var(--brand-soft));
+  border-color: rgba(125, 23, 38, 0.25);
+}
+.branch__phones a {
+  font-family: var(--font-body);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--brand);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+.branch__phones a:hover {
+  text-decoration: underline;
+}
+.branch__hours {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.4rem 0 0.9rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  background: var(--paper);
+  border: 1px solid var(--brand-line);
+  max-width: 420px;
+}
+.branch__hours div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.branch__hours dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.branch__hours dt svg {
+  color: var(--gold-bright);
+}
+.branch__hours dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Header / drawer / footer: clean white sticky header, compact footer ---- */
+.nav__link,
+.drawer__link {
+  font-family: var(--font-head);
+  font-weight: 600;
+}
+.site-header {
+  border-bottom: 1px solid var(--brand-line);
+}
+.site-footer {
+  background: var(--brand-dusk);
+}
+.footer__h {
+  font-family: var(--font-head);
+  color: var(--gold-bright);
+}
+@media (max-width: 959px) {
+  .masthead {
+    min-height: 64px;
+  }
+}
+@media (max-width: 559px) {
+  .branch {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    padding: 1.2rem 1.1rem;
+  }
+  .branch__no {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+  .branch__hours {
+    padding: 0.6rem 0.75rem;
+  }
+  .branch__hours dd,
+  .branch__phones a {
+    white-space: nowrap;
+  }
 }

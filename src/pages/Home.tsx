@@ -279,16 +279,23 @@ function Hero() {
   );
 }
 
+// the six quick links from the preview: locker takes the solar slot (solar is part of the EV card)
+const QUICK_SERVICES = [
+  ...SERVICES.filter((s) => s.key !== "ev" && s.key !== "solar").map((s) => ({ ...s, icon: s.key as string })),
+  { key: "locker", icon: "locker", ml: "സേഫ് ഡെപ്പോസിറ്റ് ലോക്കർ", en: "Safe Deposit Locker", to: "/services#locker" },
+  ...SERVICES.filter((s) => s.key === "ev").map((s) => ({ ...s, icon: "ev", en: "EV Charging Station" })),
+];
+
 function QuickServices() {
   return (
     <section className="quick" aria-label="Services">
       <div className="container">
         <ul className="quick__list">
-          {SERVICES.map((s) => (
+          {QUICK_SERVICES.map((s) => (
             <li key={s.key}>
               <Link to={s.to} className="quick__item">
                 <span className="quick__icon">
-                  <Icon name={s.key} size={30} />
+                  <Icon name={s.icon} size={30} />
                 </span>
                 <span className="quick__text">
                   <Ml className="quick__ml">{s.ml}</Ml>
@@ -303,40 +310,30 @@ function QuickServices() {
   );
 }
 
+const FACTS = [
+  { icon: "calendar", num: <>{BANK.established}</>, ml: "സ്ഥാപിതം", en: "Established" },
+  { icon: "award", num: <>Class 1</>, ml: "സ്പെഷ്യൽ ഗ്രേഡ് ബാങ്ക്", en: "Special Grade Bank" },
+  { icon: "pin", num: <StatNumber value={BANK.branches} duration={1.2} />, ml: "ശാഖകൾ", en: "Branches" },
+  { icon: "bolt", num: <StatNumber value={BANK.evPowerKw} duration={1.4} suffix=" kW" />, ml: "സൂപ്പർ ഫാസ്റ്റ് ചാർജിംഗ്", en: "Super fast EV charging" },
+];
+
 function Facts() {
   return (
     <section className="facts" aria-label="The bank in numbers">
       <div className="container facts__row">
-        <div className="fact">
-          <span className="fact__num">{BANK.established}</span>
-          <span className="fact__label">
-            <Ml>സ്ഥാപിതം</Ml> Established
-          </span>
-        </div>
-        <div className="fact">
-          <span className="fact__num">
-            <StatNumber value={BANK.years} duration={1.6} />
-          </span>
-          <span className="fact__label">
-            <Ml>വർഷങ്ങളുടെ സേവനം</Ml> Years of service
-          </span>
-        </div>
-        <div className="fact">
-          <span className="fact__num">
-            <StatNumber value={BANK.branches} duration={1.2} />
-          </span>
-          <span className="fact__label">
-            <Ml>ശാഖകൾ</Ml> Branches
-          </span>
-        </div>
-        <div className="fact">
-          <span className="fact__num">
-            <StatNumber value={BANK.evPowerKw} duration={1.4} suffix=" kW" />
-          </span>
-          <span className="fact__label">
-            <Ml>സോളാർ ഇ.വി. ചാർജിംഗ്</Ml> Solar EV charging
-          </span>
-        </div>
+        {FACTS.map((f) => (
+          <div key={f.en} className="fact">
+            <span className="fact__icon" aria-hidden="true">
+              <Icon name={f.icon} size={34} />
+            </span>
+            <span className="fact__body">
+              <span className="fact__num">{f.num}</span>
+              <span className="fact__label">
+                <Ml>{f.ml}</Ml> {f.en}
+              </span>
+            </span>
+          </div>
+        ))}
       </div>
     </section>
   );
