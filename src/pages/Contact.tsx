@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { Link } from '../components/PageLink'
 import Icon from '../components/Icon'
 import { PageHead } from '../components/Layout'
 import { Ml } from '../components/bits'

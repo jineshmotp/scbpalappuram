@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { Link } from './PageLink'
 import { BANK, NAV } from '../data/site'
 import Icon from './Icon'
 import { Ml, Seal } from './bits'

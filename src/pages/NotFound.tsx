@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { Link } from '../components/PageLink'
 import { PageHead } from '../components/Layout'
 
 export default function NotFound() {

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Link } from 'react-router'
+import { Link } from './PageLink'
 import Icon from './Icon'
 import { Ml } from './bits'
 import { gsap, MOTION_OK, useGSAP } from '../lib/gsap'

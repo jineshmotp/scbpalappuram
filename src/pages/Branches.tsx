@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router'
+import { Link } from '../components/PageLink'
 import ContactBand from '../components/ContactBand'
 import Icon from '../components/Icon'
 import OpenBadge from '../components/OpenBadge'

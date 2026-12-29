@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { Link } from './PageLink'
 import type { NewsItem } from '../data/site'
 import Icon from './Icon'
 import { Ml, Placeholder } from './bits'

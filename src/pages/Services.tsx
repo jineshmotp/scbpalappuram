@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { Link } from '../components/PageLink'
 import ContactBand from '../components/ContactBand'
 import Icon, { type IconName } from '../components/Icon'
 import { PageHead } from '../components/Layout'

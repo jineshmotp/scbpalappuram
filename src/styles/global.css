@@ -7245,3 +7245,86 @@ small,
 .branches-card__intro .branches-card__num {
   font-size: 3.6rem;
 }
+
+/* ---------- PAGE TRANSITION ----------
+   The next page opens as a circle from the place that was pressed, with a gold ring on its edge, while the old
+   page sinks back. The header stays, and the active tab's pill slides from the old tab to the new one. */
+@property --ring {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+:root {
+  --page-time: 0.95s;
+  --page-ease: cubic-bezier(0.65, 0, 0.25, 1);
+}
+.page-ring {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  view-transition-name: page-ring;
+}
+.site-header { view-transition-name: site-header; }
+.chat-fab { view-transition-name: chat-fab; }
+::view-transition-group(page-ring) { z-index: 1; }
+::view-transition-group(site-header) { z-index: 2; }
+::view-transition-group(nav-tab) { z-index: 3; }
+::view-transition-group(chat-fab) { z-index: 4; }
+
+::view-transition { background: var(--brand-ink); }
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: page-sink var(--page-time) var(--page-ease) both;
+}
+::view-transition-new(root) { animation-name: page-open; }
+@keyframes page-sink {
+  to { opacity: 0.45; scale: 0.96; }
+}
+@keyframes page-open {
+  from { clip-path: circle(0 at var(--vx, 50vw) var(--vy, 50vh)); }
+  to { clip-path: circle(var(--vr, 142vmax) at var(--vx, 50vw) var(--vy, 50vh)); }
+}
+::view-transition-image-pair(page-ring) { display: none; }
+::view-transition-group(page-ring) {
+  animation: page-ring var(--page-time) var(--page-ease) both;
+  background: radial-gradient(
+    circle at var(--vx, 50vw) var(--vy, 50vh),
+    transparent calc(var(--ring) - 9px),
+    var(--brand) calc(var(--ring) - 8px) calc(var(--ring) - 4px),
+    var(--gold-bright) calc(var(--ring) - 3px) var(--ring),
+    transparent calc(var(--ring) + 1px)
+  );
+}
+@keyframes page-ring {
+  to { --ring: var(--vr, 142vmax); }
+}
+
+@media (min-width: 1100px) {
+  .nav__link.active { view-transition-name: nav-tab; }
+}
+/* the tab colours switch at once here: the sliding pill does the moving */
+:root:active-view-transition .nav__link { transition: none; }
+::view-transition-group(nav-tab) {
+  animation-duration: 0.7s;
+  animation-timing-function: var(--page-ease);
+  background: var(--brand);
+  border-radius: 999px;
+  overflow: clip;
+}
+::view-transition-old(nav-tab),
+::view-transition-new(nav-tab) {
+  height: 100%;
+  width: 100%;
+  object-fit: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-image-pair(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  ::view-transition-group(page-ring) { display: none; }
+}

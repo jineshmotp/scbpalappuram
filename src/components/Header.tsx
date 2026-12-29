@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router'
+import { useLocation } from 'react-router'
 import { BANK, NAV } from '../data/site'
 import Icon from './Icon'
 import { Ml, Seal } from './bits'
+import { Link, NavLink } from './PageLink'
 
 export default function Header() {
   const [open, setOpen] = useState(false)

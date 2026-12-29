@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from '../lib/gsap'
 import { Ml } from './bits'
@@ -8,7 +8,8 @@ import Header from './Header'
 
 function useRouteReset() {
   const { pathname, hash } = useLocation()
-  useEffect(() => {
+  // Layout effect: the page must already be at its place when the page transition takes its picture.
+  useLayoutEffect(() => {
     if (!hash) {
       window.scrollTo(0, 0)
       return
@@ -41,8 +42,36 @@ function useRouteReset() {
   }, [pathname])
 }
 
+/** Remembers where the visitor pressed: the next page opens from that point (--vx, --vy, --vr in global.css). */
+function usePressPoint() {
+  useEffect(() => {
+    const set = (x: number, y: number) => {
+      const s = document.documentElement.style
+      s.setProperty('--vx', `${x}px`)
+      s.setProperty('--vy', `${y}px`)
+      // just far enough to reach the furthest corner, so the ring stays in view for the whole move
+      s.setProperty('--vr', `${Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) + 12}px`)
+    }
+    const middle = () => set(window.innerWidth / 2, window.innerHeight / 2)
+    // keyboard "clicks" have no position (0, 0): use the middle of the link itself
+    const onClick = (e: MouseEvent) => {
+      if (e.clientX || e.clientY) return set(e.clientX, e.clientY)
+      const r = (e.target as Element).getBoundingClientRect?.()
+      if (r) set(r.left + r.width / 2, r.top + r.height / 2)
+      else middle()
+    }
+    window.addEventListener('click', onClick, true)
+    window.addEventListener('popstate', middle, true)
+    return () => {
+      window.removeEventListener('click', onClick, true)
+      window.removeEventListener('popstate', middle, true)
+    }
+  }, [])
+}
+
 export default function Layout() {
   useRouteReset()
+  usePressPoint()
   return (
     <>
       <a className="skip" href="#main">
@@ -50,12 +79,11 @@ export default function Layout() {
       </a>
       <Header />
       <main id="main">
-        <Suspense fallback={<div className="page-loading" aria-busy="true" />}>
-          <Outlet />
-        </Suspense>
+        <Outlet />
       </main>
       <Footer />
       <ChatBot />
+      <div className="page-ring" aria-hidden="true" />
     </>
   )
 }
