@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link } from './PageLink'
+import ChatChips from './ChatChips'
 import Icon from './Icon'
 import { Ml } from './bits'
 import { gsap, MOTION_OK, useGSAP } from '../lib/gsap'
-import { answer, QUICK, welcome, type Reply } from '../lib/chatbot'
+import { answer, welcome, type Reply } from '../lib/chatbot'
 
 type Msg = { id: number; from: 'bot' | 'me'; text?: string; reply?: Reply }
 
@@ -141,13 +142,7 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
         )}
       </div>
 
-      <div className="chat__chips" aria-label="Common questions">
-        {QUICK.map((c) => (
-          <button key={c.ask} type="button" onClick={() => ask(c.ask)}>
-            {c.label}
-          </button>
-        ))}
-      </div>
+      <ChatChips onAsk={ask} />
 
       <form className="chat__form" onSubmit={submit}>
         <label className="sr-only" htmlFor="chat-input">
