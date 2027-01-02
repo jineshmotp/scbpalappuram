@@ -7374,3 +7374,303 @@ small,
   opacity: 1;
   visibility: visible;
 }
+
+/* ---------- EV page: and others: stories told by scrolling (ScrollStory.tsx; EV drawings in ChargeScene.tsx) ----------
+   The view stays on screen while the page scrolls past; the scroll position plays the story. */
+.story {
+  --st-skin: color-mix(in srgb, var(--gold) 62%, var(--brand-dusk));
+  --st-clay: color-mix(in srgb, var(--gold) 45%, var(--brand));
+  --st-far: #eadfd2;
+  --st-road: #ddd0c3;
+  position: relative;
+  height: calc(var(--screens) * 100vh);
+  background: linear-gradient(180deg, var(--paper), var(--cream));
+}
+.story__view {
+  position: sticky;
+  top: var(--story-top, 64px);
+  height: calc(100vh - var(--story-top, 64px));
+  height: calc(100svh - var(--story-top, 64px));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.st-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.cs-phone {
+  position: absolute;
+  right: clamp(1rem, 4vw, 5rem);
+  bottom: 15%; /* clear of the chat button */
+  height: min(58%, 430px);
+  width: auto;
+  filter: drop-shadow(0 18px 30px rgba(74, 13, 23, 0.28));
+}
+.cs-board {
+  font: 800 27px var(--font-head);
+  letter-spacing: 0;
+  fill: var(--brand);
+}
+.cs-board--bank { font-size: 33px; fill: #fff; }
+.cs-t { font: 650 16px var(--font-head); fill: var(--brand-deep); text-anchor: middle; }
+.cs-t--head, .cs-t--btn { fill: #fff; }
+.cs-t--row { text-anchor: start; fill: var(--ink); font-size: 15px; }
+.cs-t--state { font-size: 20px; }
+.cs-t.cs-t--stop { fill: var(--brand); }
+.cs-wire { fill: none; stroke: var(--gold); stroke-width: 3; opacity: 0.35; }
+.cs-flow, .cs-cable--live {
+  stroke: var(--gold-bright);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 5 17;
+  fill: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.cs-bolt, .cs-led { opacity: 0.45; transition: opacity 0.3s; }
+.is-charging :is(.cs-flow, .cs-cable--live, .cs-bolt, .cs-led) { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .is-charging :is(.cs-flow, .cs-cable--live) { animation: cs-flow 0.9s linear infinite; }
+  .is-charging .cs-led { animation: cs-led 0.8s ease-in-out infinite alternate; }
+}
+/* the chat's invitation bubble would cover the car */
+:root:has(:is(.story, .story-hold).is-playing) .chat-fab__hint { display: none; }
+@keyframes cs-flow { to { stroke-dashoffset: -44; } }
+@keyframes cs-led { to { opacity: 0.3; } }
+
+.story__words { position: relative; padding-top: clamp(1.25rem, 4.5vh, 3rem); }
+.story__h {
+  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+  font-weight: 750;
+  color: var(--brand-deep);
+}
+/* on its own line, so the heading stays narrow and the roof never reaches it */
+.story__h .h2__ml { display: block; margin-top: 0.15rem; }
+.story__steps {
+  --dot: 15px;
+  position: relative;
+  list-style: none;
+  margin: clamp(0.9rem, 2.4vh, 1.6rem) 0 0;
+  padding: 0 0 0 2.1rem;
+  max-width: 27rem;
+}
+/* the cable beside the steps fills as the story moves */
+.story__steps::before, .story__steps::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 14px;
+  bottom: 14px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--brand-line);
+}
+.story__steps::after {
+  background: var(--gold-bright);
+  transform: scaleY(var(--story, 0));
+  transform-origin: top;
+}
+.story__steps li { position: relative; }
+.story__steps li::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: -2.1rem;
+  top: 0.72rem;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  border: 3px solid var(--brand-line);
+  background: var(--paper);
+  transition: background 0.3s, border-color 0.3s, scale 0.3s;
+}
+.story__steps li.is-done::before { background: var(--gold-bright); border-color: var(--gold-bright); }
+.story__steps li.is-on::before { background: var(--brand); border-color: var(--gold-bright); scale: 1.3; }
+.story__steps h3 { font-size: 1.08rem; font-weight: 650; }
+.story__steps button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.6rem;
+  width: 100%;
+  padding: 0.4rem 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.story__steps button [lang='ml'] { font-size: 0.86em; font-weight: 500; }
+.story__steps button:hover { color: var(--brand); }
+.is-on > h3 { font-size: 1.35rem; }
+.is-on > h3 button { color: var(--brand-deep); }
+.story__text { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.35s, opacity 0.35s; }
+.is-on > .story__text { grid-template-rows: 1fr; opacity: 1; }
+.story__text > div { overflow: hidden; min-height: 0; }
+.story__text p { margin: 0; }
+.story__text a { font-weight: 600; }
+.story__anchor { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }
+.is-on > .story__text { padding-bottom: 0.5rem; }
+.story__skip { display: inline-block; margin-top: 0.8rem; font-size: 0.92rem; }
+
+@media (max-width: 1099px) {
+  .st-scene { inset: auto 0 0; height: min(58%, 91vw); overflow: visible; }
+  .cs-phone { right: 0.75rem; bottom: 92px; height: min(40%, 285px); }
+  /* one step at a time above the picture; the cable lies flat */
+  .story__steps { max-width: none; padding: 1rem 0 0; min-height: 8.4rem; }
+  .story__steps::before, .story__steps::after { left: 0; right: 0; top: 0; bottom: auto; width: auto; height: 4px; }
+  .story__steps::after { transform: scaleX(var(--story, 0)); transform-origin: left; }
+  .story__steps li::before { display: none; }
+  .story__steps li:not(.is-on) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .story__skip { margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story { height: auto; }
+  .story__view { position: relative; top: 0; height: auto; min-height: 720px; }
+  .story__steps li.is-on > h3 { font-size: 1.08rem; }
+  .story__steps button { color: var(--brand-deep); cursor: default; }
+  .story__text { grid-template-rows: 1fr; opacity: 1; }
+  .story__skip, .story__steps::after { display: none; }
+  .story__steps li.is-on::before { background: var(--paper); border-color: var(--brand-line); scale: 1; }
+  @media (max-width: 1099px) {
+    .story__steps { padding-top: 0.5rem; }
+    .story__steps::before { display: none; }
+    .story__steps li:not(.is-on) { position: relative; width: auto; height: auto; overflow: visible; clip-path: none; }
+    .story__words { padding-bottom: 1rem; }
+    .st-scene { position: relative; order: 2; height: 92vw; overflow: hidden; }
+    .cs-phone { bottom: 60px; height: 56vw; }
+    .story__view { min-height: 0; }
+  }
+}
+.charge__more { display: grid; gap: 1.25rem 2.5rem; }
+.charge__more .charge__auto { margin-top: 0; }
+@media (min-width: 860px) { .charge__more { grid-template-columns: 1fr 1fr; align-items: center; } }
+
+/* stories with the gold coin (Home: BankStory, Services: ServicesStory) */
+.st-coin__sign { font-family: var(--font-body); font-weight: 800; fill: var(--brand-deep); }
+.story__num { font-family: var(--font-body); font-weight: 800; font-variant-numeric: tabular-nums; }
+.is-on > h3 .story__num { font-size: 1.35em; letter-spacing: -0.02em; }
+.sv-current, .bk-loop {
+  fill: none;
+  stroke: var(--gold-bright);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 5 17;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-playing :is(.sv-current, .bk-loop) { animation: cs-flow 0.9s linear infinite; }
+}
+.service-lists { display: grid; gap: 1.25rem; }
+@media (min-width: 900px) {
+  .service-lists { grid-template-columns: 1fr 1fr; }
+  .service-lists > .service--wide { grid-column: 1 / -1; }
+  .service-lists > .service--wide .service__points { grid-template-columns: repeat(3, 1fr); }
+}
+
+
+.loc__detail { display: contents; }
+/* ---------- Scroll stories made from existing sections (useStoryScroll): About history, Branches ---------- */
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+  .story-hold {
+    height: calc(var(--screens) * 100vh);
+    padding-block: 0;
+  }
+  .story-hold > .container {
+    position: sticky;
+    top: var(--story-top, 0px);
+    height: calc(100svh - var(--story-top, 0px));
+    padding-block: clamp(0.9rem, 2.6vh, 2.2rem);
+  }
+
+  .history > .container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .history .htl { margin-top: clamp(0.5rem, 2vh, 1.5rem); }
+  .history .htl__nav { position: absolute; top: 1.1rem; right: 1.1rem; margin: 0; }
+
+  .loc-section .loc {
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: clamp(0.7rem, 1.8vh, 1.1rem);
+  }
+  .loc-section .loc__map { height: auto; min-height: 0; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) and (min-width: 1000px) {
+  .history .htl__panel { min-height: min(23rem, 50svh); padding-block: 1.3rem; }
+  .history .htl__big { font-size: clamp(3.2rem, 9vh, 5.5rem); }
+  .history .rm3 { width: 100%; max-width: calc((100svh - var(--story-top, 0px) - 150px) * 1.85); margin-inline: auto; }
+  .history > .container > .section-lead { margin-block: 0; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) and (max-width: 999px) {
+  /* the road is as tall as the screen allows, and slides under the light */
+  .history .rm3 { min-width: 0; height: clamp(165px, 28svh, 400px); margin-inline: auto; }
+  .history .htl__scroller { padding-top: 2.2rem; }
+  .history .htl__panel { min-height: 0; padding-block: 1.1rem; }
+  .history .htl__big { font-size: clamp(2.2rem, 5.4vh, 4rem); }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) and (min-width: 1100px) {
+  /* the cards keep their names and open badges; the chosen one opens over the map */
+  .loc-section .loc__card { position: static; padding: 0.8rem 0.9rem; gap: 0.5rem; }
+  .loc-section .loc__card.is-active::after,
+  .loc-section .loc__map-label { display: none; }
+  .loc-section .loc__head { position: relative; }
+  .loc-section .loc__detail {
+    display: none;
+    position: absolute;
+    z-index: 600;
+    left: calc(var(--gutter) + 1rem);
+    bottom: calc(clamp(0.9rem, 2.6vh, 2.2rem) + 1rem);
+    width: 250px;
+    gap: 0.5rem;
+    padding: 0.95rem 1.1rem;
+    border-radius: 14px;
+    border: 1px solid var(--brand-line);
+    background: var(--paper);
+    box-shadow: 0 18px 40px -22px rgba(74, 13, 23, 0.55);
+  }
+  .loc-section .loc__card.is-active .loc__detail { display: grid; animation: loc-open 0.4s ease-out; }
+  @keyframes loc-open { from { opacity: 0; transform: translateY(14px); } }
+}
+.htl__btn:disabled { opacity: 0.4; cursor: default; }
+.lmap-thread { stroke: var(--gold); stroke-width: 4; stroke-dasharray: 2 10; stroke-linecap: round; fill: none; }
+.lmap-pin.is-active .lmap-pin__in { translate: 0 calc(var(--lift, 0) * -26px); }
+
+/* News and Contact: the gold line beside the cards (Thread.tsx) */
+.thread { position: relative; padding-left: clamp(1.5rem, 3.4vw, 3rem); }
+.thread__rail { position: absolute; left: 7px; top: 0.5rem; bottom: 0.5rem; width: 3px; border-radius: 3px; background: var(--brand-line); }
+.thread__line { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, var(--brand), var(--gold-bright)); transform-origin: 50% 0; }
+.thread__lead { position: absolute; inset: 0; transform: translateY(100%); }
+.thread__mark { position: absolute; left: 50%; top: 0; translate: -50% -50%; }
+.thread__mark--light { width: 15px; height: 15px; border-radius: 50%; background: var(--gold-bright); border: 3px solid var(--paper); box-shadow: 0 0 0 1px var(--gold), 0 0 16px 4px var(--gold-bright); }
+.thread__mark--pin { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--brand); color: var(--gold-soft); box-shadow: 0 0 0 3px var(--paper), 0 8px 16px -6px rgba(74, 13, 23, 0.6); }
+@media (max-width: 699px) { .thread { padding-left: 1.5rem; } .thread__rail { left: 0; } .thread__mark--pin { width: 24px; height: 24px; } .thread__mark--pin svg { width: 14px; height: 14px; } }
+.loc__map .lmap { background: var(--cream); }
+@media (prefers-reduced-motion: no-preference) and (min-height: 600px) and (max-height: 760px) and (max-width: 999px) {
+  .history .section-lead { display: none; }
+  .history > .container { padding-block: 0.5rem; }
+  .history .rm3 { height: 138px; }
+  .history .htl__scroller { padding-top: 1.9rem; }
+  .history .htl__panel { margin-top: 0.8rem; padding-block: 0.9rem; }
+  .history .htl__text { line-height: 1.5; }
+}
+@media (max-width: 999px) {
+  .history .rm3__stem { height: 28px; }
+  .history .rm3__tag { padding: 0.25rem 0.5rem; font-size: 0.76rem; }
+}
+/* low laptop screens: the steps stay above the lane marks */
+@media (prefers-reduced-motion: no-preference) and (min-width: 1100px) and (max-height: 740px) {
+  .story .st-dash { display: none; }
+  .story__steps button { padding-block: 0.22rem; }
+  .story__steps li::before { top: 0.52rem; }
+  .story__steps li:not(.is-on) button { flex-wrap: nowrap; }
+  .story__steps li:not(.is-on) button [lang='ml'] { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .story__steps p { line-height: 1.5; }
+}
+.htl__big { padding-bottom: 0.12em; }

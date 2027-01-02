@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { PageHead } from '../components/Layout'
 import NewsCard from '../components/NewsCard'
+import Thread from '../components/Thread'
 import { NEWS } from '../data/site'
 import { useScrollReveal } from '../lib/useScrollReveal'
 
@@ -23,11 +24,13 @@ export default function News() {
               </button>
             ))}
           </div>
-          <div className="news-list">
-            {items.map((n, i) => (
-              <NewsCard key={`${filter}-${i}`} item={n} wide as="h2" />
-            ))}
-          </div>
+          <Thread lead="light">
+            <div className="news-list">
+              {items.map((n, i) => (
+                <NewsCard key={`${filter}-${i}`} item={n} wide as="h2" />
+              ))}
+            </div>
+          </Thread>
         </div>
       </section>
     </>

@@ -2,10 +2,10 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Ml } from "./bits";
 import Icon from "./Icon";
 import { gsap, MOTION_OK, useGSAP } from "../lib/gsap";
+import { useStoryScroll } from "../lib/useStoryScroll";
 
 type Milestone = { year: string; title: string; ml: string; text: string };
 
-const STEP_MS = 5200;
 const W = 1000;
 const H = 540;
 
@@ -159,10 +159,9 @@ const sampleAt = (f: number) =>
 
 /**
  * History roadmap in 3D: a textured gold ribbon winds across a dark stage, each year raised on a small flag.
- * On first view the ribbon unrolls; then a gold light travels along it from year to year, lighting the road
- * behind it, while the view sways gently. The story panel below follows the light and loops after "Today".
- * Hover, focus or a click pauses it; arrow keys, the flags and the buttons move by hand. With reduced motion
- * the scene is drawn still and nothing moves on its own.
+ * On first view the ribbon unrolls. Then scrolling moves a gold light along it from year to year, lighting the
+ * road behind it, while the view sways gently; the story panel follows the light. The flags, the buttons and the
+ * arrow keys scroll to their year. With reduced motion the scene is drawn still and they just open the year.
  */
 export default function HistoryTimeline({
   items,
@@ -176,10 +175,8 @@ export default function HistoryTimeline({
   const lit = useRef<SVGPathElement>(null);
   const flags = useRef<(HTMLButtonElement | null)[]>([]);
   const light = useRef<HTMLSpanElement>(null);
-  const tween = useRef<gsap.core.Tween | null>(null);
   const state = useRef({ progress: 0, reveal: 1, t: 0 });
   const [active, setActive] = useState(0);
-  const [hold, setHold] = useState(false);
   const [inView, setInView] = useState(false);
   const [motionOk] = useState(
     () => typeof window !== "undefined" && window.matchMedia(MOTION_OK).matches,
@@ -188,7 +185,6 @@ export default function HistoryTimeline({
   const [ready, setReady] = useState(() => !motionOk);
   const n = items.length;
   const stopAt = (i: number) => (n > 1 ? i / (n - 1) : 0);
-  const playing = motionOk && ready && !hold && inView;
 
   // Draw one frame of the scene from the current camera, reveal and progress.
   const draw = useRef<() => void>(() => {});
@@ -252,7 +248,7 @@ export default function HistoryTimeline({
     if (!inView || ready) return;
     const tw = gsap.to(state.current, {
       reveal: 1,
-      duration: 2.2,
+      duration: 1.4,
       ease: "power2.inOut",
       onComplete: () => setReady(true),
     });
@@ -275,43 +271,15 @@ export default function HistoryTimeline({
     return () => cancelAnimationFrame(raf);
   }, [motionOk, inView]);
 
-  // One journey per milestone: the light runs to the next year, lighting the road, then the next year opens.
-  useEffect(() => {
-    state.current.progress = stopAt(active);
+  const jump = useStoryScroll(root, n, (t) => {
+    state.current.progress = stopAt(t);
+    setActive(Math.round(t));
     draw.current();
-    if (!motionOk) return;
-    const next = active < n - 1 ? stopAt(active + 1) : stopAt(active);
-    const tw = gsap.to(state.current, {
-      progress: next,
-      duration: STEP_MS / 1000,
-      ease: "power1.inOut",
-      paused: true,
-      onComplete: () => setActive((i) => (i + 1) % n),
-    });
-    tween.current = tw;
-    return () => {
-      tw.kill();
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active, n, motionOk]);
-
-  useEffect(() => {
-    const tw = tween.current;
-    if (!tw) return;
-    if (playing) tw.play();
-    else tw.pause();
-  }, [playing, active]);
-
-  // Keep the active flag in view on narrow screens, without moving the page itself
-  useEffect(() => {
+    // on narrow screens the road slides under the light
     const sc = scroller.current;
-    const btn = flags.current[active];
-    if (!sc || !btn || sc.scrollWidth <= sc.clientWidth) return;
-    sc.scrollTo({
-      left: btn.offsetLeft - sc.clientWidth / 2,
-      behavior: motionOk ? "smooth" : "auto",
-    });
-  }, [active, motionOk]);
+    if (sc && sc.scrollWidth > sc.clientWidth && light.current)
+      sc.scrollLeft = light.current.offsetLeft - sc.clientWidth / 2;
+  });
 
   useGSAP(
     () => {
@@ -323,7 +291,7 @@ export default function HistoryTimeline({
             yPercent: 55,
             autoAlpha: 0,
             clipPath: "inset(0 0 100% 0)",
-            duration: 0.8,
+            duration: 0.45,
             ease: "power4.out",
             clearProps: "clipPath",
           })
@@ -332,31 +300,32 @@ export default function HistoryTimeline({
             {
               y: 16,
               autoAlpha: 0,
-              duration: 0.6,
+              duration: 0.35,
               ease: "power3.out",
-              stagger: 0.07,
+              stagger: 0.04,
             },
-            0.12,
+            0.05,
           );
       });
       return () => mm.revert();
     },
-    { scope: root, dependencies: [active] },
+    { scope: root, dependencies: [active], revertOnUpdate: true },
   );
 
-  const go = (i: number) => setActive(((i % n) + n) % n);
+  const go = (i: number) => {
+    const to = Math.min(Math.max(i, 0), n - 1);
+    if (jump(to)) return;
+    state.current.progress = stopAt(to);
+    setActive(to);
+    draw.current();
+    flags.current[to]?.scrollIntoView({ block: "nearest", inline: "center" });
+  };
   const m = items[active];
 
   return (
     <div
       ref={root}
       className="htl"
-      onMouseEnter={() => setHold(true)}
-      onMouseLeave={() => setHold(false)}
-      onFocus={() => setHold(true)}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node)) setHold(false);
-      }}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") {
           e.preventDefault();
@@ -473,6 +442,7 @@ export default function HistoryTimeline({
               type="button"
               className="htl__btn htl__btn--prev"
               onClick={() => go(active - 1)}
+              disabled={active === 0}
               aria-label="Previous year"
             >
               <Icon name="arrow" size={18} />
@@ -481,6 +451,7 @@ export default function HistoryTimeline({
               type="button"
               className="htl__btn"
               onClick={() => go(active + 1)}
+              disabled={active === n - 1}
               aria-label="Next year"
             >
               <Icon name="arrow" size={18} />

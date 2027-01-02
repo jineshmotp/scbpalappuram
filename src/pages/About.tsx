@@ -197,7 +197,10 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section history">
+      <section
+        className="section history story-hold"
+        style={{ "--screens": 6 } as React.CSSProperties}
+      >
         <div className="container">
           <h2 className="h2">
             Through the years <Ml className="h2__ml">നാൾവഴി</Ml>

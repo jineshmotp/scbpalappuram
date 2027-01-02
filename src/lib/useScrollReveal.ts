@@ -13,7 +13,6 @@ import { addTilt, FINE_POINTER } from './tilt'
 const HEADINGS = '#main .h2, #main .row-head .h2, #main .section-lead'
 const ITEMS = [
   '.quick__item',
-  '.fact',
   '.news-card',
   '.service',
   '.board__card',
@@ -96,14 +95,6 @@ export function useScrollReveal() {
           )
           .from(nums.map((n) => [n.querySelector('dt'), n.querySelector('p')]).flat(), { autoAlpha: 0, duration: 0.6, stagger: 0.05 }, 0.35)
       }
-
-      gsap.from('#main .fact', {
-        '--rule': 0,
-        duration: 1.1,
-        ease: 'power2.out',
-        stagger: 0.12,
-        scrollTrigger: { trigger: '#main .facts', start: 'top 85%', once: true },
-      })
     })
     mm.add(`${MOTION_OK} and ${FINE_POINTER}`, () => addTilt(gsap.utils.toArray<HTMLElement>(TILT), 6))
     return () => mm.revert()

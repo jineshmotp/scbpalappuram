@@ -2,6 +2,7 @@ import { Link } from '../components/PageLink'
 import Icon from '../components/Icon'
 import { PageHead } from '../components/Layout'
 import { Ml } from '../components/bits'
+import Thread from '../components/Thread'
 import { BANK } from '../data/site'
 import { useScrollReveal } from '../lib/useScrollReveal'
 
@@ -13,7 +14,9 @@ export default function Contact() {
     <>
       <PageHead ml="ബന്ധപ്പെടുക" en="Contact us" lead={<p>Call, send a WhatsApp message or visit us in {BANK.place}.</p>} />
       <section className="section">
-        <div className="container contact">
+        <div className="container">
+        <Thread lead="pin">
+        <div className="contact">
           <a className="contact__card contact__card--primary" href={BANK.phoneHref}>
             <Icon name="phone" size={32} />
             <span className="contact__label">
@@ -49,7 +52,7 @@ export default function Contact() {
             </span>
           </a>
         </div>
-        <div className="container cinfo">
+        <div className="cinfo">
           <article className="cinfo__card cinfo__card--hours">
             <h2 className="cinfo__title">
               <span className="cinfo__icon" aria-hidden="true">
@@ -118,6 +121,8 @@ export default function Contact() {
               ))}
             </ul>
           </article>
+        </div>
+        </Thread>
         </div>
       </section>
     </>

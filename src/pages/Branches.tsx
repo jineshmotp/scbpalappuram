@@ -7,7 +7,9 @@ import { PageHead } from '../components/Layout'
 import { Ml } from '../components/bits'
 import { BANK, BRANCHES, openState, telHref } from '../data/site'
 import { gsap, MOTION_OK, useGSAP } from '../lib/gsap'
+import { useStoryScroll } from '../lib/useStoryScroll'
 import { useScrollReveal } from '../lib/useScrollReveal'
+import type { Travel } from '../components/BranchLeaflet'
 
 const BranchLeaflet = lazy(() => import('../components/BranchLeaflet'))
 
@@ -25,16 +27,43 @@ type Filter = 'all' | 'open'
 
 /**
  * Branch locator: a row of branch cards above a large map. Picking a card moves the map to that branch.
- * On phones the cards are a sideways carousel, and the map follows whichever card is swiped to the middle.
+ * Scrolling takes the bank's pin over the map from branch to branch, opening each card as it lands; a click or a
+ * swipe of the cards (a sideways carousel on phones) scrolls to that branch.
+ * With reduced motion or on a low screen the section does not stick, and picking a card just moves the map.
  * "Open now" narrows the cards to branches open at this moment.
  */
 export default function Branches() {
   useScrollReveal()
+  const stage = useRef<HTMLElement>(null)
   const root = useRef<HTMLDivElement>(null)
+  const travel = useRef<Travel | null>(null)
+  const swiping = useRef(false)
   const track = useRef<HTMLOListElement>(null)
   const [active, setActive] = useState(0)
   const [filter, setFilter] = useState<Filter>('all')
   const shown = BRANCHES.map((b, i) => ({ b, i })).filter(({ b }) => filter === 'all' || (b.hours && openState(b.hours).open))
+
+  const centre = (i: number, behavior: ScrollBehavior) => {
+    const el = track.current
+    const card = el?.querySelector<HTMLElement>(`[data-index="${i}"]`)
+    if (el && card && el.scrollWidth > el.clientWidth) {
+      el.scrollTo({ left: card.offsetLeft - (el.clientWidth - card.offsetWidth) / 2, behavior })
+    }
+  }
+
+  // the pin's place on its trip, kept for when the map arrives after the page
+  const place = useRef<Parameters<Travel>>([0, 0, 0])
+  const last = useRef(0)
+  const jump = useStoryScroll(stage, shown.length, (t) => {
+    const from = Math.floor(t)
+    place.current = [shown[from].i, shown[Math.min(from + 1, shown.length - 1)].i, t - from]
+    travel.current?.(...place.current)
+    const now = shown[Math.round(t)].i
+    if (now === last.current) return
+    last.current = now
+    setActive(now)
+    if (!swiping.current) centre(now, 'smooth')
+  })
 
   useGSAP(
     () => {
@@ -50,13 +79,19 @@ export default function Branches() {
     { scope: root },
   )
 
+  const pickRef = useRef<(i: number) => void>(() => {})
+
   // Swiping the carousel (when it scrolls): the card nearest the middle becomes the map's branch,
-  // once the swipe settles so the map is not reloaded for every card passed on the way.
+  // once the swipe settles so the map does not run to every card passed on the way.
   useEffect(() => {
     const el = track.current
     if (!el) return
     let timer = 0
+    const onTouch = () => {
+      swiping.current = true
+    }
     const onScroll = () => {
+      if (!swiping.current) return
       window.clearTimeout(timer)
       timer = window.setTimeout(() => {
         if (el.scrollWidth <= el.clientWidth) return
@@ -72,28 +107,31 @@ export default function Branches() {
           }
         })
         const i = Number((best as HTMLElement | null)?.dataset.index)
-        if (!Number.isNaN(i)) setActive(i)
+        if (!Number.isNaN(i)) pickRef.current(i)
+        swiping.current = false
       }, 180)
     }
     el.addEventListener('scroll', onScroll, { passive: true })
+    el.addEventListener('touchstart', onTouch, { passive: true })
+    el.addEventListener('wheel', onTouch, { passive: true })
     return () => {
       el.removeEventListener('scroll', onScroll)
+      el.removeEventListener('touchstart', onTouch)
+      el.removeEventListener('wheel', onTouch)
       window.clearTimeout(timer)
     }
   }, [])
 
-  // Picking a card by tap or keyboard: centre it in the carousel too.
+  // Picking a card by tap, swipe or keyboard, or a pin on the map.
   const pick = (i: number) => {
+    const stop = shown.findIndex((s) => s.i === i)
+    if (stop >= 0 && jump(stop)) return
     setActive(i)
-    const el = track.current
-    const card = el?.querySelector<HTMLElement>(`[data-index="${i}"]`)
-    if (el && card && el.scrollWidth > el.clientWidth) {
-      el.scrollTo({
-        left: card.offsetLeft - (el.clientWidth - card.offsetWidth) / 2,
-        behavior: window.matchMedia(MOTION_OK).matches ? 'smooth' : 'auto',
-      })
-    }
+    centre(i, window.matchMedia(MOTION_OK).matches ? 'smooth' : 'auto')
   }
+  useEffect(() => {
+    pickRef.current = pick
+  })
 
   const b = BRANCHES[active]
 
@@ -108,7 +146,7 @@ export default function Branches() {
           </p>
         }
       />
-      <section className="section loc-section">
+      <section ref={stage} className="section loc-section story-hold" style={{ '--screens': 4 } as React.CSSProperties}>
         <div ref={root} className="container loc">
           <div className="loc__bar">
             <p className="loc__count">
@@ -151,6 +189,7 @@ export default function Branches() {
                       {i === 0 && <span className="loc__tag">Head office</span>}
                       {br.hours && <OpenBadge hours={br.hours} />}
                     </div>
+                    <div className="loc__detail">
                     {br.hoursText && (
                       <dl className="loc__hours">
                         {br.hoursText.split(' · ').map((part) => {
@@ -179,6 +218,7 @@ export default function Branches() {
                       Directions <Icon name="arrow" size={15} />
                       <span className="sr-only"> to {short(br.name)} (opens in a new tab)</span>
                     </a>
+                    </div>
                   </li>
                 )
               })}
@@ -190,7 +230,7 @@ export default function Branches() {
               <Icon name="pin" size={15} /> {short(b.name)}
             </p>
             <Suspense fallback={null}>
-              <BranchLeaflet active={active} onPick={pick} />
+              <BranchLeaflet active={active} onPick={pick} travelRef={travel} placeRef={place} />
             </Suspense>
           </div>
         </div>

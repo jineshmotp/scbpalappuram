@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link } from "../components/PageLink";
-import StatNumber from "../components/StatNumber";
 import Magnet from "../components/reactbits/Magnet";
 import ShinyText from "../components/reactbits/ShinyText";
 import GlareHover from "../components/reactbits/GlareHover";
+import BankStory from "../components/BankStory";
 import Icon from "../components/Icon";
 import ContactBand from "../components/ContactBand";
 import { Ml } from "../components/bits";
 import NewsCard from "../components/NewsCard";
-import { BANK, BRANCHES, DEPOSIT_RATES, EV, NEWS, REPORT, SERVICES } from "../data/site";
+import { BANK, BRANCHES, DEPOSIT_RATES, EV, NEWS, SERVICES } from "../data/site";
 import Calculators from "../components/Calculators";
 import Counter from "../components/reactbits/Counter";
 import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from "../lib/gsap";
@@ -314,36 +314,6 @@ function Hero() {
 }
 
 // the six quick links from the preview: locker takes the solar slot (solar is part of the EV card)
-// The bank in numbers, from the 2025–26 annual report. (Founding year, grade and EV power are already in the hero.)
-const FACTS = [
-  { icon: "membership", num: <StatNumber value={REPORT.members} duration={1.6} />, ml: "അംഗങ്ങൾ", en: "Members" },
-  { icon: "deposits", num: <>₹{REPORT.depositsCrore} cr</>, ml: "നിക്ഷേപങ്ങൾ", en: "Deposits" },
-  { icon: "loans", num: <>₹{REPORT.loansCrore} cr</>, ml: "വായ്പകൾ", en: "Loans" },
-  { icon: "award", num: <>₹{Math.round(REPORT.turnoverCrore)} cr</>, ml: "മൊത്തം ബിസിനസ്", en: `Total business ${REPORT.year}` },
-];
-
-function Facts() {
-  return (
-    <section className="facts" aria-label={`The bank in numbers, ${REPORT.year}`}>
-      <div className="container facts__row">
-        {FACTS.map((f) => (
-          <div key={f.en} className="fact">
-            <span className="fact__icon" aria-hidden="true">
-              <Icon name={f.icon} size={34} />
-            </span>
-            <span className="fact__body">
-              <span className="fact__num">{f.num}</span>
-              <span className="fact__label">
-                <Ml>{f.ml}</Ml> {f.en}
-              </span>
-            </span>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 const QUICK_SERVICES = [
   ...SERVICES.filter((s) => s.key !== "ev" && s.key !== "solar").map((s) => ({ ...s, icon: s.key as string })),
   { key: "locker", icon: "locker", ml: "സേഫ് ഡെപ്പോസിറ്റ് ലോക്കർ", en: "Safe Deposit Locker", to: "/services#locker" },
@@ -501,7 +471,7 @@ function BranchesCard() {
 
 function AboutAndServices() {
   return (
-    <section className="section">
+    <section id="about-bank" className="section">
       <div className="container overview">
         <div className="overview__about">
           <h2 className="h2">
@@ -723,7 +693,7 @@ export default function Home() {
     <>
       <Hero />
       <QuickServices />
-      <Facts />
+      <BankStory />
       <AboutAndServices />
       <RatesAndCalc />
       <EnergyPath />
