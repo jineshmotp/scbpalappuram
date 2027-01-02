@@ -1,0 +1,1 @@
+import{I as e,j as t,m as n}from"./index-BwbW1AA0.js";var r=e();function i(){return r.jsx(n,{ml:`പേജ് കണ്ടെത്തിയില്ല`,en:`Page not found`,lead:r.jsx(`p`,{children:`This page does not exist. Go back to the home page to find what you need.`}),children:r.jsx(`p`,{children:r.jsx(t,{to:`/`,className:`btn btn--solid`,children:`Go to the home page`})})})}export{i as default};
